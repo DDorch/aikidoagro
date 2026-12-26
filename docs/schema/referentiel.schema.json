@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Référentiel Aïkido Agro",
+  "description": "Modèle cible du référentiel Aïkido Agro. Les champs situationId, attaqueId, techniqueId, progressions et sources sont des références aux tableaux du même nom. JSON Schema valide la structure ; le build doit en plus vérifier l'existence des cibles, l'unicité des identifiants et des legacyIds par type, et faire échouer la validation en cas d'écart.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "techniques",
+    "attaques",
+    "situations",
+    "progressions",
+    "sources",
+    "mouvements"
+  ],
+  "properties": {
+    "techniques": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/technique" }
+    },
+    "attaques": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/attaque" }
+    },
+    "situations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/situation" }
+    },
+    "progressions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/progression" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "mouvements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/mouvement" }
+    }
+  },
+  "$defs": {
+    "identifiant": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "legacyIds": {
+      "type": "array",
+      "description": "Identifiants SPIP d'origine. Pour un mouvement fusionné, contient tous les IDs sources, y compris l'ID principal.",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      },
+      "uniqueItems": true
+    },
+    "alias": {
+      "type": "array",
+      "description": "Variantes orthographiques et libellés alternatifs migrés.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "technique": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nom"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant",
+          "description": "Identifiant lisible et stable de la technique."
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Libellé canonique de la technique."
+        },
+        "alias": { "$ref": "#/$defs/alias" },
+        "nomJaponais": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "legacyIds": { "$ref": "#/$defs/legacyIds" }
+      }
+    },
+    "attaque": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nom"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant",
+          "description": "Identifiant lisible et stable de l'attaque."
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Libellé canonique de l'attaque."
+        },
+        "alias": { "$ref": "#/$defs/alias" },
+        "nomJaponais": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "legacyIds": { "$ref": "#/$defs/legacyIds" }
+      }
+    },
+    "situation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nom"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant",
+          "description": "Identifiant lisible et stable de la situation de travail."
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Libellé canonique de la situation de travail."
+        },
+        "alias": { "$ref": "#/$defs/alias" },
+        "nomJaponais": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "legacyIds": { "$ref": "#/$defs/legacyIds" }
+      }
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nom"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant",
+          "description": "Identifiant lisible et stable de la progression."
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Libellé canonique de la progression."
+        },
+        "alias": { "$ref": "#/$defs/alias" },
+        "description": {
+          "type": "string"
+        },
+        "legacyIds": { "$ref": "#/$defs/legacyIds" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nom"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant",
+          "description": "Identifiant lisible et stable de la source."
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Libellé canonique de la source."
+        },
+        "alias": { "$ref": "#/$defs/alias" },
+        "description": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "legacyIds": { "$ref": "#/$defs/legacyIds" }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL de la vidéo."
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variantes": {
+          "type": "array",
+          "description": "Variantes explicitement nommées dans la source ; vide ou absente si la source ne les distingue pas.",
+          "items": {
+            "type": "string",
+            "enum": ["omote", "ura"]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "mouvement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nature", "videos", "progressions", "sources"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant",
+          "description": "Identifiant stable du mouvement ; pour les données migrées, l'ID SPIP de l'article principal."
+        },
+        "nature": {
+          "type": "string",
+          "enum": ["combinaison", "jyuwaza", "exercice"],
+          "description": "Combinaison : situation × attaque × technique (l'attaque reste optionnelle). Jyuwaza : pratique libre sans technique imposée. Exercice : entrée hors technique, comme Shikko."
+        },
+        "situationId": { "$ref": "#/$defs/identifiant" },
+        "attaqueId": { "$ref": "#/$defs/identifiant" },
+        "techniqueId": { "$ref": "#/$defs/identifiant" },
+        "videos": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/video" }
+        },
+        "progressions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/identifiant" },
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/identifiant" },
+          "uniqueItems": true
+        },
+        "description": {
+          "type": "string"
+        },
+        "legacyIds": { "$ref": "#/$defs/legacyIds" },
+        "legacyTitle": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
