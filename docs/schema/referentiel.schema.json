@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Référentiel Aïkido Agro",
-  "description": "Modèle cible du référentiel Aïkido Agro. Les champs situationId, attaqueId, techniqueId, progressions et sources sont des références aux tableaux du même nom. JSON Schema valide la structure ; le build doit en plus vérifier l'existence des cibles, l'unicité des identifiants et des legacyIds par type, et faire échouer la validation en cas d'écart.",
+  "description": "Modèle cible du référentiel Aïkido Agro. Les champs situationId, attaqueId, techniqueId, progressions et sources sont des références aux tableaux du même nom. JSON Schema valide la structure ; le build doit en plus vérifier l'existence des cibles, l'unicité des identifiants, des slugs de mouvement et des legacyIds par type, et faire échouer la validation en cas d'écart.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -215,11 +215,15 @@
     "mouvement": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "nature", "videos", "progressions", "sources"],
+      "required": ["id", "slug", "nature", "videos", "progressions", "sources"],
       "properties": {
         "id": {
           "$ref": "#/$defs/identifiant",
           "description": "Identifiant stable du mouvement ; pour les données migrées, l'ID SPIP de l'article principal."
+        },
+        "slug": {
+          "$ref": "#/$defs/identifiant",
+          "description": "Slug d'URL du mouvement, figé après la migration ; le titre affiché peut évoluer sans modifier l'URL."
         },
         "nature": {
           "type": "string",
