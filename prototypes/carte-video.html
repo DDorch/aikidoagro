@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype — carte vidéo mouvement → vidéo</title>
+  <style>
+    :root {
+      --bg: #f4f1e9;
+      --panel: #fffdf8;
+      --ink: #25231f;
+      --muted: #6e685f;
+      --line: #ddd5c7;
+      --line-strong: #c5baa8;
+      --accent: #0e6b62;
+      --accent-soft: #e4f1ee;
+      --danger: #9c2f2f;
+      --danger-soft: #fbe9e7;
+      --ok: #2d5d35;
+      --ok-soft: #e9f2e8;
+      --warn: #7a5a12;
+      --warn-soft: #fbf3da;
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, select { font: inherit; }
+
+    button:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid #8bbdb6;
+      outline-offset: 2px;
+    }
+
+    .shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .masthead { margin-bottom: 22px; }
+
+    .prototype-flag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #faf7f0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    h2 { margin: 0 0 10px; font-size: 1.22rem; }
+    h3 { margin: 0 0 8px; font-size: 1rem; }
+    p { margin: 0 0 12px; }
+
+    .lead { max-width: 800px; color: var(--muted); font-size: 1.03rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; }
+    .tiny { color: var(--muted); font-size: 0.75rem; font-weight: 500; }
+    .mono { font-family: var(--mono); font-size: 0.9em; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 1px 0 rgba(37, 35, 31, 0.04);
+    }
+
+    .question-panel { margin-bottom: 18px; }
+    .question-panel ul { margin: 10px 0 0; padding-left: 20px; }
+    .question-panel li { margin: 5px 0; }
+
+    .panel-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-face {
+      margin-bottom: 14px;
+      padding: 22px 20px;
+      border-radius: 14px;
+      border: 1px dashed var(--line-strong);
+      background: #fbf9f3;
+    }
+
+    .card-face .face-kicker {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-face .face-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .card-face .face-hint { margin: 0; color: var(--muted); }
+
+    .card-video { margin-bottom: 14px; }
+
+    .video-meta {
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .video-meta strong { color: var(--ink); }
+
+    .tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--warn);
+      background: var(--warn-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .tag.neutral { color: var(--muted); background: #f7f4ee; }
+
+    .video-frame-wrap {
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #1f1e1b;
+    }
+
+    .video-frame { width: 100%; height: 100%; }
+    .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+    .video-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .no-video {
+      margin-bottom: 14px;
+      padding: 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .card-actions { display: grid; gap: 12px; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 7px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fffdf8;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .button:hover:not(:disabled) { background: #f7f1e6; }
+    .button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .button.primary { color: white; background: var(--accent); border-color: var(--accent); }
+    .button.primary:hover:not(:disabled) { background: #0b5a53; }
+    .button.ghost { background: transparent; }
+    .button.danger { color: var(--danger); border-color: #d9aaa5; background: #fff8f7; }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+    }
+
+    .rating-button {
+      display: grid;
+      justify-items: start;
+      gap: 2px;
+      min-height: 58px;
+      padding: 9px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: #fffdf8;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .rating-button:hover { background: #f7f1e6; }
+    .rating-button .rating-label { font-weight: 800; }
+    .rating-button .rating-sub { color: var(--muted); font-size: 0.8rem; }
+
+    .result-line {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f8f5ee;
+    }
+
+    .result-line strong { color: var(--ink); }
+
+    .message {
+      margin: 0 0 12px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #f8f5ee;
+    }
+
+    .message.error { color: var(--danger); background: var(--danger-soft); border-color: #e7b9b3; }
+    .message.ok { color: var(--ok); background: var(--ok-soft); border-color: #bdd6bf; }
+
+    .report-box {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbf8f1;
+    }
+
+    .report-box summary { cursor: pointer; font-weight: 700; }
+
+    .report-box .action-row { margin-top: 9px; }
+
+    /* State panel */
+    .state-block {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .state-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+
+    .state-dl {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 5px 12px;
+      margin: 0;
+    }
+
+    .state-dl dt { color: var(--muted); }
+    .state-dl dd { margin: 0; }
+
+    .state-list { margin: 0; padding-left: 20px; }
+    .state-list li { margin: 4px 0; }
+
+    .memory-card {
+      margin: 0 0 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbf8f1;
+    }
+
+    .memory-card:last-child { margin-bottom: 0; }
+    .memory-card h4 { margin: 0 0 6px; font-size: 0.94rem; }
+    .memory-card p { margin: 0 0 4px; color: var(--muted); font-size: 0.86rem; }
+    .memory-card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.86rem; }
+
+    /* Free play */
+    .sample-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sample-picker label { display: grid; gap: 4px; color: var(--muted); font-size: 0.85rem; }
+    .sample-picker select { max-width: 100%; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: white; }
+
+    .action-group { margin-bottom: 16px; }
+    .action-group:last-child { margin-bottom: 0; }
+    .action-group .action-row { margin-top: 8px; }
+
+    /* Guided walks */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab {
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: #fffdf8;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .tab.active { color: white; background: var(--accent); border-color: var(--accent); }
+
+    .walkthrough-copy {
+      margin-bottom: 14px;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbf8f1;
+    }
+
+    .steps { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .step-button {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      background: #fffdf8;
+      cursor: pointer;
+      text-align: left;
+    }
+    .step-button .step-index {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f0e9dd;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .step-button.current { border-color: var(--accent); background: var(--accent-soft); }
+    .step-button.current .step-index { color: white; background: var(--accent); }
+    .step-button.done { opacity: 0.58; }
+    .step-button:disabled { cursor: default; }
+    .step-button:not(:disabled):hover { background: var(--accent-soft); }
+
+    .walkthrough-actions { margin-top: 13px; }
+
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .shell { padding: 20px 14px 48px; }
+      .panel { padding: 14px; }
+      .rating-grid { grid-template-columns: 1fr; }
+      .state-dl { grid-template-columns: 1fr; }
+      .state-dl dt { margin-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="prototype-flag">Prototype jetable</div>
+      <h1>La carte « mouvement → vidéo »</h1>
+      <p class="lead">Un mouvement est proposé, l’utilisateur se le représente, révèle une vidéo, puis note la correspondance. Ce prototype sert à sentir où placer la note Anki et où placer le signalement d’un problème de vidéo.</p>
+    </header>
+
+    <section class="panel question-panel">
+      <h2>Question testée</h2>
+      <p>La vidéo ne correspond pas à ce que j’imaginais : est-ce une note de mémorisation, un problème de données, ou les deux ? Et comment la carte se comporte-t-elle avec plusieurs vidéos, une seule, ou aucune ?</p>
+      <ul>
+        <li><strong>Face :</strong> le mouvement complet, dans l’ordre situation, attaque, technique. La technique n’est pas cachée : c’est un contrôle de représentation, pas une question « retrouver le nom ».</li>
+        <li><strong>Vidéo :</strong> les doublons sont retirés, les vidéos spécifiques passent avant les vidéos générales, la première devient la référence de la carte. La vidéo générale de Christian Tissier est marquée.</li>
+        <li><strong>Plusieurs vidéos :</strong> on peut passer à la suivante et revenir, sans changer la note déjà donnée.</li>
+        <li><strong>Aucune vidéo :</strong> la carte n’est pas notable ; on peut signaler l’absence et passer.</li>
+        <li><strong>Notation :</strong> Encore, Difficile, Bon, Facile décrivent le degré de correspondance et sont mappés en FSRS 1 à 4. Les échéances sont simulées.</li>
+        <li><strong>Signalement :</strong> un problème de vidéo est enregistré à côté, sans modifier la note FSRS.</li>
+        <li><strong>Mémoire :</strong> la file, la révélation et la vidéo sélectionnée sont de la session ; les notes, signalements et compteurs restent dans la mémoire locale simulée.</li>
+      </ul>
+    </section>
+
+    <div class="layout">
+      <section class="panel card-panel" id="card-panel" aria-live="polite">
+        <div class="panel-heading"><span>La carte</span><span class="tiny">aperçu</span></div>
+        <div id="card-face" class="card-face"></div>
+        <div id="card-video" class="card-video" hidden>
+          <div id="video-meta" class="video-meta"></div>
+          <div class="video-frame-wrap"><div id="video-frame" class="video-frame"></div></div>
+          <div id="video-nav" class="video-nav"></div>
+        </div>
+        <div id="card-no-video" class="no-video" hidden></div>
+        <div id="card-actions" class="card-actions"></div>
+      </section>
+
+      <section class="panel" id="state-panel">
+        <div class="panel-heading"><span>État complet</span><span class="tiny">après chaque clic</span></div>
+        <div id="state-content"></div>
+      </section>
+    </div>
+
+    <section class="panel" id="freeplay-panel">
+      <div class="panel-heading"><span>Actions libres</span><span class="tiny">toutes les actions, sans garde-fou de parcours</span></div>
+      <p class="sub">Les actions impossibles sont refusées et affichées dans l’état. C’est le bac à sable pour tester les transitions.</p>
+      <div class="sample-picker">
+        <label for="sample-select">Charger une fiche de démonstration</label>
+        <select id="sample-select"></select>
+        <button type="button" class="button" id="load-sample">Charger</button>
+        <button type="button" class="button ghost" id="load-demo">Démo complète</button>
+      </div>
+      <div id="freeplay-groups"></div>
+    </section>
+
+    <section class="panel" id="walkthrough-panel">
+      <div class="panel-heading"><span>Parcours guidés</span><span class="tiny">chaque onglet réinitialise la démo</span></div>
+      <div id="walkthrough-content"></div>
+    </section>
+
+    <footer>
+      Prototype jetable : aucune donnée n’est enregistrée, aucune planification FSRS réelle n’est calculée. Les vidéos de démonstration sont chargées depuis YouTube.
+    </footer>
+  </main>
+
+  <script>
+    window.CardMachine = (() => {
+      "use strict";
+
+      const RATINGS = {
+        again: {
+          label: "Encore",
+          match: "La vidéo ne correspond pas à ce que j’imaginais",
+          fsrsGrade: 1,
+          dueLabel: "dans 10 minutes"
+        },
+        hard: {
+          label: "Difficile",
+          match: "Elle correspond partiellement",
+          fsrsGrade: 2,
+          dueLabel: "dans 1 jour"
+        },
+        good: {
+          label: "Bon",
+          match: "Elle correspond globalement",
+          fsrsGrade: 3,
+          dueLabel: "dans 3 jours"
+        },
+        easy: {
+          label: "Facile",
+          match: "Elle correspond parfaitement",
+          fsrsGrade: 4,
+          dueLabel: "dans 7 jours"
+        }
+      };
+
+      const RATING_ORDER = ["again", "hard", "good", "easy"];
+
+      const REPORT_REASONS = {
+        "mauvaise-video": { label: "Mauvaise vidéo" },
+        "generique": { label: "Vidéo générale" },
+        "lien-casse": { label: "Lien cassé" },
+        "aucune-video": { label: "Aucune vidéo" }
+      };
+
+      const REPORT_ORDER = ["mauvaise-video", "generique", "lien-casse", "aucune-video"];
+
+      // Données de démonstration issues du corpus SPIP.
+      // Les vidéos générales sont marquées explicitement ; les doublons sont volontairement présents dans rawVideos.
+      const SAMPLE_MOVEMENTS = {
+        "69": {
+          id: "69",
+          titre: "Tachi waza, Shomen uchi, Ikkyo",
+          rawVideos: [
+            { youtubeId: "II_00-Q7krM", generique: false, etiquette: "Vidéo de la fiche 1" },
+            { youtubeId: "Kg0qELpCIGA", generique: true, etiquette: "Vidéo générale — Aïkido Fondamental (Tissier)" },
+            { youtubeId: "Kg0qELpCIGA", generique: true, etiquette: "Vidéo générale — Aïkido Fondamental (Tissier)" }
+          ]
+        },
+        "121": {
+          id: "121",
+          titre: "Tachi waza, Chudan tsuki, Sankyo",
+          rawVideos: [
+            { youtubeId: "Kg0qELpCIGA", generique: true, etiquette: "Vidéo générale — Aïkido Fondamental (Tissier)" },
+            { youtubeId: "7hAhNVbQrUk", generique: false, etiquette: "Vidéo de la fiche 1" },
+            { youtubeId: "QgMkf1sC1WY", generique: false, etiquette: "Vidéo de la fiche 2" },
+            { youtubeId: "Kg0qELpCIGA", generique: true, etiquette: "Vidéo générale — Aïkido Fondamental (Tissier)" }
+          ]
+        },
+        "88": {
+          id: "88",
+          titre: "Tachi waza, Yokomen uchi, Ude kime nage",
+          rawVideos: [
+            { youtubeId: "Kg0qELpCIGA", generique: true, etiquette: "Vidéo générale — Aïkido Fondamental (Tissier)" }
+          ]
+        },
+        "201": {
+          id: "201",
+          titre: "Suwari waza, Kata dori, Nikyo",
+          rawVideos: [
+            { youtubeId: "Hz2J2kM5hus", generique: false, etiquette: "Vidéo de la fiche 1" },
+            { youtubeId: "lDejl6Eu-Dw", generique: false, etiquette: "Vidéo de la fiche 2" }
+          ]
+        },
+        "154": {
+          id: "154",
+          legacyIds: ["154", "180", "203"],
+          titre: "Tachi waza, Katate ryote dori, Shihoo nage",
+          rawVideos: [
+            { youtubeId: "vFNRD-_YEYo", generique: false, etiquette: "Vidéo de la fiche 1" },
+            { youtubeId: "7Vj485enEm8", generique: false, etiquette: "Vidéo de la fiche 2" },
+            { youtubeId: "vFNRD-_YEYo", generique: false, etiquette: "Vidéo de la fiche 1" },
+            { youtubeId: "vFNRD-_YEYo", generique: false, etiquette: "Vidéo de la fiche 1" }
+          ]
+        },
+        "49": {
+          id: "49",
+          titre: "Tachi waza, Mae Ryo kata dori, Sokumen Irimi nage",
+          rawVideos: []
+        }
+      };
+
+      function prepareVideos(rawVideos) {
+        const seen = new Set();
+        const unique = [];
+        for (const video of rawVideos) {
+          if (seen.has(video.youtubeId)) continue;
+          seen.add(video.youtubeId);
+          unique.push({ ...video });
+        }
+        // Les vidéos spécifiques passent avant les vidéos générales.
+        return unique.sort((a, b) => Number(a.generique) - Number(b.generique));
+      }
+
+      const MOVEMENTS = {};
+      for (const [id, movement] of Object.entries(SAMPLE_MOVEMENTS)) {
+        const videos = prepareVideos(movement.rawVideos);
+        MOVEMENTS[id] = {
+          ...movement,
+          videos,
+          rawVideoCount: movement.rawVideos.length
+        };
+      }
+
+      const DEFAULT_DECK = ["69", "121", "88", "201", "154", "49"];
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function createInitialState(deckIds = DEFAULT_DECK) {
+        const state = {
+          queue: [],
+          attempts: {},
+          cards: {},
+          attemptSequence: 0,
+          finished: false,
+          message: null,
+          lastAction: null
+        };
+
+        const seenCards = new Set();
+        for (const cardId of deckIds) {
+          if (!MOVEMENTS[cardId]) continue;
+          state.attemptSequence += 1;
+          const attemptId = cardId + "#" + state.attemptSequence;
+          state.queue.push(attemptId);
+          state.attempts[attemptId] = {
+            cardId,
+            revealed: false,
+            selectedVideo: 0,
+            rating: null,
+            skipped: false
+          };
+          if (!seenCards.has(cardId)) {
+            seenCards.add(cardId);
+            state.cards[cardId] = {
+              reviews: [],
+              reports: [],
+              skipped: 0,
+              requeued: 0
+            };
+          }
+        }
+
+        state.finished = state.queue.length === 0;
+        return state;
+      }
+
+      function getCurrent(state) {
+        if (state.finished || state.queue.length === 0) return null;
+        const attemptId = state.queue[0];
+        const attempt = state.attempts[attemptId];
+        if (!attempt) return null;
+        return {
+          attemptId,
+          attempt,
+          cardId: attempt.cardId,
+          movement: MOVEMENTS[attempt.cardId],
+          card: state.cards[attempt.cardId]
+        };
+      }
+
+      function isDone(attempt) {
+        return attempt.rating !== null || attempt.skipped;
+      }
+
+      function setMessage(next, kind, text, actionType) {
+        next.message = { kind, text };
+        next.lastAction = actionType;
+        return next;
+      }
+
+      function reject(state, text, actionType) {
+        return setMessage(clone(state), "error", text, actionType);
+      }
+
+      function reduce(state, action) {
+        const current = getCurrent(state);
+        if (!current) {
+          return reject(state, "Aucune carte en cours. La séance est terminée.", action.type);
+        }
+
+        const { attemptId, attempt, movement, card } = current;
+        const type = action.type;
+
+        if (type === "REVEAL") {
+          if (movement.videos.length === 0) {
+            return reject(state, "Aucune vidéo n’est disponible pour ce mouvement.", type);
+          }
+          if (isDone(attempt)) {
+            return reject(state, "Cette tentative est terminée.", type);
+          }
+          if (attempt.revealed) {
+            return reject(state, "La vidéo est déjà révélée.", type);
+          }
+          const next = clone(state);
+          next.attempts[attemptId].revealed = true;
+          return setMessage(next, "ok", "Vidéo révélée.", type);
+        }
+
+        if (type === "PREV_VIDEO" || type === "NEXT_VIDEO") {
+          if (movement.videos.length === 0) {
+            return reject(state, "Aucune vidéo n’est disponible pour ce mouvement.", type);
+          }
+          if (!attempt.revealed) {
+            return reject(state, "Il faut d’abord révéler la vidéo.", type);
+          }
+          const delta = type === "NEXT_VIDEO" ? 1 : -1;
+          const nextIndex = attempt.selectedVideo + delta;
+          if (nextIndex < 0) {
+            return reject(state, "Il n’y a pas de vidéo précédente.", type);
+          }
+          if (nextIndex >= movement.videos.length) {
+            return reject(state, "Il n’y a pas de vidéo suivante.", type);
+          }
+          const next = clone(state);
+          next.attempts[attemptId].selectedVideo = nextIndex;
+          return setMessage(next, "ok", "Vidéo " + (nextIndex + 1) + " sur " + movement.videos.length + ".", type);
+        }
+
+        if (type === "RATE") {
+          if (!action.rating || !RATINGS[action.rating]) {
+            return reject(state, "Note inconnue.", type);
+          }
+          if (movement.videos.length === 0) {
+            return reject(state, "Aucune vidéo : cette carte ne peut pas être notée.", type);
+          }
+          if (!attempt.revealed) {
+            return reject(state, "La vidéo doit être révélée avant la note.", type);
+          }
+          if (attempt.skipped) {
+            return reject(state, "Cette tentative a été passée sans note.", type);
+          }
+          if (attempt.rating) {
+            return reject(state, "Cette tentative a déjà une note. Utilisez « Revoir dans cette session » pour une nouvelle tentative.", type);
+          }
+
+          const rating = RATINGS[action.rating];
+          const next = clone(state);
+          next.attempts[attemptId].rating = action.rating;
+          next.cards[attempt.cardId].reviews.push({
+            attemptId,
+            ratingKey: action.rating,
+            fsrsGrade: rating.fsrsGrade,
+            dueLabel: rating.dueLabel
+          });
+          return setMessage(
+            next,
+            "ok",
+            "Note enregistrée : " + rating.label + " (FSRS " + rating.fsrsGrade + "/4, échéance simulée " + rating.dueLabel + ").",
+            type
+          );
+        }
+
+        if (type === "SKIP") {
+          if (isDone(attempt)) {
+            return reject(state, "Cette tentative est déjà terminée.", type);
+          }
+          const next = clone(state);
+          next.attempts[attemptId].skipped = true;
+          next.cards[attempt.cardId].skipped += 1;
+          return setMessage(next, "ok", "Carte passée sans note.", type);
+        }
+
+        if (type === "REPORT") {
+          const reason = REPORT_REASONS[action.reason];
+          if (!reason) {
+            return reject(state, "Motif de signalement inconnu.", type);
+          }
+
+          if (action.reason === "aucune-video") {
+            if (movement.videos.length > 0) {
+              return reject(state, "Cette fiche a des vidéos : choisissez un autre motif.", type);
+            }
+          } else {
+            if (movement.videos.length === 0) {
+              return reject(state, "Aucune vidéo à signaler sur cette fiche.", type);
+            }
+            if (!attempt.revealed) {
+              return reject(state, "La vidéo doit être révélée avant d’être signalée.", type);
+            }
+          }
+
+          const next = clone(state);
+          const video = movement.videos[attempt.selectedVideo] || null;
+          next.cards[attempt.cardId].reports.push({
+            attemptId,
+            reason: action.reason,
+            videoId: action.reason === "aucune-video" ? null : (video ? video.youtubeId : null)
+          });
+          return setMessage(next, "ok", "Signalement enregistré : " + reason.label + ". La note FSRS n’est pas modifiée.", type);
+        }
+
+        if (type === "REQUEUE") {
+          if (!attempt.rating) {
+            return reject(state, "Il faut d’abord noter la carte.", type);
+          }
+          const next = clone(state);
+          next.attemptSequence += 1;
+          const newAttemptId = attempt.cardId + "#" + next.attemptSequence;
+          next.attempts[newAttemptId] = {
+            cardId: attempt.cardId,
+            revealed: false,
+            selectedVideo: 0,
+            rating: null,
+            skipped: false
+          };
+          next.queue.push(newAttemptId);
+          next.cards[attempt.cardId].requeued += 1;
+          return setMessage(next, "ok", "Nouvelle tentative ajoutée à la fin de la file.", type);
+        }
+
+        if (type === "NEXT") {
+          if (!isDone(attempt)) {
+            return reject(state, "Notez la carte ou passez-la avant de continuer.", type);
+          }
+          const next = clone(state);
+          next.queue.shift();
+          if (next.queue.length === 0) next.finished = true;
+          return setMessage(next, "ok", next.finished ? "Séance terminée." : "Carte suivante.", type);
+        }
+
+        return reject(state, "Action inconnue : " + type + ".", "UNKNOWN");
+      }
+
+      return {
+        RATINGS,
+        RATING_ORDER,
+        REPORT_REASONS,
+        REPORT_ORDER,
+        MOVEMENTS,
+        DEFAULT_DECK,
+        createInitialState,
+        getCurrent,
+        reduce
+      };
+    })();
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CM = window.CardMachine;
+
+      const SCENARIOS = [
+        {
+          id: "plusieurs",
+          label: "Plusieurs vidéos",
+          description: "La fiche a une vidéo de la fiche et une vidéo générale. On révèle, on parcourt les vidéos, on note, puis on demande à revoir la carte dans la session. La file montre qu’une nouvelle tentative est créée.",
+          deck: ["69", "121"],
+          steps: [
+            { label: "Révéler la vidéo", action: { type: "REVEAL" } },
+            { label: "Vidéo suivante (générale)", action: { type: "NEXT_VIDEO" } },
+            { label: "Revenir à la vidéo de référence", action: { type: "PREV_VIDEO" } },
+            { label: "Noter « Bon »", action: { type: "RATE", rating: "good" } },
+            { label: "Revoir dans cette session", action: { type: "REQUEUE" } },
+            { label: "Carte suivante", action: { type: "NEXT" } }
+          ]
+        },
+        {
+          id: "generale",
+          label: "Vidéo générale seule",
+          description: "La fiche ne propose qu’une vidéo générale. Le signalement est un canal séparé : signaler ne change pas la note FSRS, et la note reste possible.",
+          deck: ["88", "69"],
+          steps: [
+            { label: "Révéler la vidéo", action: { type: "REVEAL" } },
+            { label: "Signaler « vidéo générale »", action: { type: "REPORT", reason: "generique" } },
+            { label: "Noter « Difficile »", action: { type: "RATE", rating: "hard" } },
+            { label: "Carte suivante", action: { type: "NEXT" } }
+          ]
+        },
+        {
+          id: "sans-video",
+          label: "Aucune vidéo",
+          description: "Sans vidéo, la carte ne peut pas être notée. On signale l’absence, on passe, puis on avance.",
+          deck: ["49", "201"],
+          steps: [
+            { label: "Signaler « aucune vidéo »", action: { type: "REPORT", reason: "aucune-video" } },
+            { label: "Passer sans noter", action: { type: "SKIP" } },
+            { label: "Carte suivante", action: { type: "NEXT" } }
+          ]
+        },
+        {
+          id: "avant-reveal",
+          label: "Noter avant de voir",
+          description: "La note est refusée tant que la vidéo n’est pas révélée. Le premier clic montre le refus, puis la vraie note se fait après révélation.",
+          deck: ["201", "69"],
+          steps: [
+            { label: "Tenter de noter « Bon » avant de révéler", action: { type: "RATE", rating: "good" } },
+            { label: "Révéler la vidéo", action: { type: "REVEAL" } },
+            { label: "Noter « Facile »", action: { type: "RATE", rating: "easy" } },
+            { label: "Carte suivante", action: { type: "NEXT" } }
+          ]
+        },
+        {
+          id: "signaler-sans-noter",
+          label: "Signaler sans noter",
+          description: "Un problème de données peut être signalé sans générer de note FSRS. Ici, on signale une mauvaise vidéo puis on passe sans noter.",
+          deck: ["121", "201"],
+          steps: [
+            { label: "Révéler la vidéo", action: { type: "REVEAL" } },
+            { label: "Signaler « mauvaise vidéo »", action: { type: "REPORT", reason: "mauvaise-video" } },
+            { label: "Passer sans noter", action: { type: "SKIP" } },
+            { label: "Carte suivante", action: { type: "NEXT" } }
+          ]
+        }
+      ];
+
+      let state = CM.createInitialState(CM.DEFAULT_DECK);
+      let activeScenarioId = null;
+      let activeStepIndex = 0;
+      let lastVideoKey = null;
+
+      const cardFace = document.getElementById("card-face");
+      const cardVideo = document.getElementById("card-video");
+      const cardNoVideo = document.getElementById("card-no-video");
+      const cardActions = document.getElementById("card-actions");
+      const videoMeta = document.getElementById("video-meta");
+      const videoFrame = document.getElementById("video-frame");
+      const videoNav = document.getElementById("video-nav");
+      const stateContent = document.getElementById("state-content");
+      const freeplayGroups = document.getElementById("freeplay-groups");
+      const sampleSelect = document.getElementById("sample-select");
+      const walkthroughContent = document.getElementById("walkthrough-content");
+
+      function escapeHTML(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function button(label, actionType, extraAttributes = "", className = "button") {
+        return '<button type="button" class="' + className + '" data-action="' + actionType + '" ' + extraAttributes + '>' + label + '</button>';
+      }
+
+      function ratingButtons(extraClass = "rating-grid") {
+        return '<div class="' + extraClass + '">' + CM.RATING_ORDER.map((key) => {
+          const rating = CM.RATINGS[key];
+          return '<button type="button" class="rating-button" data-action="RATE" data-rating="' + key + '">' +
+            '<span class="rating-label">' + escapeHTML(rating.label) + '</span>' +
+            '<span class="rating-sub">' + escapeHTML(rating.match) + '</span>' +
+            '</button>';
+        }).join("") + '</div>';
+      }
+
+      function reportButtons(reasons) {
+        return reasons.map((reason) => {
+          return '<button type="button" class="button" data-action="REPORT" data-reason="' + reason + '">' +
+            escapeHTML(CM.REPORT_REASONS[reason].label) + '</button>';
+        }).join("");
+      }
+
+      function actionGroup(title, body) {
+        return '<div class="action-group"><h3>' + title + '</h3>' + body + '</div>';
+      }
+
+      function buildFreeplay() {
+        freeplayGroups.innerHTML =
+          actionGroup("Carte", '<div class="action-row">' +
+            button("Révéler la vidéo", "REVEAL") +
+            button("Vidéo précédente", "PREV_VIDEO") +
+            button("Vidéo suivante", "NEXT_VIDEO") +
+            button("Passer sans noter", "SKIP") +
+            button("Revoir dans cette session", "REQUEUE") +
+            button("Carte suivante", "NEXT") +
+            '</div>') +
+          actionGroup("Notation Anki", ratingButtons()) +
+          actionGroup("Signalement <span class=\"tiny\">— n’affecte pas la note FSRS</span>",
+            '<div class="action-row">' + reportButtons(CM.REPORT_ORDER) + '</div>');
+
+        sampleSelect.innerHTML = Object.values(CM.MOVEMENTS).map((movement) => {
+          const count = movement.videos.length;
+          const suffix = count === 0 ? "aucune vidéo" : count === 1 ? "1 vidéo" : count + " vidéos";
+          return '<option value="' + movement.id + '">#' + movement.id + ' — ' + escapeHTML(movement.titre) + ' (' + suffix + ')</option>';
+        }).join("");
+
+        document.getElementById("load-sample").addEventListener("click", () => {
+          loadSample(sampleSelect.value);
+        });
+        document.getElementById("load-demo").addEventListener("click", () => {
+          activeScenarioId = null;
+          activeStepIndex = 0;
+          state = CM.createInitialState(CM.DEFAULT_DECK);
+          render();
+        });
+      }
+
+      function loadSample(cardId) {
+        if (!CM.MOVEMENTS[cardId]) return;
+        activeScenarioId = null;
+        activeStepIndex = 0;
+        state = CM.createInitialState([cardId]);
+        render();
+      }
+
+      function render() {
+        renderCard();
+        renderState();
+        renderWalkthrough();
+      }
+
+      function currentAttempt() {
+        return CM.getCurrent(state);
+      }
+
+      function faceStatus(attempt, movement) {
+        if (attempt.rating) return "noté « " + CM.RATINGS[attempt.rating].label + " »";
+        if (attempt.skipped) return "passé sans note";
+        if (movement.videos.length === 0) return "sans vidéo";
+        if (attempt.revealed) return "vidéo révélée";
+        return "face";
+      }
+
+      function renderCard() {
+        const current = currentAttempt();
+
+        if (!current) {
+          cardFace.innerHTML = '<div class="face-kicker">Séance</div>' +
+            '<h2 class="face-title">Séance terminée</h2>' +
+            '<p class="face-hint">Choisissez une fiche ou un parcours guidé pour recommencer.</p>';
+          cardVideo.hidden = true;
+          cardNoVideo.hidden = true;
+          cardActions.innerHTML = '';
+          clearVideoFrame();
+          return;
+        }
+
+        const { attempt, movement } = current;
+        const hint = attempt.rating
+          ? "Note enregistrée."
+          : attempt.skipped
+            ? "Carte passée sans note."
+            : movement.videos.length === 0
+              ? "Aucune vidéo n’est disponible pour ce mouvement."
+              : attempt.revealed
+                ? "Vidéo révélée."
+                : "Prenez un instant pour vous le représenter, puis révélez la vidéo.";
+
+        cardFace.innerHTML = '<div class="face-kicker">Mouvement</div>' +
+          '<h2 class="face-title">' + escapeHTML(movement.titre) + '</h2>' +
+          '<p class="face-hint">' + escapeHTML(hint) + '</p>';
+
+        const hasVideo = movement.videos.length > 0;
+
+        if (!hasVideo) {
+          cardNoVideo.hidden = false;
+          cardNoVideo.textContent = "Cette fiche ne contient aucune vidéo. Elle ne peut pas être notée ; vous pouvez signaler l’absence ou passer.";
+          cardVideo.hidden = true;
+          clearVideoFrame();
+        } else if (!attempt.revealed) {
+          cardNoVideo.hidden = true;
+          cardVideo.hidden = true;
+          clearVideoFrame();
+        } else {
+          cardNoVideo.hidden = true;
+          cardVideo.hidden = false;
+          renderVideo(current);
+        }
+
+        if (attempt.rating) {
+          const rating = CM.RATINGS[attempt.rating];
+          const reportSection = hasVideo
+            ? '<details class="report-box"><summary>Signaler un problème de vidéo</summary><div class="action-row">' +
+                reportButtons(["mauvaise-video", "generique", "lien-casse"]) +
+              '</div></details>'
+            : '';
+
+          cardActions.innerHTML =
+            '<div class="result-line"><strong>Note enregistrée :</strong> ' +
+              escapeHTML(rating.label) + ' · FSRS ' + rating.fsrsGrade + '/4 · échéance simulée ' + escapeHTML(rating.dueLabel) +
+            '</div>' +
+            '<div class="action-row">' +
+              button("Revoir dans cette session", "REQUEUE") +
+              button("Carte suivante", "NEXT", "", "button primary") +
+            '</div>' +
+            reportSection;
+          return;
+        }
+
+        if (attempt.skipped) {
+          const reportSection = hasVideo
+            ? '<details class="report-box"><summary>Signaler un problème de vidéo</summary><div class="action-row">' +
+                reportButtons(["mauvaise-video", "generique", "lien-casse"]) +
+              '</div></details>'
+            : '';
+
+          cardActions.innerHTML =
+            '<div class="result-line"><strong>Carte passée sans note.</strong> Aucune note FSRS n’a été créée.</div>' +
+            '<div class="action-row">' + button("Carte suivante", "NEXT", "", "button primary") + '</div>' +
+            reportSection;
+          return;
+        }
+
+        if (!hasVideo) {
+          cardActions.innerHTML =
+            '<div class="action-row">' +
+              button("Signaler l’absence de vidéo", "REPORT", 'data-reason="aucune-video"') +
+              button("Passer sans noter", "SKIP") +
+            '</div>';
+          return;
+        }
+
+        if (!attempt.revealed) {
+          cardActions.innerHTML =
+            '<div class="action-row">' +
+              button("Révéler la vidéo", "REVEAL", "", "button primary") +
+              button("Passer sans noter", "SKIP") +
+            '</div>';
+          return;
+        }
+
+        cardActions.innerHTML =
+          ratingButtons() +
+          '<div class="action-row">' +
+            button("Passer sans noter", "SKIP") +
+          '</div>' +
+          '<details class="report-box"><summary>Signaler un problème de vidéo</summary><div class="action-row">' +
+            reportButtons(["mauvaise-video", "generique", "lien-casse"]) +
+          '</div></details>';
+      }
+
+      function clearVideoFrame() {
+        if (lastVideoKey !== null) {
+          videoFrame.innerHTML = "";
+          lastVideoKey = null;
+        }
+      }
+
+      function renderVideo(current) {
+        const { attempt, movement } = current;
+        const video = movement.videos[attempt.selectedVideo];
+        if (!video) return;
+
+        const isGeneric = video.generique;
+        const rawCount = movement.rawVideoCount || movement.videos.length;
+        const rawNote = rawCount > movement.videos.length
+          ? ' <span class="tiny">(' + rawCount + ' occurrences dans la source, ' + movement.videos.length + ' distinctes)</span>'
+          : '';
+
+        videoMeta.innerHTML = '<strong>Vidéo ' + (attempt.selectedVideo + 1) + ' sur ' + movement.videos.length + '</strong> — ' +
+          escapeHTML(video.etiquette) +
+          (isGeneric ? '<span class="tag">Vidéo générale</span>' : '<span class="tag neutral">Vidéo de la fiche</span>') +
+          rawNote;
+
+        videoNav.innerHTML =
+          '<button type="button" class="button" data-action="PREV_VIDEO"' + (attempt.selectedVideo === 0 ? ' disabled' : '') + '>Vidéo précédente</button>' +
+          '<button type="button" class="button" data-action="NEXT_VIDEO"' + (attempt.selectedVideo === movement.videos.length - 1 ? ' disabled' : '') + '>Vidéo suivante</button>';
+
+        const key = current.attemptId + ":" + video.youtubeId;
+        if (key !== lastVideoKey) {
+          videoFrame.innerHTML = "";
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube.com/embed/" + video.youtubeId + "?rel=0";
+          iframe.title = video.etiquette;
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.allowFullscreen = true;
+          videoFrame.appendChild(iframe);
+          lastVideoKey = key;
+        }
+      }
+
+      function movementTitle(cardId) {
+        return CM.MOVEMENTS[cardId] ? CM.MOVEMENTS[cardId].titre : cardId;
+      }
+
+      function renderState() {
+        const current = currentAttempt();
+        const message = state.message
+          ? '<p class="message ' + state.message.kind + '">' + escapeHTML(state.message.text) + '</p>'
+          : '<p class="sub">Aucune action depuis le chargement.</p>';
+
+        let currentBlock;
+        if (!current) {
+          currentBlock = '<p>Séance terminée.</p>';
+        } else {
+          const { attemptId, attempt, movement } = current;
+          const selected = movement.videos.length > 0
+            ? (movement.videos[attempt.selectedVideo] || null)
+            : null;
+
+          currentBlock =
+            '<dl class="state-dl">' +
+              '<dt>Carte</dt><dd>#' + movement.id + ' — ' + escapeHTML(movement.titre) + '</dd>' +
+              '<dt>Tentative</dt><dd class="mono">' + attemptId + '</dd>' +
+              '<dt>État</dt><dd>' + escapeHTML(faceStatus(attempt, movement)) + '</dd>' +
+              '<dt>Vidéo</dt><dd>' +
+                (movement.videos.length === 0
+                  ? 'aucune'
+                  : (selected
+                    ? (attempt.revealed
+                      ? (attempt.selectedVideo + 1) + '/' + movement.videos.length + ' — ' + escapeHTML(selected.etiquette)
+                      : 'masquée (' + movement.videos.length + ' disponible' + (movement.videos.length > 1 ? 's' : '') + ')')
+                    : '—')) +
+              '</dd>' +
+              (movement.legacyIds ? '<dt>Fiche fusionnée</dt><dd class="mono">' + movement.legacyIds.join(", ") + '</dd>' : '') +
+            '</dl>';
+        }
+
+        const queueHtml = state.queue.length === 0
+          ? '<p class="sub">File vide.</p>'
+          : '<ol class="state-list">' + state.queue.map((attemptId) => {
+              const attempt = state.attempts[attemptId];
+              return '<li><span class="mono">' + attemptId + '</span> — ' + escapeHTML(movementTitle(attempt.cardId)) + '</li>';
+            }).join("") + '</ol>';
+
+        const memoryHtml = Object.entries(state.cards).map(([cardId, card]) => {
+          const parts = [];
+          if (card.reviews.length > 0) {
+            parts.push('<p><strong>Révisions</strong></p><ul>' + card.reviews.map((review) => {
+              const rating = CM.RATINGS[review.ratingKey];
+              return '<li>Tentative <span class="mono">' + escapeHTML(review.attemptId) + '</span> — ' +
+                escapeHTML(rating.label) + ' · FSRS ' + review.fsrsGrade + '/4 · échéance simulée ' + escapeHTML(review.dueLabel) + '</li>';
+            }).join("") + '</ul>');
+          }
+          if (card.reports.length > 0) {
+            parts.push('<p><strong>Signalements</strong></p><ul>' + card.reports.map((report) => {
+              const reason = CM.REPORT_REASONS[report.reason];
+              const videoLabel = report.videoId
+                ? (CM.MOVEMENTS[cardId].videos.find((video) => video.youtubeId === report.videoId) || { etiquette: report.videoId }).etiquette
+                : "—";
+              return '<li>Tentative <span class="mono">' + escapeHTML(report.attemptId) + '</span> — ' +
+                escapeHTML(reason.label) + ' · vidéo ' + escapeHTML(videoLabel) + '</li>';
+            }).join("") + '</ul>');
+          }
+          if (card.skipped > 0) parts.push('<p>Passages sans note : <strong>' + card.skipped + '</strong></p>');
+          if (card.requeued > 0) parts.push('<p>Revoirs demandés : <strong>' + card.requeued + '</strong></p>');
+
+          return '<div class="memory-card">' +
+            '<h4>#' + escapeHTML(cardId) + ' — ' + escapeHTML(movementTitle(cardId)) + '</h4>' +
+            (parts.length > 0 ? parts.join("") : '<p>Aucune activité pour l’instant.</p>') +
+          '</div>';
+        }).join("");
+
+        stateContent.innerHTML =
+          '<div class="state-block">' +
+            '<h3>Session en cours</h3>' +
+            currentBlock +
+          '</div>' +
+          '<div class="state-block">' +
+            '<h3>Dernière action</h3>' +
+            message +
+          '</div>' +
+          '<div class="state-block">' +
+            '<h3>File</h3>' +
+            queueHtml +
+          '</div>' +
+          '<div class="state-block">' +
+            '<h3>Mémoire locale simulée</h3>' +
+            '<p class="sub">Ce que le prototype conserverait par carte : notes, échéances simulées, signalements et compteurs. La file et la vidéo affichée ne sont que l’état de session.</p>' +
+            memoryHtml +
+          '</div>';
+      }
+
+      function renderWalkthrough() {
+        const tabs = SCENARIOS.map((scenario) => {
+          return '<button type="button" class="tab' + (scenario.id === activeScenarioId ? ' active' : '') +
+            '" data-scenario-tab="' + scenario.id + '">' + escapeHTML(scenario.label) + '</button>';
+        }).join("");
+
+        let content;
+        if (!activeScenarioId) {
+          content = '<p class="sub">Choisissez un scénario. Chaque onglet réinitialise l’état sur une fiche ou une petite file de démonstration. Les actions hors parcours effacent le scénario actif.</p>';
+        } else {
+          const scenario = SCENARIOS.find((item) => item.id === activeScenarioId);
+          const steps = scenario.steps.map((step, index) => {
+            const classes = "step-button" + (index === activeStepIndex ? " current" : "") +
+              (index < activeStepIndex ? " done" : "");
+            const disabled = index > activeStepIndex ? " disabled" : "";
+            return '<li><button type="button" class="' + classes + '" data-step="' + index + '"' + disabled + '>' +
+              '<span class="step-index">' + (index + 1) + '</span>' +
+              '<span>' + escapeHTML(step.label) + '</span>' +
+              '</button></li>';
+          }).join("");
+
+          const finished = activeStepIndex >= scenario.steps.length;
+
+          content =
+            '<div class="walkthrough-copy"><strong>' + escapeHTML(scenario.label) + '</strong> — ' + escapeHTML(scenario.description) + '</div>' +
+            '<ol class="steps">' + steps + '</ol>' +
+            (finished ? '<p class="message ok">Parcours terminé.</p>' : '') +
+            '<div class="walkthrough-actions"><button type="button" class="button ghost" data-restart-scenario="' + scenario.id + '">Recommencer ce parcours</button></div>';
+        }
+
+        walkthroughContent.innerHTML = '<div class="tabs">' + tabs + '</div>' + content;
+      }
+
+      function renderAll() {
+        render();
+      }
+
+      document.addEventListener("click", (event) => {
+        const actionButton = event.target.closest("[data-action]");
+        if (actionButton) {
+          const type = actionButton.dataset.action;
+          const action = { type };
+          if (type === "RATE") action.rating = actionButton.dataset.rating;
+          if (type === "REPORT") action.reason = actionButton.dataset.reason;
+
+          // Toute action hors du parcours guidé quitte le scénario actif.
+          activeScenarioId = null;
+          activeStepIndex = 0;
+          state = CM.reduce(state, action);
+          renderAll();
+        }
+      });
+
+      walkthroughContent.addEventListener("click", (event) => {
+        const tab = event.target.closest("[data-scenario-tab]");
+        if (tab) {
+          const scenario = SCENARIOS.find((item) => item.id === tab.dataset.scenarioTab);
+          if (!scenario) return;
+          activeScenarioId = scenario.id;
+          activeStepIndex = 0;
+          state = CM.createInitialState(scenario.deck);
+          sampleSelect.value = scenario.deck[0];
+          renderAll();
+          return;
+        }
+
+        const restart = event.target.closest("[data-restart-scenario]");
+        if (restart) {
+          const scenario = SCENARIOS.find((item) => item.id === restart.dataset.restartScenario);
+          if (!scenario) return;
+          activeScenarioId = scenario.id;
+          activeStepIndex = 0;
+          state = CM.createInitialState(scenario.deck);
+          sampleSelect.value = scenario.deck[0];
+          renderAll();
+          return;
+        }
+
+        const stepButton = event.target.closest("[data-step]");
+        if (!stepButton || stepButton.disabled) return;
+        if (!activeScenarioId) return;
+
+        const scenario = SCENARIOS.find((item) => item.id === activeScenarioId);
+        if (!scenario) return;
+        const stepIndex = Number(stepButton.dataset.step);
+        if (stepIndex !== activeStepIndex) return;
+        const step = scenario.steps[stepIndex];
+        if (!step) return;
+
+        state = CM.reduce(state, step.action);
+        activeStepIndex += 1;
+        renderAll();
+      });
+
+      buildFreeplay();
+      sampleSelect.value = CM.DEFAULT_DECK[0];
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
