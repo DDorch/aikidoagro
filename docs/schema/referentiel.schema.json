@@ -186,12 +186,16 @@
     "video": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["url"],
+      "required": ["url", "generique"],
       "properties": {
         "url": {
           "type": "string",
           "format": "uri",
           "description": "URL de la vidéo."
+        },
+        "generique": {
+          "type": "boolean",
+          "description": "Qualifie une vidéo générale réutilisée sur plusieurs mouvements (ex. Aïkido Fondamental de Christian Tissier), par opposition à une vidéo dédiée."
         },
         "titre": {
           "type": "string",
