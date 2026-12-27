@@ -9,6 +9,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const SPEEDS = [1, 0.5, 0.25, 0.1];
+// Base des médias (motion.json + figures). « media/ » par défaut (galerie) ; les pages du site
+// passent par window.KAMAE_MEDIA_BASE (chemin absolu depuis la racine du site).
+const MEDIA_BASE = (typeof window !== 'undefined' && window.KAMAE_MEDIA_BASE) || 'media/';
 const loader = new GLTFLoader();
 const figureCache = new Map();   // file -> Promise<{scene, bones: Map}>
 let ui = null;                   // the one stage and control bar, moved into whichever technique is open
@@ -105,7 +108,7 @@ function buildUI() {
 
 function loadFigure(file) {
   if (!figureCache.has(file)) {
-    figureCache.set(file, loader.loadAsync('media/' + file).then(gltf => {
+    figureCache.set(file, loader.loadAsync(MEDIA_BASE + file).then(gltf => {
       const bones = new Map();
       gltf.scene.traverse(o => {
         if (o.isBone) bones.set(o.name, o);
@@ -138,7 +141,7 @@ async function open(media) {
   ui.loading.style.display = '';
   for (const child of [...ui.scene.children]) if (child.userData.figure) ui.scene.remove(child);
   const figuresByChar = JSON.parse(media.dataset.figures);
-  const meta = await fetch(`media/${slug}.motion.json`).then(r => r.json());
+  const meta = await fetch(`${MEDIA_BASE}${slug}.motion.json`).then(r => r.json());
   const bytes = Uint8Array.from(atob(meta.data), c => c.charCodeAt(0));
   const data = new Float32Array(bytes.buffer);
   const nb = meta.bones.length, nm = meta.moving.length;

@@ -1,8 +1,11 @@
 ---
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import VideoFacade from '../../components/VideoFacade.astro';
 import Description from '../../components/Description.astro';
+import AnimeeKamae from '../../components/AnimeeKamae.astro';
 import { data, entite, routeMouvement, titreMouvement, routeEntite, videosDe, idVideo } from '../../lib/ref';
 
 export function getStaticPaths() {
@@ -14,6 +17,15 @@ export function getStaticPaths() {
 
 const { mouvement: m } = Astro.props;
 const base = import.meta.env.BASE_URL;
+// Animation 3D si un export kamae existe pour ce mouvement (public/kamae/media/<slug>.motion.json).
+const kamaeFile = fileURLToPath(new URL(`../../../public/kamae/media/${m.slug}.motion.json`, import.meta.url));
+let kamaePhases = null;
+if (fs.existsSync(kamaeFile)) {
+  try {
+    kamaePhases = JSON.parse(fs.readFileSync(kamaeFile, 'utf8')).phases
+      .map((p) => ({ t: p.t, name: p.pose }));
+  } catch { kamaePhases = null; }
+}
 const titre = titreMouvement(m);
 const videos = videosDe(m); // dédiées d'abord, puis générales
 const situation = m.situationId ? entite('situations', m.situationId) : null;
@@ -90,6 +102,16 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
     </p>
   )}
 
+  {kamaePhases && (
+    <section class="mb-8" aria-labelledby="animee">
+      <h2 id="animee" class="text-2xl font-bold mb-2">Animation 3D de la technique</h2>
+      <p class="text-sm text-encre-doux mb-2">
+        Schéma animé lu sur la vidéo de référence : faites tourner, zoomez, ralentissez, sautez d'une étape à l'autre.
+      </p>
+      <AnimeeKamae slug={m.slug} phases={kamaePhases} />
+    </section>
+  )}
+
   {m.description && (
     <section class="mb-8" aria-labelledby="description">
       <h2 id="description" class="text-2xl font-bold mb-2">Description</h2>
@@ -132,4 +154,38 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
       </a>
     )}
   </p>
+
+  {kamaePhases && (
+    <>
+      <script is:inline define:vars={{ kamaeBase: base + 'kamae/' }}>
+        window.KAMAE_MEDIA_BASE = kamaeBase + 'media/';
+      </script>
+      <script is:inline type="importmap">
+        {JSON.stringify({ imports: {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        } })}
+      </script>
+      <script is:inline type="module" src={base + 'kamae/viewer.js'}></script>
+      <script is:inline>
+        for (const list of document.querySelectorAll('.phases')) {
+          const buttons = [...list.querySelectorAll('.phase')];
+          for (const b of buttons) b.addEventListener('click', () => {
+            const media = list.closest('.tech')?.querySelector('.media');
+            if (media && media.dataset.mode === '3d' && window.kamaeViewer) {
+              window.kamaeViewer.seek(parseFloat(b.dataset.t));
+            }
+          });
+        }
+        // Ouverture automatique de la vue 3D (le module viewer est différé : DOMContentLoaded est
+        // après son exécution).
+        document.addEventListener('DOMContentLoaded', () => {
+          for (const media of document.querySelectorAll('.media[data-figures]')) {
+            const b = media.querySelector('.mode[data-mode="3d"]');
+            if (b) b.click();
+          }
+        });
+      </script>
+    </>
+  )}
 </Base>

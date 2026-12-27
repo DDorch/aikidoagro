@@ -1,0 +1,53 @@
+---
+// Animation 3D d'un mouvement : le viewer three.js de kamae (public/kamae/viewer.js) lit
+// public/kamae/media/<slug>.motion.json. Le contrat DOM suit celui de la galerie
+// prototypes/kamae-3d : article.tech > .media[data-slug][data-figures] avec <video>, .modes, .phases.
+const { slug, phases } = Astro.props;
+const figures = { tori: 'tori.gltf.json', uke1: 'uke1.gltf.json' };
+---
+
+<article class="tech kamae">
+  <div class="media" data-slug={slug} data-figures={JSON.stringify(figures)}>
+    <video id={`v-${slug}`} controls muted playsinline preload="none"></video>
+    <div class="modes" role="group" aria-label="Mode de visionnage">
+      <button type="button" class="mode" data-mode="3d">3D — tourner, zoomer, ralentir</button>
+    </div>
+  </div>
+  <ul class="phases" data-video={`v-${slug}`} aria-label="Étapes de la technique">
+    {phases.map((p, i) => (
+      <li>
+        <button type="button" class="phase" data-t={p.t}>
+          <span class="num">{i + 1}</span>
+          <span class="pname">{p.name}</span>
+          <span class="pt">{p.t.toFixed(1)}s</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</article>
+
+<style is:global>
+  .kamae { margin: 0; }
+  .kamae .media video { display: none; }
+  .kamae .modes { display: flex; gap: 6px; margin-top: 8px; }
+  .kamae .mode { padding: 5px 12px; border: 1px solid #d6d3d1; border-radius: 999px; background: #fff; color: #1c1917; font: inherit; font-size: 13px; cursor: pointer; }
+  .kamae .mode.on { border-color: #991b1b; color: #991b1b; }
+  .kamae .stage { position: relative; width: 100%; aspect-ratio: 16/9; background: #d9dbd6; border-radius: 4px; overflow: hidden; touch-action: none; }
+  .kamae .stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+  .kamae .stage .note { position: absolute; right: 8px; bottom: 8px; font: 400 11px/1.3 monospace; color: #4a5160; background: rgb(255 255 255 / .7); padding: 2px 6px; border-radius: 4px; }
+  .kamae .stage .phase-label { position: absolute; left: 10px; top: 8px; font: 700 18px/1.2 sans-serif; color: #1b2130; }
+  .kamae .stage .phase-label:empty { display: none; }
+  .kamae .stage .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 500 14px/1.4 sans-serif; color: #3a4150; }
+  .kamae .vbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; font: 400 12px/1 monospace; }
+  .kamae .vbar button, .kamae .vbar select { padding: 5px 9px; border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; font: inherit; cursor: pointer; }
+  .kamae .vbar button.on { border-color: #991b1b; color: #991b1b; }
+  .kamae .vbar input[type=range] { flex: 1 1 160px; min-width: 120px; accent-color: #991b1b; }
+  .kamae .vbar .time { color: #44403c; font-variant-numeric: tabular-nums; min-width: 9ch; }
+  .kamae .vbar .group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .kamae .phases { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 14px 0 0; }
+  .kamae .phase { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid #d6d3d1; border-radius: 999px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  .kamae .phase:hover, .kamae .phase.on { border-color: #991b1b; color: #991b1b; }
+  .kamae .phase .num { display: inline-flex; width: 20px; height: 20px; border-radius: 999px; background: #f5f5f4; align-items: center; justify-content: center; font-size: 11px; }
+  .kamae .phase.on .num { background: #991b1b; color: #fff; }
+  .kamae .phase .pt { color: #44403c; font-variant-numeric: tabular-nums; }
+</style>
