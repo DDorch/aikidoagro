@@ -62,8 +62,8 @@
   white-space: normal;
 }
 
-/* Façade vidéo : miniature cliquable, lecteur chargé à la demande. */
-.video-facade { position: relative; }
+/* Façade vidéo : bloc cliquable (hauteur 16/9), lecteur chargé à la demande. */
+.video-facade { position: relative; aspect-ratio: 16 / 9; }
 .video-facade img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
 .video-facade .video-appel {
   position: absolute;
