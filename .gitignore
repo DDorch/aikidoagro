@@ -8,3 +8,6 @@ dist/
 
 # Captures de vérification visuelle (hors dépôt)
 captures-verif/
+
+# Extraction de documents (scratch)
+.cache/
