@@ -1,2 +1,7 @@
 # Archive de l'ancien site SPIP (hors dépôt)
 material_old_spip_website/
+
+# Dépendances et sortie de build
+node_modules/
+dist/
+.astro/

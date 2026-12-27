@@ -1,0 +1,30 @@
+{
+  "name": "aikidoagro",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site statique Aïkido Agro : référentiel des techniques d'aïkido et révision vidéo",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "postbuild": "pagefind --site dist",
+    "validate": "node scripts/validate-data.mjs",
+    "migrate": "node scripts/migrate-spip.mjs"
+  },
+  "dependencies": {
+    "@astrojs/vue": "^7.1.7",
+    "@pagefind/default-ui": "^1.6.0",
+    "astro": "^7.5.3",
+    "marked": "^18.4.4",
+    "ts-fsrs": "^6.0.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "pagefind": "^1.6.0",
+    "tailwindcss": "^4.3.5"
+  }
+}
