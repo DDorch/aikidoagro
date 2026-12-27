@@ -14,11 +14,13 @@ import Base from '../../layouts/Base.astro';
   </p>
 
   <div id="recherche" class="pagefind-ui"></div>
+  <p id="annonce-recherche" class="sr-only" aria-live="polite"></p>
 </Base>
 
 <script>
   import { PagefindUI } from '@pagefind/default-ui';
   import '@pagefind/default-ui/css/ui.css';
+  import { pagefindFr } from '../../lib/pagefind-fr';
 
   // L'index est généré après le build (pagefind --site dist) ; pendant le
   // développement, lancer `npm run build` une fois pour l'obtenir.
@@ -27,5 +29,18 @@ import Base from '../../layouts/Base.astro';
     bundlePath: import.meta.env.BASE_URL + 'pagefind/',
     showSubResults: true,
     showEmptyFilters: false,
+    // Traduction française explicite : la détection automatique de langue du
+    // bundle npm ne sélectionne pas « fr » (vérifié en navigateur).
+    translations: pagefindFr,
   });
+
+  // Annonce des résultats aux technologies d'assistance : l'UI Pagefind affiche
+  // le compte de résultats sans région aria-live ; on la duplicate ici.
+  const annonce = document.getElementById('annonce-recherche');
+  const zone = document.getElementById('recherche');
+  new MutationObserver(() => {
+    const message = zone.querySelector('.pagefind-ui__message');
+    const texte = message ? message.textContent.trim() : '';
+    if (texte && texte !== annonce.textContent) annonce.textContent = texte;
+  }).observe(zone, { subtree: true, childList: true, characterData: true });
 </script>
