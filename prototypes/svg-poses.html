@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype — bibliothèque de poses SVG pour les mouvements</title>
+<!--
+  PROTOTYPE JETABLE — à jeter après usage, ne pas promote sans réécriture.
+
+  Question : « Une bibliothèque de poses de base (SVG) pour les deux
+  personnages permet-elle de dessiner le découpage en étapes des
+  mouvements du référentiel, et à quoi ressemblerait le résultat ? »
+
+  Hypothèse testée : une pose = des données (positions articulaires
+  locales) ; une étape = deux poses + flèches ; un mouvement = une suite
+  d'étapes. Les trois variantes partagent ce modèle de données mais
+  répondent differemment à « à quoi ça ressemble » :
+
+    A — Planche pas à pas : bâtonnets articulés, 4 étapes numérotées,
+        flèches de trajectoire. (style technique bon marché)
+    B — Silhouettes kimono : mêmes étapes, rendu silhouette gi/hakama
+        proche des traits du guide FFAA, en grille 2×2 plus grande.
+    C — Atelier : bibliothèque de poses consultable + lecteur d'étapes
+        avec fantôme de l'étape précédente. (teste le modèle lui-même)
+
+  Hôte final envisioned : la page mouvement (src/pages/mouvements/[route].astro),
+  entre la vidéo et les sources. Prototype autonome comme carte-video.html.
+-->
+<style>
+  :root {
+    --papier: #fafaf9; --encre: #1c1917; --encre-doux: #44403c;
+    --bordure: #d6d3d1; --roi: #991b1b; --or: #a16207; --panneau: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--encre);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+  header { max-width: 1000px; margin: 0 auto; padding: 24px 16px 8px; }
+  .jetable { display: inline-block; background: var(--roi); color: #fff; font-weight: 700;
+    font-size: 12px; letter-spacing: .08em; padding: 2px 10px; border-radius: 999px; }
+  h1 { font-size: 22px; margin: 10px 0 4px; }
+  .question { color: var(--encre-doux); max-width: 70ch; }
+  .sources { font-size: 13px; color: var(--encre-doux); }
+  main { max-width: 1000px; margin: 0 auto; padding: 8px 16px 90px; }
+  .etape-carte { background: var(--panneau); border: 1px solid var(--bordure); border-radius: 12px;
+    padding: 10px; }
+  .etape-carte svg { width: 100%; height: auto; display: block; }
+  .etape-num { display: inline-flex; width: 22px; height: 22px; border-radius: 999px;
+    background: var(--encre); color: #fff; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; margin-right: 6px; }
+  .etape-titre { font-weight: 700; font-size: 14px; margin: 8px 0 2px; }
+  .etape-texte { font-size: 13px; color: var(--encre-doux); margin: 0; }
+  .grille-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .grille-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .legende { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; margin: 6px 0 14px; }
+  .legende span b { font-weight: 700; }
+  .toris { color: var(--roi); } .ukes { color: #57534e; }
+  /* variante C */
+  .atelier { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 18px; }
+  @media (max-width: 800px) { .atelier { grid-template-columns: 1fr; } }
+  .biblio { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .vignette { background: var(--panneau); border: 1px solid var(--bordure); border-radius: 10px;
+    padding: 6px; font-size: 12px; }
+  .vignette svg { width: 100%; height: auto; display: block; }
+  .vignette .nom { font-weight: 600; margin-top: 2px; }
+  .vignette .partage { color: var(--or); font-size: 11px; }
+  .lecteur svg { width: 100%; height: auto; background: var(--panneau); border: 1px solid var(--bordure);
+    border-radius: 12px; }
+  .lecteur input[type=range] { width: 100%; }
+  .lecteur .etiquettes { display: flex; justify-content: space-between; font-size: 12px; color: var(--encre-doux); }
+  h2 { font-size: 17px; margin: 18px 0 8px; }
+  /* barre flottante de switch */
+  #barre { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; background: var(--encre); color: #fff;
+    border-radius: 999px; padding: 6px 10px; box-shadow: 0 6px 20px rgb(0 0 0 / .35); z-index: 50; }
+  #barre button { background: #fff; color: var(--encre); border: 0; border-radius: 999px;
+    width: 30px; height: 30px; font-size: 16px; cursor: pointer; }
+  #barre .nom { font-size: 13px; min-width: 210px; text-align: center; }
+  #barre .etat { font-size: 11px; opacity: .75; }
+</style>
+</head>
+<body>
+<header>
+  <span class="jetable">PROTOTYPE JETABLE</span>
+  <h1>Découper les mouvements en étapes avec deux personnages vectoriels</h1>
+  <p class="question">Une bibliothèque de poses de base (SVG) pour tori et uke permet-elle de
+  dessiner le découpage en étapes des mouvements, et à quoi ressemblerait le résultat ?
+  Les trois variantes partagent le même modèle de données (une pose = des coordonnées
+  articulaires locales ; une étape = deux poses + flèches) mais répondent différemment à
+  la question du style.</p>
+  <p class="sources">Repères : guide débutant FFAA présent sur le site et l'ancien guide
+  aikidosaintcloud (schémas statiques, une pose par technique, peu parlants) ·
+  <a href="https://github.com/jop3/kamae">kamae</a> (moteur Godot MIT de poses/techniques) ·
+  <a href="https://github.com/abuxton/my-hanmi">my-hanmi</a> (diagrammes de pas, MIT, un seul fichier HTML).</p>
+</header>
+<main id="racine"></main>
+<div id="barre">
+  <button id="prec" aria-label="Variante précédente">‹</button>
+  <span class="nom" id="nom-variant"></span>
+  <button id="suiv" aria-label="Variante suivante">›</button>
+  <span class="etat" id="etat"></span>
+</div>
+
+<script>
+"use strict";
+/* ================== DONNÉES ================== */
+const SOL = 200; /* ordonnée du sol dans l'espace de la scène */
+
+/* Une pose = coordonnées articulaires LOCALES, origine entre les pieds,
+   le sol à y=0, y croissant vers le bas (repère SVG).
+   R = côté proche du spectateur, L = côté éloigné.
+   Une pose se place dans une scène par translation (dx) et miroir (flip). */
+const POSES = {
+  "debout": {
+    head:[4,-158], chest:[2,-128], hip:[0,-90],
+    elbowR:[10,-105], handR:[16,-75], elbowL:[-8,-105], handL:[-4,-75],
+    kneeR:[8,-45], footR:[10,0], kneeL:[-10,-45], footL:[-12,0],
+  },
+  "hanmi": { /* ai hanmi, bras prêts */
+    head:[8,-156], chest:[4,-126], hip:[0,-88],
+    elbowR:[16,-102], handR:[30,-110], elbowL:[-6,-100], handL:[6,-108],
+    kneeR:[20,-45], footR:[26,0], kneeL:[-12,-45], footL:[-18,0],
+  },
+  "saisie-uke": { /* uke, face +x, bras tendus vers les épaules de tori */
+    head:[-2,-156], chest:[0,-126], hip:[-4,-88],
+    elbowR:[18,-124], handR:[38,-130], elbowL:[14,-118], handL:[36,-122],
+    kneeR:[10,-45], footR:[16,0], kneeL:[-12,-45], footL:[-20,0],
+  },
+  "saisie-tori": { /* tori debout, bras légèrement écartés */
+    head:[4,-158], chest:[2,-128], hip:[0,-90],
+    elbowR:[14,-100], handR:[20,-72], elbowL:[-10,-100], handL:[-14,-72],
+    kneeR:[8,-45], footR:[10,0], kneeL:[-10,-45], footL:[-12,0],
+  },
+  "pivot-tori": { /* tori accroupi, a déjà tourné vers uke, bras R tendu */
+    head:[0,-140], chest:[-2,-112], hip:[0,-78],
+    elbowR:[16,-96], handR:[32,-88], elbowL:[-10,-98], handL:[-4,-84],
+    kneeR:[16,-40], footR:[20,0], kneeL:[-12,-40], footL:[-18,0],
+  },
+  "porte-uke": { /* uke déséquilibré, son bras R se fait conduire */
+    head:[-6,-150], chest:[-4,-120], hip:[-8,-84],
+    elbowR:[10,-118], handR:[24,-108], elbowL:[-14,-112], handL:[-24,-100],
+    kneeR:[8,-44], footR:[12,0], kneeL:[-14,-44], footL:[-20,0],
+  },
+  "controle-ikkyo-tori": { /* tori penché, avant-bras R appuie sur le coude */
+    head:[-6,-138], chest:[-8,-110], hip:[-4,-76],
+    elbowR:[16,-100], handR:[30,-96], elbowL:[2,-96], handL:[16,-84],
+    kneeR:[10,-38], footR:[14,0], kneeL:[-14,-40], footL:[-20,0],
+  },
+  "controle-ikkyo-uke": { /* uke penché, son bras R plié derrière le dos */
+    head:[10,-140], chest:[8,-112], hip:[2,-80],
+    elbowR:[-6,-104], handR:[-2,-84], elbowL:[-12,-108], handL:[-20,-96],
+    kneeR:[12,-42], footR:[18,0], kneeL:[-10,-42], footL:[-16,0],
+  },
+  "chute-uke": { /* uke au sol, face contre terre, tête vers +x */
+    head:[42,-12], chest:[28,-14], hip:[8,-16],
+    elbowR:[30,-6], handR:[40,-4], elbowL:[24,-8], handL:[34,-2],
+    kneeR:[-6,-10], footR:[-24,-4], kneeL:[-8,-14], footL:[-26,-2],
+  },
+  "chute-tori": { /* tori à genoux, mains vers l'avant pour garder le contrôle */
+    head:[-2,-108], chest:[0,-78], hip:[0,-46],
+    elbowR:[16,-52], handR:[34,-36], elbowL:[10,-56], handL:[28,-44],
+    kneeR:[6,-6], footR:[-8,-2], kneeL:[-6,-6], footL:[-18,-2],
+  },
+};
+
+/* Un mouvement = une suite d'étapes. Chaque étape place deux poses dans
+   la scène (dx = translation horizontale, flip = miroir) + flèches.
+   `partage` liste les mouvements qui réutilisent la pose (bibliothèque). */
+const TECHNIQUES = {
+  "ikkyo": {
+    titre: "Tachi waza · Ushiro ryō kata-dori · Ikkyo",
+    etapes: [
+      { titre: "Saisie des deux épaules",
+        texte: "Uke saisit les épaules de tori par derrière, en ai hanmi.",
+        tori: { pose:"saisie-tori", dx:120, flip:false },
+        uke:  { pose:"saisie-uke",  dx:86,  flip:false },
+        fleches: [] },
+      { titre: "Tori pivote et entre",
+        texte: "Tori pivote sur place (tenkan) et entre (irimi) : la saisie se défait, tori conduit le bras de uke.",
+        tori: { pose:"pivot-tori", dx:96, flip:true },
+        uke:  { pose:"porte-uke",  dx:22, flip:false },
+        fleches: [
+          { pts:"arc", centre:[96,188], r:16, a0:20, a1:160, couleur:"#a16207" },
+          { pts:[[62,114],[52,106],[44,98]], couleur:"#991b1b" },
+        ] },
+      { titre: "Contrôle du coude (ikkyo)",
+        texte: "L'avant-bras de tori plaque le coude plié de uke ; l'épaule de uke tourne vers le bas.",
+        tori: { pose:"controle-ikkyo-tori", dx:58, flip:true },
+        uke:  { pose:"controle-ikkyo-uke",  dx:26, flip:false },
+        fleches: [ { pts:[[36,86],[30,98],[26,110]], couleur:"#991b1b" } ] },
+      { titre: "Projection au sol",
+        texte: "Tori conduit uke vers le sol, face contre terre ; tori garde le contrôle à genoux.",
+        tori: { pose:"chute-tori", dx:150, flip:true },
+        uke:  { pose:"chute-uke",  dx:88, flip:false },
+        fleches: [ { pts:[[60,100],[90,112],[112,142]], couleur:"#57534e" } ] },
+    ],
+  },
+};
+
+/* ================== RENDU ================== */
+const C = { tori:"#991b1b", uke:"#57534e", encre:"#1c1917", or:"#a16207", papier:"#fafaf9" };
+
+function arcPoints(centre, r, a0, a1, n) {
+  n = n || 8; const out = [];
+  for (let i = 0; i <= n; i++) {
+    const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180;
+    out.push([ (centre[0] + r * Math.cos(a)).toFixed(1), (centre[1] + r * Math.sin(a)).toFixed(1) ]);
+  }
+  return out;
+}
+
+function defsFleches(uid) {
+  return Object.values(C).map(c =>
+    `<marker id="fl-${uid}-${c.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${c}"/></marker>`
+  ).join("");
+}
+
+function fleche(points, couleur, uid) {
+  const d = points.map((p, i) => (i ? " L" : "M") + p.join(" ")).join("");
+  return `<path d="${d}" fill="none" stroke="${couleur}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#fl-${uid}-${couleur.slice(1)})"/>`;
+}
+
+/* Bâtonnets articulés (variante A) */
+function stickFigure(p, o) {
+  const f = o.flip ? -1 : 1, dx = o.dx || 0, op = o.opacite == null ? 1 : o.opacite;
+  const X = q => [ (q[0] * f + dx).toFixed(1), (q[1] + SOL).toFixed(1) ];
+  const trait = (d, w, o2) => `<path d="${d}" fill="none" stroke="${o.couleur}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o2 == null ? op : o2}"/>`;
+  const ch = (a, b) => `M${X(a).join(" ")} L${X(b).join(" ")}`;
+  let s = "";
+  s += trait(ch(p.hip, p.kneeL) + ` L${X(p.footL).join(" ")}`, 5, op * .45);          /* jambe éloignée */
+  s += trait(ch(p.chest, p.elbowL) + ` L${X(p.handL).join(" ")}`, 4.5, op * .45);      /* bras éloigné */
+  s += trait(ch(p.hip, p.chest), 7);                                                    /* torse */
+  s += trait(ch(p.hip, p.kneeR) + ` L${X(p.footR).join(" ")}`, 5);                       /* jambe proche */
+  s += trait(ch(p.chest, p.elbowR) + ` L${X(p.handR).join(" ")}`, 4.5);                  /* bras proche */
+  s += trait(`M${X(p.footR).join(" ")} l${7 * f} 0`, 4);                                  /* pieds */
+  s += trait(`M${X(p.footL).join(" ")} l${7 * f} 0`, 4, op * .45);
+  const h = X(p.head);
+  s += `<circle cx="${h[0]}" cy="${h[1]}" r="9" fill="${C.papier}" stroke="${o.couleur}" stroke-width="3" opacity="${op}"/>`;
+  return s;
+}
+
+/* Silhouettes gi + hakama (variante B) */
+function silhouetteFigure(p, o) {
+  const f = o.flip ? -1 : 1, dx = o.dx || 0, op = o.opacite == null ? 1 : o.opacite;
+  const X = q => [ (q[0] * f + dx).toFixed(1), (q[1] + SOL).toFixed(1) ];
+  const ch = (a, b) => `M${X(a).join(" ")} L${X(b).join(" ")}`;
+  const hakama = o.hakama || C.encre;
+  let s = "";
+  const bras = (e, h, op2) =>
+    `<path d="${ch(p.chest, e) + ` L${X(h).join(" ")}`}" fill="none" stroke="${C.encre}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="${op2}"/>` +
+    `<path d="${ch(p.chest, e) + ` L${X(h).join(" ")}`}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="${op2}"/>`;
+  if (p.chute) { /* au sol : membres épais, pas de hakamadebout */
+    s += bras(p.elbowL, p.handL, op * .5);
+    s += traitSol(p, ch, op * .5);
+    s += `<path d="${ch(p.hip, p.kneeR)} L${X(p.footR).join(" ")}" fill="none" stroke="${hakama}" stroke-width="8" stroke-linecap="round" opacity="${op}"/>`;
+    s += `<path d="${ch(p.hip, p.chest)}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="${op}"/>`;
+    s += `<path d="${ch(p.hip, p.chest)}" fill="none" stroke="${C.encre}" stroke-width="10.5" stroke-linecap="round" opacity="${op * .15}"/>`;
+    s += bras(p.elbowR, p.handR, op);
+  } else {
+    s += bras(p.elbowL, p.handL, op * .5);
+    const fx = [p.footR[0] * f + dx, p.footL[0] * f + dx];
+    const bas = Math.min(...fx) - 8, haut = Math.max(...fx) + 8;
+    s += `<path d="M${(p.hip[0] * f + dx - 11).toFixed(1)} ${(p.hip[1] + SOL - 6).toFixed(1)} L${(p.hip[0] * f + dx + 11).toFixed(1)} ${(p.hip[1] + SOL - 6).toFixed(1)} L${haut.toFixed(1)} ${SOL - 3} L${bas.toFixed(1)} ${SOL - 3} Z" fill="${hakama}" stroke="${C.encre}" stroke-width="1.5" opacity="${op}"/>`;
+    s += `<path d="M${(p.chest[0] * f + dx - 12).toFixed(1)} ${(p.chest[1] + SOL - 6).toFixed(1)} L${(p.chest[0] * f + dx + 12).toFixed(1)} ${(p.chest[1] + SOL - 6).toFixed(1)} L${(p.hip[0] * f + dx + 10).toFixed(1)} ${(p.hip[1] + SOL - 2).toFixed(1)} L${(p.hip[0] * f + dx - 10).toFixed(1)} ${(p.hip[1] + SOL - 2).toFixed(1)} Z" fill="#fff" stroke="${C.encre}" stroke-width="2" opacity="${op}"/>`;
+    s += bras(p.elbowR, p.handR, op);
+  }
+  const h = X(p.head);
+  s += `<circle cx="${h[0]}" cy="${h[1]}" r="9" fill="#fff" stroke="${C.encre}" stroke-width="2.5" opacity="${op}"/>`;
+  return s;
+  function traitSol(pp, chh, op2) {
+    return `<path d="${chh(pp.kneeL, pp.footL)}" fill="none" stroke="${C.encre}" stroke-width="9" stroke-linecap="round" opacity="${op2}"/>`;
+  }
+}
+
+function sceneSvg(mouvement, index, style, opts) {
+  opts = opts || {};
+  const e = mouvement.etapes[index];
+  const uid = `s${style}${index}${opts.fantome ? "g" : ""}`;
+  const fig = style === "B" ? silhouetteFigure : stickFigure;
+  const oT = { couleur: C.tori, dx: e.tori.dx, flip: e.tori.flip, hakama: C.encre };
+  const oU = { couleur: C.uke, dx: e.uke.dx, flip: e.uke.flip, hakama: "#78716c" };
+  let inner = "";
+  if (opts.fantome && index > 0) {
+    const a = mouvement.etapes[index - 1];
+    inner += fig(POSES[a.tori.pose], { ...oT, opacite: .18 });
+    inner += fig(POSES[a.uke.pose], { ...oU, opacite: .18 });
+  }
+  inner += fig(POSES[e.uke.pose], oU);
+  inner += fig(POSES[e.tori.pose], oT);
+  for (const fl of e.fleches || []) {
+    const pts = fl.pts === "arc" ? arcPoints(fl.centre, fl.r, fl.a0, fl.a1) : fl.pts;
+    inner += fleche(pts, fl.couleur, uid);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 212" role="img" aria-label="${e.titre}">` +
+    `<defs>${defsFleches(uid)}</defs>` +
+    `<line x1="6" y1="${SOL + 2}" x2="214" y2="${SOL + 2}" stroke="${C.encre}" stroke-width="1.5" opacity=".5"/>` +
+    inner + `</svg>`;
+}
+
+/* ================== VARIANTES ================== */
+function varianteA() {
+  const m = TECHNIQUES.ikkyo;
+  return `<h2>Variable A — Planche pas à pas (bâtonnets, flèches)</h2>
+  <div class="legende"><span><b class="toris">Tori</b> (roi)</span><span><b class="ukes">Uke</b> (gris)</span></div>
+  <div class="grille-4">` + m.etapes.map((e, i) => `
+    <div class="etape-carte">${sceneSvg(m, i, "A", { fantome: true })}
+      <p class="etape-titre"><span class="etape-num">${i + 1}</span>${e.titre}</p>
+      <p class="etape-texte">${e.texte}</p>
+    </div>`).join("") + `</div>`;
+}
+
+function varianteB() {
+  const m = TECHNIQUES.ikkyo;
+  return `<h2>Variable B — Silhouettes gi/hakama, grille 2×2</h2>
+  <div class="legende"><span><b class="toris">Tori</b> : hakama noire</span><span><b class="ukes">Uke</b> : hakama grise</span></div>
+  <div class="grille-2">` + m.etapes.map((e, i) => `
+    <div class="etape-carte">${sceneSvg(m, i, "B", { fantome: true })}
+      <p class="etape-titre"><span class="etape-num">${i + 1}</span>${e.titre}</p>
+      <p class="etape-texte">${e.texte}</p>
+    </div>`).join("") + `</div>`;
+}
+
+const PARTAGES = {
+  "debout": ["tachi waza (posture de départ)"],
+  "hanmi": ["tachi waza (posture de départ)"],
+  "saisie-uke": ["ikkyo", "nikyo", "kokyu-ho… (toutes les saisies arrière)"],
+  "saisie-tori": ["ikkyo", "nikyo…"],
+  "pivot-tori": ["ikkyo", "nikyo…"],
+  "controle-ikkyo-uke": ["ikkyo (nikyo : coude plus haut)"],
+  "chute-uke": ["ikkyo", "nikyo", "shihō nage (variante)"],
+};
+
+function vignette(nom) {
+  const p = POSES[nom];
+  const f = nom.includes("uke") ? C.uke : C.tori;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 25 140 180">${stickFigure(p, { couleur: f, dx: 0, flip: false })}</svg>`;
+}
+
+function varianteC() {
+  const noms = Object.keys(POSES);
+  return `<h2>Variable C — Atelier : bibliothèque de poses + lecteur d'étapes</h2>
+  <div class="atelier">
+    <section>
+      <h2 style="margin-top:0">Bibliothèque (${noms.length} poses)</h2>
+      <div class="biblio">` + noms.map(n => `
+        <div class="vignette">${vignette(n)}
+          <div class="nom">${n}</div>
+          <div class="partage">${(PARTAGES[n] || []).join(", ") || "—"}</div>
+        </div>`).join("") + `
+      </div>
+    </section>
+    <section class="lecteur">
+      <h2 style="margin-top:0">Lecteur d'étapes — ${TECHNIQUES.ikkyo.titre}</h2>
+      <div id="scenecourante"></div>
+      <input id="curseur" type="range" min="0" max="3" step="1" value="0" aria-label="Étape">
+      <div class="etiquettes" id="etiquettes"></div>
+      <p class="etape-texte" id="texte-etape"></p>
+      <p class="etape-texte">Les vignettes de gauche et le lecteur lisent les mêmes données :
+      une pose ajoutée à la bibliothèque sert toutes les étapes et tous les mouvements.</p>
+    </section>
+  </div>`;
+}
+
+/* ================== Câblage navigateur ================== */
+if (typeof document !== "undefined") {
+  const racine = document.getElementById("racine");
+  const VARIANTES = { A: ["Planche pas à pas (bâtonnets)", varianteA], B: ["Silhouettes kimono (grille)", varianteB], C: ["Atelier bibliothèque + lecteur", varianteC] };
+  const ordre = ["A", "B", "C"];
+  function varianteCourante() {
+    const v = new URLSearchParams(location.search).get("variant");
+    return ordre.includes(v) ? v : "A";
+  }
+  function afficher() {
+    const v = varianteCourante();
+    racine.innerHTML = VARIANTES[v][1]();
+    document.getElementById("nom-variant").textContent = `${v} — ${VARIANTES[v][0]}`;
+    majEtat();
+    if (v === "C") cableLecteur();
+  }
+  function majEtat() {
+    const v = varianteCourante();
+    let etat = "";
+    if (v === "C") {
+      const c = document.getElementById("curseur");
+      etat = c ? `étape ${+c.value + 1}/4` : "";
+    }
+    document.getElementById("etat").textContent = etat;
+  }
+  function cableLecteur() {
+    const curseur = document.getElementById("curseur");
+    const zone = document.getElementById("scenecourante");
+    const etiquettes = document.getElementById("etiquettes");
+    const texte = document.getElementById("texte-etape");
+    const m = TECHNIQUES.ikkyo;
+    function rendu() {
+      const i = +curseur.value;
+      zone.innerHTML = sceneSvg(m, i, "B", { fantome: true });
+      etiquettes.innerHTML = m.etapes.map((e, j) => `<span>${j + 1}. ${e.titre.split(" ")[0]}</span>`).join("");
+      texte.textContent = m.etapes[i].texte;
+      majEtat();
+    }
+    curseur.addEventListener("input", rendu);
+    rendu();
+  }
+  function changer(delta) {
+    const i = ordre.indexOf(varianteCourante());
+    const v = ordre[(i + delta + ordre.length) % ordre.length];
+    const u = new URL(location.href); u.searchParams.set("variant", v);
+    try { history.replaceState(null, "", u); } catch (e) { location.search = "variant=" + v; return; }
+    afficher();
+  }
+  document.getElementById("prec").addEventListener("click", () => changer(-1));
+  document.getElementById("suiv").addEventListener("click", () => changer(1));
+  document.addEventListener("keydown", (ev) => {
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (ev.key === "ArrowLeft") changer(-1);
+    if (ev.key === "ArrowRight") changer(1);
+  });
+  afficher();
+}
+
+/* Export pour le harnais Node de vérification (pas utilisé dans le navigateur). */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { POSES, TECHNIQUES, sceneSvg, stickFigure, silhouetteFigure, varianteA, varianteB, varianteC };
+}
+</script>
+</body>
+</html>
