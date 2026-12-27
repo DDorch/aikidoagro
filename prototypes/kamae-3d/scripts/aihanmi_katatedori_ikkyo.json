@@ -1,0 +1,122 @@
+{
+  "name": "Aihanmi Katatedori Ikkyo",
+  "description": "Omote. Uke takes Tori's right wrist from the front, both in right hanmi (ai hanmi katate dori). Tori turns towards the outside of Uke's right arm, takes the wrist with the right hand from below and places the left hand under the elbow, breaks the balance forward and down; Uke is brought to the mat face down, Tori kneeling at his side, right hand on the wrist, left hand above the elbow.",
+  "source": "written for the Aikido Agro prototype, from the FFAA beginner guide's ai hanmi katate dori ikkyo",
+  "camera": "Side",
+  "phases": [
+    {
+      "name": "Grip",
+      "hold": 0.5,
+      "do": [
+        {
+          "attack": "aihanmi_katatedori"
+        }
+      ]
+    },
+    {
+      "name": "Tenkan",
+      "transition": 0.6,
+      "hold": 0.2,
+      "do": [
+        {
+          "release": "uke1"
+        },
+        {
+          "place": "tori",
+          "of": "uke1",
+          "at": [
+            0.55,
+            0.12
+          ],
+          "facing": 250
+        },
+        {
+          "hanmi": "tori",
+          "front": "Left"
+        },
+        {
+          "hand": "tori.Right",
+          "to": "uke1.RightLowerArm",
+          "along": 0.9,
+          "offset": [
+            0.0,
+            -0.02,
+            0.0
+          ],
+          "curl": 0.5
+        },
+        {
+          "hand": "tori.Left",
+          "to": "uke1.RightUpperArm",
+          "along": 0.85,
+          "offset": [
+            0.0,
+            0.03,
+            0.0
+          ],
+          "curl": 0.3
+        },
+        {
+          "look": "tori",
+          "at": "uke1.RightUpperArm"
+        }
+      ]
+    },
+    {
+      "name": "Kake",
+      "transition": 0.8,
+      "hold": 1.0,
+      "do": [
+        {
+          "ukemi": "uke1",
+          "kind": "prone",
+          "t": 0.6
+        },
+        {
+          "place": "tori",
+          "of": "uke1.RightShoulder",
+          "at": [
+            0.55,
+            -0.9
+          ],
+          "facing": -20
+        },
+        {
+          "kneel": "tori",
+          "kind": "kiza"
+        },
+        {
+          "hand": "tori.Right",
+          "to": "uke1.RightLowerArm",
+          "along": 0.9,
+          "offset": [
+            0.0,
+            0.04,
+            0.0
+          ],
+          "curl": 0.5
+        },
+        {
+          "hand": "tori.Left",
+          "to": "uke1.RightUpperArm",
+          "along": 0.85,
+          "offset": [
+            0.0,
+            0.05,
+            0.0
+          ],
+          "curl": 0.3
+        },
+        {
+          "look": "tori",
+          "at": "uke1.RightUpperArm"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "yaw": 30,
+    "height": 2.3,
+    "zoom": 1.1
+  }
+}
