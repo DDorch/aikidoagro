@@ -106,8 +106,9 @@ Routes relatives à la base GitHub Pages (`/aikidoagro/`) :
 - `/` — Accueil
 - `/club/` — Le Club
 - `/infos-pratiques/` — Infos pratiques
-- `/techniques/` — index des techniques
+- `/techniques/` — hub de référence
 - `/reviser/` — révision
+- `/recherche/` — recherche Pagefind
 - `/techniques/<slug>/`, `/attaques/<slug>/`, `/situations/<slug>/`, `/progressions/<slug>/`, `/sources/<slug>/` — pages d'entité
 - `/mouvements/<id>-<slug>/` — page d'un mouvement
 
