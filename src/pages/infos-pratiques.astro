@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base titre="Infos pratiques" description="Horaires, tarifs, dojos, enseignants et documents du club d'aïkido Aïkido Agro (Montpellier et Montferrier-sur-Lez)." pageType="club">
+  <Breadcrumb items={[{ label: 'Accueil', href: base }, { label: 'Infos pratiques' }]} />
+
+  <h1 class="text-3xl font-bold mb-6">Infos pratiques</h1>
+
+  <!--
+    Page source unique des informations club (décision ticket #4).
+    Contenu repris de l'article SPIP 15 (brouillon dans docs/import/club/).
+    VALEURS À VALIDER AUPRÈS DU CLUB AVANT PUBLICATION : tarifs de la saison
+    2026-2027, dojos et dénomination, horaires, email. Valeurs migrées : saison
+    2025-2026.
+  -->
+
+  <p class="mb-6">
+    Cours pour adultes et adolescents, ouverts à tous, tous niveaux.<br />
+    Contact mail : <a href="mailto:aikidoagro@free.fr" class="underline hover:text-roi">aikidoagro@free.fr</a>
+  </p>
+
+  <section class="mb-8" aria-labelledby="horaires">
+    <h2 id="horaires" class="text-2xl font-bold mb-3">Horaires</h2>
+    <ul class="space-y-2">
+      <li>
+        <strong>Cours adultes</strong> : les lundis de 20h00 à 21h30 et les jeudis de 19h00 à 20h30
+        au dojo du campus de l'Institut Agro Montpellier.
+      </li>
+      <li>
+        <strong>Cours adultes et adolescents</strong> : les mardis et vendredis de 19h00 à 20h30
+        au foyer rural de Montferrier-sur-Lez.
+      </li>
+    </ul>
+  </section>
+
+  <section class="mb-8" aria-labelledby="enseignants">
+    <h2 id="enseignants" class="text-2xl font-bold mb-3">Enseignants</h2>
+    <ul class="space-y-1">
+      <li>Cyril Dejean — 5<sup>e</sup> Dan, Brevet Fédéral FFAAA</li>
+      <li>Florence Galtier — 3<sup>e</sup> Dan, Brevet Fédéral FFAAA</li>
+    </ul>
+  </section>
+
+  <section class="mb-8" aria-labelledby="tarifs">
+    <h2 id="tarifs" class="text-2xl font-bold mb-3">Tarifs 2025-2026 <span class="text-base font-normal text-encre-doux">(licence FFAAA de 38 € non incluse — à valider pour la saison en cours)</span></h2>
+
+    <p class="mb-3">
+      Les cours du lundi et jeudi à l'Institut Agro de Montpellier sont réservés aux plus de 18 ans et font
+      partie des activités organisées par l'Association pour le Développement des Activités Sociales d'INRAE
+      (ADAS) à laquelle les pratiquants doivent adhérer (adhésion pour l'année civile) et régler le coût de
+      l'activité (les règlements se font en ligne) :
+    </p>
+    <table class="mb-6">
+      <thead>
+        <tr><th>&nbsp;</th><th>Tarif</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cotisation ADAS</td><td>10 €</td></tr>
+        <tr><td>Agent Inrae / SupAgro</td><td>100 €</td></tr>
+        <tr><td>Extérieurs</td><td>200 €</td></tr>
+      </tbody>
+    </table>
+
+    <p class="mb-3">
+      Les cours du mardi et du vendredi à Montferrier-sur-Lez s'effectuent sous l'égide de l'association
+      Culture et Loisirs de Montferrier-sur-Lez (ACL) à laquelle les pratiquants doivent adhérer :
+    </p>
+    <table>
+      <thead>
+        <tr><th>&nbsp;</th><th>Tarif</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cotisation ACL (habitant de Montferrier)</td><td>18 € (individuel), 23 € (familial)</td></tr>
+        <tr><td>Cotisation ACL (extérieur)</td><td>25 € (individuel), 30 € (familial)</td></tr>
+        <tr><td>Adultes</td><td>100 €</td></tr>
+        <tr><td>Ados (moins de 18 ans)</td><td>70 €</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="mb-8" aria-labelledby="dojos">
+    <h2 id="dojos" class="text-2xl font-bold mb-3">Dojos</h2>
+    <h3 class="font-bold mb-1">Dojo de la Gaillarde</h3>
+    <p class="mb-1">
+      Gymnase de la Gaillarde (entrée sud)<br />
+      Campus Institut Agro / Inrae<br />
+      2, place Pierre Viala<br />
+      34060 Montpellier
+    </p>
+    <p class="mb-4">
+      <a href="https://www.google.com/maps?q=43.616567, 3.857983" class="underline hover:text-roi" rel="noopener noreferrer">Carte</a>
+    </p>
+    <h3 class="font-bold mb-1">Foyer rural de Montferrier-sur-Lez</h3>
+  </section>
+
+  <section class="mb-8" aria-labelledby="documents">
+    <h2 id="documents" class="text-2xl font-bold mb-3">Documents</h2>
+    <ul class="space-y-2">
+      <li><a href={base + 'documents/statuts-aikido-agro-2014.pdf'} class="underline hover:text-roi">Statuts de l'Aïkido Agro</a> (PDF)</li>
+      <li><a href={base + 'documents/reglement-interieur-aikido-agro-2014.pdf'} class="underline hover:text-roi">Règlement intérieur</a> (PDF)</li>
+      <li><a href={base + 'documents/guide-debutant-ffaaa.pdf'} class="underline hover:text-roi">Guide du débutant</a> (FFAAA, PDF)</li>
+      <li><a href={base + 'documents/reishiki-ffaaa.pdf'} class="underline hover:text-roi">Reishiki — les salutations</a> (FFAAA, PDF)</li>
+      <li>
+        <a href="https://aikido.com.fr/commission-medicale-les-infos-utiles-pour-bien-demarrer-la-saison/" class="underline hover:text-roi" rel="noopener noreferrer">
+          Note d'info sur le certificat médical
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <p>
+    Suivre le club sur
+    <a href="https://www.instagram.com/aikidoagro/" class="underline hover:text-roi" rel="noopener noreferrer">Instagram</a>.
+  </p>
+</Base>

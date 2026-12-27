@@ -1,0 +1,41 @@
+---
+import { idVideo, debutVideo } from '../lib/ref';
+
+interface Props {
+  url: string;
+  generique: boolean;
+  variante?: 'omote' | 'ura';
+  titre: string;
+}
+
+const { url, generique, variante, titre } = Astro.props;
+const id = idVideo(url);
+const debut = debutVideo(url);
+const lienYoutube = 'https://www.youtube.com/watch?v=' + id + (debut ? '&t=' + debut : '');
+---
+
+<figure class="my-4">
+  <div class="video-facade bg-encre rounded-lg" data-video={id} data-debut={debut ?? ''}>
+    <a
+      href={lienYoutube}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="video-appel"
+      aria-label={'Voir la vidéo « ' + titre + ' » (le lecteur se charge au clic ; sans JavaScript, le lien YouTube s\'ouvre)'}
+    >
+      <span aria-hidden="true" class="text-3xl">▶</span>
+      <span>Voir la vidéo</span>
+    </a>
+  </div>
+  <figcaption class="mt-2 flex flex-wrap gap-2 text-sm text-encre-doux">
+    {generique && (
+      <span class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Vidéo générale</span>
+    )}
+    {variante && (
+      <span class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">
+        {variante === 'omote' ? 'Omote' : 'Ura'}
+      </span>
+    )}
+    <a href={lienYoutube} target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
+  </figcaption>
+</figure>

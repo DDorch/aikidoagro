@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { data, familles, entite, routeMouvement, titreMouvement, routeEntite } from '../../lib/ref';
+
+const base = import.meta.env.BASE_URL;
+const tousMouvements = data.mouvements;
+---
+
+<Base titre="Techniques" description="Annuaire du référentiel d'aïkido de l'Aïkido Agro : techniques, attaques, situations, progressions, sources et liste des 157 mouvements." pageType="">
+  <Breadcrumb items={[{ label: 'Accueil', href: base }, { label: 'Techniques' }]} />
+
+  <h1 class="text-3xl font-bold mb-4">Techniques</h1>
+  <p class="mb-8 text-encre-doux">
+    Référentiel des techniques d'aïkido du club : chaque mouvement relie une situation de travail,
+    une attaque et une technique, avec les vidéos de référence et les sources.
+  </p>
+
+  <section class="mb-10" aria-labelledby="annuaire">
+    <h2 id="annuaire" class="text-2xl font-bold mb-4">Annuaire des mots-clés</h2>
+    <div class="grid sm:grid-cols-2 gap-6">
+      {familles.map((famille) => (
+        <div>
+          <h3 class="font-bold text-lg mb-2">
+            {famille.titre}
+            <span class="text-encre-doux font-normal"> ({data[famille.cle].length})</span>
+          </h3>
+          <ul class="space-y-1">
+            {data[famille.cle].map((e) => (
+              <li>
+                <a href={base + routeEntite(famille.cle, e.id).replace(/^\//, '')} class="underline hover:text-roi">{e.nom}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="liste-mouvements">
+    <h2 id="liste-mouvements" class="text-2xl font-bold mb-4">Mouvements ({tousMouvements.length})</h2>
+
+    <div class="mb-4">
+      <label for="filtre-mouvements" class="block text-sm font-medium mb-1">Filtrer la liste</label>
+      <input
+        id="filtre-mouvements"
+        type="search"
+        placeholder="Titre, situation, attaque, technique…"
+        class="w-full max-w-md px-3 py-2 border border-bordure rounded-md bg-white"
+        autocomplete="off"
+      />
+      <p id="filtre-compteur" class="text-sm text-encre-doux mt-1" aria-live="polite"></p>
+    </div>
+
+    <ul id="liste" class="space-y-1">
+      {tousMouvements.map((m) => (
+        <li class="liste-item" data-texte={(titreMouvement(m) + ' ' + (m.legacyTitle ?? '')).toLowerCase()}>
+          <a href={base + routeMouvement(m).replace(/^\//, '')} class="underline hover:text-roi">
+            {titreMouvement(m)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script is:inline>
+  // Filtrage progressif : sans JavaScript, la liste complète reste affichée.
+  const champ = document.getElementById('filtre-mouvements');
+  const compteur = document.getElementById('filtre-compteur');
+  const items = Array.from(document.querySelectorAll('.liste-item'));
+  champ.addEventListener('input', () => {
+    const terme = champ.value.trim().toLowerCase();
+    let visibles = 0;
+    for (const item of items) {
+      const cache = terme !== '' && !item.dataset.texte.includes(terme);
+      item.hidden = cache;
+      if (!cache) visibles++;
+    }
+    compteur.textContent = terme === '' ? '' : visibles + ' mouvement' + (visibles > 1 ? 's' : '') + ' trouvé' + (visibles > 1 ? 's' : '');
+  });
+</script>

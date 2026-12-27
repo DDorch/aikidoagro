@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base titre="Le Club" description="Le club d'Aïkido Agro : qu'est-ce que l'aïkido, comité directeur, statuts et règlement intérieur." pageType="club">
+  <Breadcrumb items={[{ label: 'Accueil', href: base }, { label: 'Le Club' }]} />
+
+  <h1 class="text-3xl font-bold mb-6">Le Club</h1>
+
+  <!-- Contenu repris des articles SPIP 13 et 14 (brouillons dans docs/import/club/). -->
+
+  <section class="mb-10 contenu-md" aria-labelledby="quest-ce-que-l-aikido">
+    <h2 id="quest-ce-que-l-aikido" class="text-2xl font-bold mb-3">Qu'est-ce que l'Aïkido ?</h2>
+    <p>
+      Aïkido — 合気道 (Aïkido en japonais). L'Aïkido peut se traduire par
+      « la voie de la concordance des énergies » :
+      <strong>合</strong> (Aï) : union ; <strong>気</strong> (Ki) : énergie ; <strong>道</strong> (Do) : voie.
+    </p>
+    <p>
+      L'Aïkido est un art martial japonais, fondé par Morihei Ueshiba O sensei.
+    </p>
+    <p>
+      L'Aïkido se compose de techniques à mains nues et avec armes utilisant la force de l'adversaire,
+      ou plutôt son agressivité et sa volonté de nuire. Ces techniques visent non pas à vaincre
+      l'adversaire, mais à réduire sa tentative d'agression à néant.
+    </p>
+    <p>
+      L'Aïkido peut être considéré comme la concrétisation du concept de légitime défense : une réaction
+      proportionnée et immédiate à une agression. En fait, dans l'esprit de l'Aïkido, il n'y a pas de
+      combat, puisque celui-ci se termine au moment même où il commence. Conformément à cette logique,
+      il n'existe pas de compétition d'Aïkido.
+    </p>
+    <p>
+      <a href="https://fr.wikipedia.org/wiki/A%C3%AFkido" class="underline hover:text-roi" rel="noopener noreferrer">
+        Article de Wikipédia sur l'Aïkido
+      </a>
+    </p>
+  </section>
+
+  <section class="mb-10" aria-labelledby="comite">
+    <h2 id="comite" class="text-2xl font-bold mb-3">Comité directeur</h2>
+    <ul class="space-y-1">
+      <li>Gérard Lasfargues — Président</li>
+      <li>Odile Demergue — Secrétaire</li>
+      <li>David Dorchies — Trésorier</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="documents">
+    <h2 id="documents" class="text-2xl font-bold mb-3">Documents du club</h2>
+    <ul class="space-y-2">
+      <li>
+        <a href={base + 'documents/statuts-aikido-agro-2014.pdf'} class="underline hover:text-roi">Statuts de l'Aïkido Agro</a>
+        (PDF)
+      </li>
+      <li>
+        <a href={base + 'documents/reglement-interieur-aikido-agro-2014.pdf'} class="underline hover:text-roi">Règlement intérieur</a>
+        (PDF)
+      </li>
+    </ul>
+  </section>
+</Base>

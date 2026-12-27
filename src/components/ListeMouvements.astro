@@ -1,0 +1,23 @@
+---
+import { titreMouvement, routeMouvement } from '../lib/ref';
+
+interface Props {
+  mouvements: any[];
+  messageVide?: string;
+}
+
+const { mouvements, messageVide = 'Aucun mouvement pour le moment.' } = Astro.props;
+---
+
+{mouvements.length === 0
+  ? <p class="text-encre-doux italic">{messageVide}</p>
+  : <ul class="space-y-2">
+      {mouvements.map((m) => (
+        <li>
+          <a href={import.meta.env.BASE_URL + routeMouvement(m).replace(/^\//, '')} class="underline hover:text-roi">
+            {titreMouvement(m)}
+          </a>
+          {m.videos.length === 0 && <span class="text-sm text-encre-doux"> (sans vidéo)</span>}
+        </li>
+      ))}
+    </ul>}

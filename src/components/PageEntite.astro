@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import Description from './Description.astro';
+import ListeMouvements from './ListeMouvements.astro';
+import { familles, entite, mouvementsDe } from '../lib/ref';
+
+interface Props {
+  cleFamille: string;
+  entite: any;
+}
+
+const { cleFamille, entite } = Astro.props;
+const famille = familles.find((f) => f.cle === cleFamille);
+const base = import.meta.env.BASE_URL;
+const lies = mouvementsDe(cleFamille, entite.id);
+const titrePage = entite.nom + ' — ' + famille.titre;
+---
+
+<Base titre={titrePage} description={(entite.description ?? entite.nom + ' — ' + famille.titre.toLowerCase() + ' du référentiel d\'aïkido de l\'Aïkido Agro.').slice(0, 200)} pageType={cleFamille.replace(/s$/, '')}>
+  <Breadcrumb items={[
+    { label: 'Accueil', href: base },
+    { label: 'Techniques', href: base + 'techniques/' },
+    { label: entite.nom },
+  ]} />
+
+  <h1 class="text-3xl font-bold mb-4">{entite.nom}</h1>
+
+  {entite.alias && entite.alias !== entite.nom && (
+    <details class="mb-4">
+      <summary class="cursor-pointer text-sm text-encre-doux underline">Autres libellés</summary>
+      <p class="mt-2">{entite.alias}</p>
+    </details>
+  )}
+
+  {entite.description && (
+    <section class="mb-6">
+      <Description texte={entite.description} />
+    </section>
+  )}
+
+  {entite.url && (
+    <p class="mb-6">
+      <a href={entite.url} target="_blank" rel="noopener noreferrer" class="underline hover:text-roi">
+        {entite.url}
+      </a>
+    </p>
+  )}
+
+  <section>
+    <h2 class="text-2xl font-bold mb-3">Mouvements liés</h2>
+    <ListeMouvements mouvements={lies} messageVide={"Aucun mouvement n'est rattaché à « " + entite.nom + " » pour le moment."} />
+  </section>
+</Base>

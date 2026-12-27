@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviserApp from '../../components/reviser/ReviserApp.vue';
+---
+
+<Base
+  titre="Réviser"
+  description="Révision espacée des mouvements d'aïkido du club : cartes « mouvement → vidéo », algorithme FSRS, données locales."
+  noindex
+>
+  <ReviserApp client:load />
+</Base>

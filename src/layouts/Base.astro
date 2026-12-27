@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titre: string;
+  description?: string;
+  /* Valeur du filtre Pagefind « type » pour cette page (mouvement, technique, ...) */
+  pageType?: string;
+  /* Pages hors index de recherche et hors robots (réviser, recherche, 404) */
+  noindex?: boolean;
+}
+
+const { titre, description = "Référentiel des techniques d'aïkido de l'Aïkido Agro : consultations, vidéos et révision.", pageType, noindex = false } = Astro.props;
+
+const base = import.meta.env.BASE_URL; // toujours avec / final
+const chemin = Astro.url.pathname;
+const estActif = (cible) => chemin === cible || chemin.startsWith(cible);
+
+const nav = [
+  { label: 'Accueil', href: base },
+  { label: 'Le Club', href: base + 'club/' },
+  { label: 'Infos pratiques', href: base + 'infos-pratiques/' },
+  { label: 'Techniques', href: base + 'techniques/' },
+  { label: 'Réviser', href: base + 'reviser/' },
+];
+
+const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.github.io');
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre} — Aïkido Agro</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={urlCanonical} />
+    <meta property="og:title" content={`${titre} — Aïkido Agro`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content={urlCanonical} />
+    <meta property="og:image" content={new URL('images/logo-aikido-agro.png', Astro.site ?? 'https://ddorch.github.io')} />
+    <meta name="twitter:card" content="summary" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={base + 'favicon.ico'} />
+  </head>
+  <body class="bg-papier text-encre min-h-screen flex flex-col">
+    <a href="#contenu" class="evitement sr-only focus:not-sr-only">Aller au contenu</a>
+
+    <header class="bg-white border-b border-bordure">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex items-center gap-4 flex-wrap">
+        <a href={base} class="flex items-center gap-2 font-bold text-lg">
+          <img src={base + 'images/logo-aikido-agro.png'} alt="" width="40" height="40" class="h-10 w-10" />
+          <span>Aïkido Agro</span>
+        </a>
+
+        <details class="sm:hidden ml-auto relative">
+          <summary class="cursor-pointer list-none px-3 py-2 border border-bordure rounded-md select-none">Menu</summary>
+          <nav aria-label="Navigation principale" class="absolute right-0 z-10 mt-1 bg-white border border-bordure rounded-md shadow-lg min-w-48">
+            <ul class="py-1">
+              {nav.map((item) => (
+                <li>
+                  <a href={item.href} class="block px-4 py-2 hover:bg-papier" aria-current={estActif(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li><a href={base + 'recherche/'} class="block px-4 py-2 hover:bg-papier">Recherche</a></li>
+            </ul>
+          </nav>
+        </details>
+
+        <nav aria-label="Navigation principale" class="hidden sm:block ml-auto">
+          <ul class="flex gap-1 flex-wrap">
+            {nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    'px-3 py-2 rounded-md hover:bg-papier',
+                    estActif(item.href) ? 'text-roi font-semibold underline underline-offset-4' : '',
+                  ]}
+                  aria-current={estActif(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={base + 'recherche/'} class="px-3 py-2 rounded-md hover:bg-papier" aria-current={chemin === base + 'recherche/' ? 'page' : undefined}>
+                Recherche
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main
+      id="contenu"
+      class="max-w-4xl mx-auto px-4 py-8 w-full flex-1"
+      data-pagefind-body={noindex ? undefined : ''}
+      data-pagefind-filter={pageType ? `type:${pageType}` : undefined}
+    >
+      <slot />
+    </main>
+
+    <footer class="bg-white border-t border-bordure mt-8">
+      <div class="max-w-4xl mx-auto px-4 py-6 text-sm text-encre-doux space-y-2">
+        <p><strong>Aïkido Agro</strong> — club d'aïkido du FFAAA, Association loi 1901.</p>
+        <ul class="flex flex-wrap gap-x-4 gap-y-1">
+          <li><a href={base + 'documents/statuts-aikido-agro-2014.pdf'} class="underline">Statuts</a></li>
+          <li><a href={base + 'documents/reglement-interieur-aikido-agro-2014.pdf'} class="underline">Règlement intérieur</a></li>
+          <li><a href="https://www.instagram.com/aikidoagro/" class="underline" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="http://aikidoagro.free.fr/" class="underline" rel="noopener noreferrer">Ancien site (archive)</a></li>
+        </ul>
+        <p>Les vidéos sont hébergées sur YouTube ; le lecteur n'est chargé qu'après un clic.</p>
+      </div>
+    </footer>
+
+    {/* Façades vidéo : le lecteur YouTube n'est injecté qu'au clic. */}
+    <script is:inline>
+      document.addEventListener('click', (e) => {
+        const appel = e.target.closest('.video-appel');
+        if (!appel) return;
+        // Les îles Vue (page Réviser) gèrent elles-mêmes leurs façades.
+        if (appel.closest('astro-island')) return;
+        const facade = appel.closest('.video-facade');
+        if (!facade) return;
+        e.preventDefault();
+        const id = facade.dataset.video;
+        const debut = facade.dataset.debut ? parseInt(facade.dataset.debut, 10) : 0;
+        const src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&start=' + debut;
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = 'Vidéo YouTube du mouvement';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        facade.replaceChildren(iframe);
+      });
+    </script>
+  </body>
+</html>

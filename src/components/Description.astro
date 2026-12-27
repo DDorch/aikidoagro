@@ -1,0 +1,15 @@
+---
+import { markdownVersHtml } from '../lib/markdown';
+
+interface Props {
+  texte: string;
+}
+
+const { texte } = Astro.props;
+const base = import.meta.env.BASE_URL;
+// Les liens internes du corpus sont écrits sans préfixe de base (/mouvements/...) ;
+// on les préfixe après rendu. Les URLs absolues (https://) ne sont pas touchées.
+const html = markdownVersHtml(texte).replace(/(href|src)="\/(?!\/)/g, '$1="' + base);
+---
+
+<div class="contenu-md" set:html={html} />

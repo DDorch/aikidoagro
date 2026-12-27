@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base titre="Accueil" description="Aïkido Agro, club d'aïkido du FFAAA à Montpellier et Montferrier-sur-Lez : cours pour tous niveaux, référentiel des techniques et révision vidéo." pageType="club">
+  <h1 class="text-3xl font-bold mb-2">Aïkido Agro</h1>
+  <p class="text-lg mb-8">
+    Club d'Aïkido de Montpellier créé en 2002, nous vous accueillons pour vous faire découvrir
+    notre passion pour cet art martial japonais. Cours pour adultes et adolescents, ouverts à tous, tous niveaux.
+  </p>
+
+  <!--
+    Contenu repris des articles SPIP 1 et 15 (brouillons dans docs/import/club/).
+    VALEURS À VALIDER AUPRÈS DU CLUB AVANT PUBLICATION (carte #1, ticket #4) :
+    horaires, tarifs, dojos et dénomination, siège social, email, comité directeur,
+    version des statuts. Les valeurs ci-dessous sont celles migrées de l'ancien site
+    (saison 2025-2026).
+  -->
+
+  <section class="grid sm:grid-cols-3 gap-4 mb-10" aria-label="Actions principales">
+    <a href={base + 'infos-pratiques/'} class="block p-4 bg-white border border-bordure rounded-lg hover:border-roi">
+      <span class="font-bold text-roi block mb-1">Infos pratiques</span>
+      <span class="text-sm text-encre-doux">Horaires, tarifs, dojos, documents</span>
+    </a>
+    <a href={base + 'techniques/'} class="block p-4 bg-white border border-bordure rounded-lg hover:border-roi">
+      <span class="font-bold text-roi block mb-1">Techniques</span>
+      <span class="text-sm text-encre-doux">157 mouvements, vidéos et sources</span>
+    </a>
+    <a href={base + 'reviser/'} class="block p-4 bg-white border border-bordure rounded-lg hover:border-roi">
+      <span class="font-bold text-roi block mb-1">Réviser</span>
+      <span class="text-sm text-encre-doux">Révision espacée des mouvements, en local</span>
+    </a>
+  </section>
+
+  <section class="mb-10" aria-labelledby="resume">
+    <h2 id="resume" class="text-2xl font-bold mb-3">En bref</h2>
+    <ul class="space-y-2">
+      <li><strong>Cours adultes</strong> : lundis de 20h00 à 21h30 et jeudis de 19h00 à 20h30, dojo de l'Institut Agro Montpellier.</li>
+      <li><strong>Cours adultes et adolescents</strong> : mardis et vendredis de 19h00 à 20h30, foyer rural de Montferrier-sur-Lez.</li>
+      <li><strong>Enseignants</strong> : Cyril Dejean (5<sup>e</sup> Dan, brevet fédéral FFAAA) et Florence Galtier (3<sup>e</sup> Dan, brevet fédéral FFAAA).</li>
+      <li><strong>Siège social</strong> : Association Aïkido Agro, 1003 rue de Corse, 34080 Montpellier.</li>
+    </ul>
+    <p class="mt-3 text-sm text-encre-doux">
+      Détails et tarifs : <a href={base + 'infos-pratiques/'} class="underline hover:text-roi">page Infos pratiques</a>.
+    </p>
+  </section>
+
+  <section class="mb-10" aria-labelledby="media">
+    <h2 id="media" class="text-2xl font-bold mb-3">Vidéos et actualités</h2>
+    <ul class="space-y-2">
+      <li>
+        Playlist YouTube du club :
+        <a href="https://www.youtube.com/playlist?list=PLMFRkJJ218o0TGDiXDFUyXrhjXW6BKIDm" class="underline hover:text-roi" rel="noopener noreferrer">
+          Aïkido Agro sur YouTube
+        </a>
+        (lien simple, pas de lecteur intégré).
+      </li>
+      <li>
+        <a href="https://www.instagram.com/aikidoagro/" class="underline hover:text-roi" rel="noopener noreferrer">Instagram du club</a>
+        — le canal d'actualités du club.
+      </li>
+    </ul>
+
+    <!--
+      Embed Instagram : intégrer ici le code d'embed officiel du dernier post publié
+      par le club (blockquotes.instagram.com / embed), en le remplaçant à chaque
+      publication, conformément à la décision du ticket #4. Pas de flux automatique.
+    -->
+  </section>
+
+  <p class="text-sm text-encre-doux">
+    Le <a href="http://aikidoagro.free.fr/" class="underline hover:text-roi" rel="noopener noreferrer">site historique aikidoagro.free.fr</a>
+    reste en ligne comme archive.
+  </p>
+</Base>

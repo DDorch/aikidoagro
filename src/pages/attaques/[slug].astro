@@ -1,0 +1,15 @@
+---
+import PageEntite from '../../components/PageEntite.astro';
+import { data } from '../../lib/ref';
+
+export function getStaticPaths() {
+  return data.attaques.map((entite) => ({
+    params: { slug: entite.id },
+    props: { cleFamille: 'attaques', entite },
+  }));
+}
+
+const { cleFamille, entite } = Astro.props;
+---
+
+<PageEntite cleFamille={cleFamille} entite={entite} />

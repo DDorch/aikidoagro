@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  titre="Recherche"
+  description="Recherche plein texte dans le référentiel d'aïkido de l'Aïkido Agro : mouvements, techniques, attaques, situations, progressions, sources et pages du club."
+  noindex
+>
+  <h1 class="text-3xl font-bold mb-2">Recherche</h1>
+  <p class="mb-6 text-encre-doux">
+    Recherche plein texte dans tout le site. Filtrez par type (mouvement, technique, attaque, situation,
+    progression, source, page du club) avec les filtres affichés sous le champ.
+  </p>
+
+  <div id="recherche" class="pagefind-ui"></div>
+</Base>
+
+<script>
+  import { PagefindUI } from '@pagefind/default-ui';
+  import '@pagefind/default-ui/css/ui.css';
+
+  // L'index est généré après le build (pagefind --site dist) ; pendant le
+  // développement, lancer `npm run build` une fois pour l'obtenir.
+  new PagefindUI({
+    element: '#recherche',
+    bundlePath: import.meta.env.BASE_URL + 'pagefind/',
+    showSubResults: true,
+    showEmptyFilters: false,
+  });
+</script>
