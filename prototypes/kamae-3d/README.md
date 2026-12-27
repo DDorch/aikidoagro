@@ -6,8 +6,12 @@ Personnages 3D pivotables extraits de [jop3/kamae](https://github.com/jop3/kamae
 
 ## Ce qui est versionné ici
 
-- `index.html` — page minimale (contrat DOM de `tools/viewer.js` :
-  `.media[data-slug][data-figures]` + `<video>` + boutons `.mode`).
+- `index.html` — page minimale au contrat DOM de `tools/viewer.js` /
+  `tools/gallery.py` : `.media[data-slug][data-figures]` + `<video>` +
+  boutons `.mode`, le tout dans un `article.tech`, et une liste
+  `.phases` (boutons `.phase` avec `data-t` et `.pname`) câblée sur
+  `window.kamaeViewer.seek`. Sans l'ancêtre `.tech`, `setTime` plante sur
+  `closest('.tech')` null.
 - `viewer.js` — copié de `tools/viewer.js` du dépôt kamae (three.js r160,
   OrbitControls, lecture/allure/saut de phase).
 - `media/` — **non versionné** (8,7 Mo) : figures en glTF JSON + textures et
