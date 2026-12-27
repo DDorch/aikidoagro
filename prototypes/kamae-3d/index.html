@@ -99,10 +99,12 @@
 
   <article class="tech">
     <h2>Aï hanmi katate-dori ikkyo — premier jet</h2>
-    <p class="note">Script écrit pour le prototype (<code>scripts/aihanmi_katatedori_ikkyo.json</code>),
-    résolu par le moteur kamae, puis exporté. Premier jet assumé : le solveur imprime encore des
-    écarts d'amplitude articulaire (épaule, avant-bras) qui seront corrigés à la main dans le
-    panneau Godot — c'est la boucle « look, then fix » de la documentation kamae.</p>
+    <p class="note">Script lu image par image sur la vidéo <em>« Tachi waza, Ai hanmi katate dori,
+    Ikyo »</em> (clip YouTube, répétition 3–10 s, planche 6 img/s) : les phases Grip → Tenkan →
+    Kuzushi → Ukemi → Osae et les repères viennent du clip ; le script est
+    <code>scripts/aihanmi_katatedori_ikkyo.json</code>. État : grip, kuzushi et enchaînement
+    conformes au clip ; le tenkan (bras qui croise le visage) et l'osae (corps d'Uke qui plane,
+    maintien à replacer) sont encore à affiner dans la boucle « look, then fix ».</p>
     <div class="media" data-slug="aihanmi_katatedori_ikkyo" data-figures='{"tori":"tori.gltf.json","uke1":"uke1.gltf.json"}'>
       <video id="v-aihanmi" controls muted playsinline preload="none"></video>
       <div class="modes" role="group" aria-label="Mode de visionnage">
@@ -111,8 +113,10 @@
     </div>
     <ul class="phases" data-video="v-aihanmi" aria-label="Étapes de la technique">
       <li><button type="button" class="phase" data-t="0"><span class="num">1</span><span class="pname">Grip (saisie)</span><span class="pt">0.0s</span></button></li>
-      <li><button type="button" class="phase" data-t="1.1"><span class="num">2</span><span class="pname">Tenkan (tenkan)</span><span class="pt">1.1s</span></button></li>
-      <li><button type="button" class="phase" data-t="2.1"><span class="num">3</span><span class="pname">Kake (exécution)</span><span class="pt">2.1s</span></button></li>
+      <li><button type="button" class="phase" data-t="1.2"><span class="num">2</span><span class="pname">Tenkan (tenkan)</span><span class="pt">1.2s</span></button></li>
+      <li><button type="button" class="phase" data-t="2.3"><span class="num">3</span><span class="pname">Kuzushi (déséquilibre)</span><span class="pt">2.3s</span></button></li>
+      <li><button type="button" class="phase" data-t="3.2"><span class="num">4</span><span class="pname">Ukemi (chute)</span><span class="pt">3.2s</span></button></li>
+      <li><button type="button" class="phase" data-t="4.0"><span class="num">5</span><span class="pname">Osae (maintien)</span><span class="pt">4.0s</span></button></li>
     </ul>
   </article>
 </main>
