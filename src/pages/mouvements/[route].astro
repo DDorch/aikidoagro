@@ -20,7 +20,21 @@ const situation = m.situationId ? entite('situations', m.situationId) : null;
 const attaque = m.attaqueId ? entite('attaques', m.attaqueId) : null;
 const technique = m.techniqueId ? entite('techniques', m.techniqueId) : null;
 const progressions = (m.progressions ?? []).map((id) => entite('progressions', id)).filter(Boolean);
-const sources = (m.sources ?? []).map((id) => entite('sources', id)).filter(Boolean);
+// Rendu « variante C » (ticket #28, maquette P1 #26) : vidéos regroupées sous
+// le nom de leur source, dans l'ordre d'apparition ; « Sans source » en dernier.
+// Les tableaux m.sources ne pilotent plus le rendu : D1 a rattaché chaque vidéo
+// à la chaîne qui l'a mise en ligne via son sourceId.
+const groupes = [];
+videos.forEach((v, i) => {
+  const cle = v.sourceId ?? null;
+  let g = groupes.find((x) => x.cle === cle);
+  if (!g) {
+    g = { cle, source: cle ? entite('sources', cle) : null, vids: [] };
+    groupes.push(g);
+  }
+  g.vids.push({ v, i });
+});
+groupes.sort((a, b) => (a.cle === null ? 1 : 0) - (b.cle === null ? 1 : 0));
 const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
 ---
 
@@ -74,13 +88,24 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
           ? 'La vidéo de référence précède ; les autres restent accessibles.'
           : 'Ce mouvement ne dispose que de sa vidéo générale.'}
       </p>
-      {videos.map((v, i) => (
-        <VideoFacade
-          url={v.url}
-          generique={v.generique}
-          variante={v.variantes?.[0]}
-          titre={titre + (videos.length > 1 ? ' — vidéo ' + (i + 1) : '')}
-        />
+      {groupes.map((g) => (
+        <div class="mt-5 first:mt-2">
+          <h3 class="text-lg font-semibold mb-1">
+            {g.source ? (
+              <a href={base + routeEntite('sources', g.source.id).replace(/^\//, '')} class="underline hover:text-roi">{g.source.nom}</a>
+            ) : (
+              <span class="text-encre-doux italic">Sans source</span>
+            )}
+          </h3>
+          {g.vids.map(({ v, i }) => (
+            <VideoFacade
+              url={v.url}
+              generique={v.generique}
+              variante={v.variantes?.[0]}
+              titre={titre + (videos.length > 1 ? ' — vidéo ' + (i + 1) : '')}
+            />
+          ))}
+        </div>
       ))}
     </section>
   ) : (
@@ -105,20 +130,6 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
         <p class="mt-1 text-sm text-encre-doux">Fusion des anciens identifiants SPIP : {m.legacyIds.join(', ')}.</p>
       )}
     </details>
-  )}
-
-  {sources.length > 0 && (
-    <section class="mb-8" aria-labelledby="sources">
-      <h2 id="sources" class="text-2xl font-bold mb-2">Sources</h2>
-      <ul class="space-y-1 text-sm">
-        {sources.map((s) => (
-          <li>
-            <a href={base + routeEntite('sources', s.id).replace(/^\//, '')} class="underline hover:text-roi">{s.nom}</a>
-            {s.url && <a href={s.url} target="_blank" rel="noopener noreferrer" class="underline ml-2">lien</a>}
-          </li>
-        ))}
-      </ul>
-    </section>
   )}
 
   <p class="mt-8">
