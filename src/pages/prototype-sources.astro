@@ -1,0 +1,224 @@
+---
+// ============================================================================
+// PROTOTYPE JETABLE — ticket P1 (#26), carte « Sources associées aux vidéos »
+// (#23). NE PAS MERGER. Question : à quoi ressemble la présentation des
+// sources PAR VIDÉO sur une page mouvement ?
+//
+// Plan : trois variantes structurellement différentes de la source par vidéo,
+// commutables via ?variant=A|B|C (flèches ← → ou sélecteur flottant), sur une
+// reproduction fidèle de la page « Tachi waza — Shomen uchi — Sankyo ».
+// Les trois variantes sont rendues dans le HTML ; le JavaScript affiche celle
+// de l'URL (les routes statiques d'Astro ne voient pas ?variant= côté serveur).
+// La section « Sources » du bas de page est supprimée dans les trois
+// variantes (décision verrouillée au grilling du 2026-12-28).
+//
+// Données de maquette : vidéos réelles du site, mais les affectations
+// vidéo → source sont ILLUSTRATIVES (la passe R1 donnera les vraies).
+// ============================================================================
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { entite, routeEntite, idVideo, debutVideo } from '../lib/ref';
+
+const NOMS = { A: 'Sous-titre', B: 'Puce', C: 'Groupé par source' };
+const DESCRIPTIONS = {
+  A: 'Une ligne « Source : nom » (lien vers la page source) sous chaque vidéo ; rien quand la vidéo n’a pas de source.',
+  B: 'La source devient une puce dans la légende de la vidéo, à côté des badges existants (Vidéo générale, Omote/Ura, Lien YouTube).',
+  C: 'Les vidéos sont regroupées sous le nom de leur source ; les vidéos sans source forment un groupe en fin de liste.',
+};
+
+const base = import.meta.env.BASE_URL;
+const titre = 'Tachi waza — Shomen uchi — Sankyo';
+const situation = entite('situations', 'tachi-waza');
+const attaque = entite('attaques', 'shomen-uchi');
+const technique = entite('techniques', 'sankyo');
+const srcPaul = entite('sources', 'paul-muller');
+const srcTissier = entite('sources', 'christian-tissier');
+const progressions = ['ffaaa-3eme-kyu', 'strasbourg-universite-club-4eme-kyu']
+  .map((id) => entite('progressions', id)).filter(Boolean);
+
+// Vidéos réelles du site ; affectations source = FAUSSES (maquette).
+const videos = [
+  { url: 'https://www.youtube.com/watch?v=RrKc5MqppAI', generique: false, variante: 'omote', source: srcPaul },
+  { url: 'https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3797', generique: true, variante: 'ura', source: srcTissier },
+  { url: 'https://www.youtube.com/watch?v=u3_69813KUA', generique: false, variante: undefined, source: null },
+];
+const lienYt = (v) => 'https://www.youtube.com/watch?v=' + idVideo(v.url) + (debutVideo(v.url) ? '&t=' + debutVideo(v.url) : '');
+const lienSource = (s) => base + routeEntite('sources', s.id).replace(/^\//, '');
+
+// Groupes pour la variante C : par source, dans l’ordre d’apparition, « sans source » en dernier.
+const groupes = [];
+for (const v of videos) {
+  const cle = v.source ? v.source.id : null;
+  let g = groupes.find((x) => x.cle === cle);
+  if (!g) { g = { cle, source: v.source, vids: [] }; groupes.push(g); }
+  g.vids.push(v);
+}
+---
+
+<Base titre={titre + ' — prototype sources'} pageType="mouvement">
+  <div class="mb-6 rounded-md border border-or/40 bg-or/10 px-3 py-2 text-sm">
+    <strong>Prototype P1</strong> (ticket&nbsp;#26) — maquette jetable : vidéos réelles du site,
+    mais affectations vidéo&nbsp;→&nbsp;source <em>illustratives</em>.
+    La section « Sources » du bas est supprimée dans les trois variantes (décision verrouillée).
+    Bascule : flèches ←&nbsp;→ ou sélecteur en bas de page.
+  </div>
+
+  <Breadcrumb items={[
+    { label: 'Accueil', href: base },
+    { label: 'Techniques', href: base + 'techniques/' },
+    { label: titre },
+  ]} />
+
+  <h1 class="text-3xl font-bold mb-4">{titre}</h1>
+
+  <ul class="flex flex-wrap gap-2 mb-6 text-sm" aria-label="Mots-clés du mouvement">
+    <li>
+      <span class="text-encre-doux">Situation :</span>
+      <a href={base + routeEntite('situations', situation.id).replace(/^\//, '')} class="underline hover:text-roi font-medium">{situation.nom}</a>
+    </li>
+    <li>
+      <span class="text-encre-doux">Attaque :</span>
+      <a href={base + routeEntite('attaques', attaque.id).replace(/^\//, '')} class="underline hover:text-roi font-medium">{attaque.nom}</a>
+    </li>
+    <li>
+      <span class="text-encre-doux">Technique :</span>
+      <a href={base + routeEntite('techniques', technique.id).replace(/^\//, '')} class="underline hover:text-roi font-medium">{technique.nom}</a>
+    </li>
+    {progressions.map((p) => (
+      <li>
+        <span class="text-encre-doux">Progression :</span>
+        <a href={base + routeEntite('progressions', p.id).replace(/^\//, '')} class="underline hover:text-roi font-medium">{p.nom}</a>
+      </li>
+    ))}
+  </ul>
+
+  <section class="mb-8" aria-labelledby="videos">
+    <h2 id="videos" class="text-2xl font-bold mb-2">Vidéos</h2>
+
+    {/* ---- Variante A : ligne « Source : nom » sous chaque vidéo ---- */}
+    <div data-variant="A">
+      <p class="text-sm text-encre-doux mb-2">Variante A (Sous-titre) — {DESCRIPTIONS.A}</p>
+      {videos.map((v, idx) => (
+        <figure class="my-4">
+          <div class="video-facade bg-encre rounded-lg" data-video={idVideo(v.url)} data-debut={debutVideo(v.url) ?? ''}>
+            <a href={lienYt(v)} target="_blank" rel="noopener noreferrer" class="video-appel"
+              aria-label={'Voir la vidéo « ' + titre + ' — vidéo ' + (idx + 1) + ' »'}>
+              <span aria-hidden="true" class="text-3xl">▶</span>
+              <span>Voir la vidéo</span>
+            </a>
+          </div>
+          <figcaption class="mt-2 flex flex-wrap gap-2 text-sm text-encre-doux">
+            {v.generique && <span class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Vidéo générale</span>}
+            {v.variante && <span class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">{v.variante === 'omote' ? 'Omote' : 'Ura'}</span>}
+            <a href={lienYt(v)} target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
+          </figcaption>
+          {v.source && (
+            <p class="mt-1 text-sm text-encre-doux">
+              Source : <a href={lienSource(v.source)} class="underline hover:text-roi">{v.source.nom}</a>
+            </p>
+          )}
+        </figure>
+      ))}
+    </div>
+
+    {/* ---- Variante B : la source en puce dans la légende ---- */}
+    <div data-variant="B" hidden>
+      <p class="text-sm text-encre-doux mb-2">Variante B (Puce) — {DESCRIPTIONS.B}</p>
+      {videos.map((v, idx) => (
+        <figure class="my-4">
+          <div class="video-facade bg-encre rounded-lg" data-video={idVideo(v.url)} data-debut={debutVideo(v.url) ?? ''}>
+            <a href={lienYt(v)} target="_blank" rel="noopener noreferrer" class="video-appel"
+              aria-label={'Voir la vidéo « ' + titre + ' — vidéo ' + (idx + 1) + ' »'}>
+              <span aria-hidden="true" class="text-3xl">▶</span>
+              <span>Voir la vidéo</span>
+            </a>
+          </div>
+          <figcaption class="mt-2 flex flex-wrap gap-2 text-sm text-encre-doux">
+            {v.generique && <span class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Vidéo générale</span>}
+            {v.variante && <span class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">{v.variante === 'omote' ? 'Omote' : 'Ura'}</span>}
+            {v.source && (
+              <a href={lienSource(v.source)}
+                class="px-2 py-0.5 rounded-full bg-encre/10 text-encre border border-encre/30 underline hover:text-roi">
+                Source : {v.source.nom}
+              </a>
+            )}
+            <a href={lienYt(v)} target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    {/* ---- Variante C : regroupement par source ---- */}
+    <div data-variant="C" hidden>
+      <p class="text-sm text-encre-doux mb-2">Variante C (Groupé par source) — {DESCRIPTIONS.C}</p>
+      {groupes.map((g) => (
+        <div class="mt-5 first:mt-2">
+          <h3 class="text-lg font-semibold mb-1">
+            {g.source ? (
+              <a href={lienSource(g.source)} class="underline hover:text-roi">{g.source.nom}</a>
+            ) : (
+              <span class="text-encre-doux italic">Sans source</span>
+            )}
+          </h3>
+          {g.vids.map((v, j) => (
+            <figure class="my-4">
+              <div class="video-facade bg-encre rounded-lg" data-video={idVideo(v.url)} data-debut={debutVideo(v.url) ?? ''}>
+                <a href={lienYt(v)} target="_blank" rel="noopener noreferrer" class="video-appel"
+                  aria-label={'Voir la vidéo « ' + titre + ' — vidéo ' + (j + 1) + ' »'}>
+                  <span aria-hidden="true" class="text-3xl">▶</span>
+                  <span>Voir la vidéo</span>
+                </a>
+              </div>
+              <figcaption class="mt-2 flex flex-wrap gap-2 text-sm text-encre-doux">
+                {v.generique && <span class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Vidéo générale</span>}
+                {v.variante && <span class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">{v.variante === 'omote' ? 'Omote' : 'Ura'}</span>}
+                <a href={lienYt(v)} target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <p class="mt-8">
+    <a href={base + 'reviser/?carte=73'} class="inline-block px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce font-medium">
+      Réviser ce mouvement
+    </a>
+  </p>
+
+  {!import.meta.env.PROD && (
+    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-full bg-encre px-4 py-2 text-sm text-white shadow-lg"
+      aria-label="Sélecteur de variante du prototype">
+      <a id="proto-prev" href="?variant=C" class="rounded-full px-2 py-0.5 hover:bg-white/20" aria-label="Variante précédente">←</a>
+      <span id="proto-label" class="font-medium">A · Sous-titre</span>
+      <a id="proto-next" href="?variant=B" class="rounded-full px-2 py-0.5 hover:bg-white/20" aria-label="Variante suivante">→</a>
+    </div>
+  )}
+
+  {!import.meta.env.PROD && (
+    <script is:inline>
+      (() => {
+        const V = ['A', 'B', 'C'];
+        const NOMS = { A: 'Sous-titre', B: 'Puce', C: 'Groupé par source' };
+        const u = new URLSearchParams(location.search);
+        let v = (u.get('variant') || 'A').toUpperCase();
+        if (!V.includes(v)) v = 'A';
+        const i = V.indexOf(v);
+        for (const el of document.querySelectorAll('[data-variant]')) el.hidden = el.dataset.variant !== v;
+        const label = document.getElementById('proto-label');
+        const prev = document.getElementById('proto-prev');
+        const next = document.getElementById('proto-next');
+        if (label) label.textContent = v + ' · ' + NOMS[v];
+        if (prev) prev.href = '?variant=' + V[(i + V.length - 1) % V.length];
+        if (next) next.href = '?variant=' + V[(i + 1) % V.length];
+        document.addEventListener('keydown', (e) => {
+          const t = e.target;
+          if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+          if (e.key === 'ArrowLeft' && prev) location.href = prev.href;
+          if (e.key === 'ArrowRight' && next) location.href = next.href;
+        });
+      })();
+    </script>
+  )}
+</Base>
