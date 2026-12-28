@@ -471,7 +471,8 @@
         "44"
       ],
       "url": "http://aikido-paul-muller.com/",
-      "description": "Vidéo proposée sur [le site de Paul Muller](http://aikido-paul-muller.com/)."
+      "description": "Vidéo proposée sur [le site de Paul Muller](http://aikido-paul-muller.com/).",
+      "youtube": "https://www.youtube.com/@paulmulleraikido2154"
     },
     {
       "id": "christian-tissier",
@@ -488,7 +489,8 @@
         "46"
       ],
       "url": "https://francoispichereau-aikido.jimdo.com",
-      "description": "Vidéos proposées par François Pichereau, Professeur d'aïkido,\n5ème dan UFA, 4ème dan AIKIKAI, DEJEPS, https://francoispichereau-aikido.jimdo.com"
+      "description": "Vidéos proposées par François Pichereau, Professeur d'aïkido,\n5ème dan UFA, 4ème dan AIKIKAI, DEJEPS, https://francoispichereau-aikido.jimdo.com",
+      "youtube": "https://www.youtube.com/@francoispichereau5103"
     },
     {
       "id": "aikido-club-de-londres",
@@ -497,23 +499,18 @@
         "47"
       ],
       "url": "http://www.thelondonaikidoclub.co.uk/",
-      "description": "The London Aikido Club (http://www.thelondonaikidoclub.co.uk/)."
+      "description": "The London Aikido Club (http://www.thelondonaikidoclub.co.uk/).",
+      "youtube": "https://www.youtube.com/@thelondonaikidoclub"
     },
     {
       "id": "aikido-club-cheminots",
-      "nom": "Aïkido Club Cheminots",
+      "nom": "Aïkido Clubs Cheminots",
       "legacyIds": [
-        "62"
-      ],
-      "url": "http://www.aikidopatrice.com"
-    },
-    {
-      "id": "patrice-reuschle",
-      "nom": "Patrice Reuschlé",
-      "legacyIds": [
+        "62",
         "64"
       ],
-      "url": "https://www.youtube.com/@aikidopatrice"
+      "url": "http://www.aikidopatrice.com",
+      "youtube": "https://www.youtube.com/@aikidopatrice"
     },
     {
       "id": "aikido-dojo-darmstadt",
@@ -529,7 +526,8 @@
       "nom": "La Vaudoise Aikido Budo",
       "legacyIds": [
         "73"
-      ]
+      ],
+      "url": "https://www.youtube.com/@abh70dotcom"
     },
     {
       "id": "edojo",
@@ -539,6 +537,84 @@
       ],
       "url": "https://www.youtube.com/@aikidoamtmem",
       "description": "Vidéo issues de la chaîne https://www.youtube.com/@aikidoamtmem"
+    },
+    {
+      "id": "aikido-cantabria",
+      "nom": "Aikido Cantabria",
+      "url": "https://www.youtube.com/@aikidocantabria",
+      "description": "Chaîne YouTube du club espagnol Aikido Cantabria (aïkido traditionnel, Iwama Ryu / Takemusu) : [aikidocantabria](https://www.youtube.com/@aikidocantabria)."
+    },
+    {
+      "id": "angelina-demilhanova",
+      "nom": "Angelina Demilhanova",
+      "url": "https://www.youtube.com/@gelya1981",
+      "description": "Chaîne YouTube : [@gelya1981](https://www.youtube.com/@gelya1981)."
+    },
+    {
+      "id": "bloganimatech",
+      "nom": "bloganimatech",
+      "url": "https://www.youtube.com/@bloganimatech",
+      "description": "Chaîne YouTube du club d'aïkido de Privas (Ardèche) : [bloganimatech](https://www.youtube.com/@bloganimatech)."
+    },
+    {
+      "id": "intelligent-combat-applications",
+      "nom": "Intelligent Combat Applications",
+      "url": "https://www.youtube.com/@IntelligentCombatApplications",
+      "description": "Chaîne YouTube de vidéos didactiques d'autodéfense et d'arts martiaux ; diffuse des vidéos de Christian Tissier : [IntelligentCombatApplications](https://www.youtube.com/@IntelligentCombatApplications)."
+    },
+    {
+      "id": "alvarado4449",
+      "nom": "Alvarado4449",
+      "url": "https://www.youtube.com/@Alvarado4449",
+      "description": "Chaîne YouTube : [@Alvarado4449](https://www.youtube.com/@Alvarado4449)."
+    },
+    {
+      "id": "aikido-silverdale",
+      "nom": "AIKIDO SILVERDALE",
+      "url": "https://www.youtube.com/@AIKIDOSILVERDALE",
+      "description": "Chaîne YouTube du dojo Aikido Silverdale (Auckland, Nouvelle-Zélande), dirigé par Dunken Francis 6e dan : [@AIKIDOSILVERDALE](https://www.youtube.com/@AIKIDOSILVERDALE)."
+    },
+    {
+      "id": "bodo-rodel-shihan",
+      "nom": "Bodo Rödel Shihan, 6e dan Aikikai",
+      "url": "https://www.youtube.com/@BodoR%C3%B6delShihan6.DanAikikai",
+      "description": "Chaîne YouTube : [@BodoRödelShihan6.DanAikikai](https://www.youtube.com/@BodoR%C3%B6delShihan6.DanAikikai)."
+    },
+    {
+      "id": "aikido-klub-centar",
+      "nom": "Aikido klub Centar",
+      "url": "https://www.youtube.com/@aikidoklubcentar",
+      "description": "Chaîne YouTube officielle du club de Belgrade (Serbie) : [aikidoklubcentar](https://www.youtube.com/@aikidoklubcentar)."
+    },
+    {
+      "id": "tomosei-aikido-dojo",
+      "nom": "TomoSei Aikido-Dojo",
+      "url": "https://www.youtube.com/@alextomosei",
+      "description": "Chaîne YouTube du dojo allemand TomoSei : [@alextomosei](https://www.youtube.com/@alextomosei)."
+    },
+    {
+      "id": "ondrej-malina",
+      "nom": "Ondřej Malina",
+      "url": "https://www.youtube.com/@ondrejmalina666",
+      "description": "Chaîne YouTube : [@ondrejmalina666](https://www.youtube.com/@ondrejmalina666)."
+    },
+    {
+      "id": "aikidoe-dintorni",
+      "nom": "AikidoeDintorni",
+      "url": "https://www.youtube.com/@AikidoeDintorni",
+      "description": "Chaîne YouTube : [@AikidoeDintorni](https://www.youtube.com/@AikidoeDintorni)."
+    },
+    {
+      "id": "deutsche-aikido-renmei",
+      "nom": "Deutsche Aikido Renmei e.V.",
+      "url": "https://www.youtube.com/@deutscheaikidorenmei",
+      "description": "Chaîne YouTube de l'association allemande Deutsche Aikido Renmei e.V. (aïkido selon les principes enseignés par Nishio Shoji Sensei) : [@deutscheaikidorenmei](https://www.youtube.com/@deutscheaikidorenmei)."
+    },
+    {
+      "id": "howcast",
+      "nom": "Howcast",
+      "url": "https://www.youtube.com/@howcast",
+      "description": "Chaîne YouTube généraliste de didacticiels (États-Unis) — la vidéo référencée est un tutoriel d'aïkido ponctuel : [@howcast](https://www.youtube.com/@howcast)."
     }
   ],
   "mouvements": [
@@ -552,11 +628,18 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=xVbXbtkKyt8",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=1AxrrJbjWYA",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ltsk47HgX9w",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -585,11 +668,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=i1yBTthM28U",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         },
         {
           "url": "https://www.youtube.com/watch?v=_OG5P0F_p6Q",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -601,7 +686,7 @@
       ],
       "sources": [
         "paul-muller",
-        "patrice-reuschle"
+        "aikido-club-cheminots"
       ],
       "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
       "legacyIds": [
@@ -622,14 +707,16 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=IC7Wp8QJPlQ",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=JRHCOGJ0Gf8",
@@ -665,7 +752,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=u3_69813KUA",
-          "generique": false
+          "generique": false,
+          "sourceId": "deutsche-aikido-renmei"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oIZtN3p0NxA",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -688,11 +781,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=GEbtVST4urE",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=8hzfYdpAj08",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -721,11 +816,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=-MJhSxH76V4",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=f_iKsOcerFM",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -754,7 +851,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=oRZWQHdi9Ic",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -780,11 +878,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=T5uCquy-9sc",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=ra5PXm-Y9fk",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -812,11 +912,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=cYrisWxj6yw",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=aRVemLiiwkc",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -844,7 +946,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=WJCFNnR5yCk",
-          "generique": false
+          "generique": false,
+          "sourceId": "bodo-rodel-shihan"
         }
       ],
       "progressions": [
@@ -869,7 +972,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=XlMJQMbfKo8",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -893,7 +997,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=o-Lgertx9LE",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -917,11 +1022,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=0fsYh9YRpX4",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=bYtGQgp21gk",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -947,7 +1054,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=i1ohpjAZYt0",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -973,7 +1081,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=ByXUMTLfskA",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SdYAeRI3n0E",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -997,7 +1111,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=uEEV-ZzoWgo",
-          "generique": false
+          "generique": false,
+          "sourceId": "howcast"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Y69RNSwFy6U",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1020,11 +1140,18 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=lwnWbQvbvBo",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Jasm-kuWQ4A",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=W3t9154Z6Zc",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -1052,6 +1179,14 @@
         {
           "url": "https://www.youtube.com/watch?v=6Xib9Igafyc",
           "generique": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RFU4r4Y4DEg",
+          "generique": false,
+          "variantes": [
+            "omote"
+          ],
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1074,7 +1209,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=xy9t1mrCkZc",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -1100,7 +1236,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=IGqHSZ0Rkyo",
-          "generique": false
+          "generique": false,
+          "sourceId": "bloganimatech"
         }
       ],
       "progressions": [
@@ -1123,7 +1260,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=v137bf1jv2U",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0F4EZvc96I8",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1149,11 +1292,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=TwjmHMVKGZg",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=OqZJfg7SBq0",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -1181,7 +1326,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=n-FRjEfP94s",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikidoe-dintorni"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ZN0xDA6iwig",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1206,7 +1357,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=DP3JX5kxXlU",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -1233,7 +1385,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=9soFuC6ly0M",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=x28RBYW8Mt0",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1260,7 +1418,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=it1tU6SI2Bg",
-          "generique": false
+          "generique": false,
+          "sourceId": "ondrej-malina"
         }
       ],
       "progressions": [
@@ -1283,7 +1442,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=NkPN-pNOlAo",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=UcLR386LpCs",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1309,21 +1474,29 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=MErUNbthdHY",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=iWlVQ5S2Yu8",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=jD_kLNeGiYY",
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=yKRKAjww4-Q",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1351,7 +1524,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=hykf4KbGNYc",
-          "generique": false
+          "generique": false,
+          "sourceId": "tomosei-aikido-dojo"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=eujBtLK8ZX4",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1374,7 +1553,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=LnrS8u3yIX0",
-          "generique": false
+          "generique": false,
+          "sourceId": "alvarado4449"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=06JwDjxdQCQ",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1394,7 +1579,13 @@
       "situationId": "tachi-waza",
       "attaqueId": "mae-ryo-kata-dori",
       "techniqueId": "sokumen-irimi-nage",
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=WAVmjeOpkuI",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
+        }
+      ],
       "progressions": [
         "ffaaa-2eme-kyu"
       ],
@@ -1415,7 +1606,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=ZzeMw9bctc8",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-klub-centar"
         }
       ],
       "progressions": [
@@ -1456,7 +1648,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=60Nuv5AhONc",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -1484,7 +1677,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=2QhwgJewf3w",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -1509,7 +1703,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=WVI3ZByGh8o",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -1534,7 +1729,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=lGGI7hJjg_o",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -1559,11 +1755,18 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=oFus9mb_1tM",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=ZQSntjGg42I",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-club-de-londres"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QA5ioqiHOV8",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1590,11 +1793,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=lyyMewZhorg",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=SgEiO_iP8UI",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-club-de-londres"
         }
       ],
       "progressions": [
@@ -1621,7 +1826,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Q2-Y--uddrE",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -1684,6 +1890,11 @@
         {
           "url": "https://www.youtube.com/watch?v=quaPafaZmog",
           "generique": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=nLsIrMSNIp4",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1708,7 +1919,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=jFEtuU6ID90",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=sqk0t3-Ln_U",
@@ -1760,14 +1972,21 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=_gM8hLS2FEM",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sRprJWkXwFE",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1797,7 +2016,8 @@
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -1823,7 +2043,16 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=lP_ktzor27k",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wgQGWFfxJeA",
+          "generique": false,
+          "variantes": [
+            "omote"
+          ],
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1852,14 +2081,16 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Q9QMM9xJtAw",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -1886,7 +2117,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=f9RESfMi-Jk",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=d9EdYRlV5ZA",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -1915,21 +2152,40 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=381",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=405",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oBemHYAktFg",
+          "generique": false,
+          "variantes": [
+            "omote"
+          ],
+          "sourceId": "la-vaudoise-aikido-budo"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=bAjCfSIo-6Q",
+          "generique": false,
+          "variantes": [
+            "ura"
+          ],
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -1958,7 +2214,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=uoQCw5J4nVM",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4QoSY7W34A8",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -1986,7 +2248,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=5TKpIHSpohM",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -2016,28 +2279,37 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=4fIOeMhdu5I",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=593",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=627",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OgnJciEwMCk",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2067,14 +2339,32 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3797",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_lwQ6kuBeUw",
+          "generique": false,
+          "variantes": [
+            "omote"
+          ],
+          "sourceId": "la-vaudoise-aikido-budo"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tkIExIdBhTI",
+          "generique": false,
+          "variantes": [
+            "ura"
+          ],
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -2104,28 +2394,41 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=pG4y_wuMfLw",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=737",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=770",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hs4CwP6fnCY",
+          "generique": false,
+          "variantes": [
+            "omote",
+            "ura"
+          ],
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2152,11 +2455,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=bxktuLAte8c",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=999",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2183,11 +2488,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=avPXGt4IPRA",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1042",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2218,28 +2525,32 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=MgaqQ2E4GSk",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1095",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1120",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2267,7 +2578,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=n0p0FJeu5U4",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -2296,14 +2608,16 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=QK4od6R_Imw",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=_rMIt6g8HVk",
@@ -2311,6 +2625,11 @@
           "variantes": [
             "ura"
           ]
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Nh_8QCAZwwI",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2338,6 +2657,11 @@
         {
           "url": "https://www.youtube.com/watch?v=GAYr5w5HhQI",
           "generique": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_aeT-Bd8jwg",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2362,21 +2686,24 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=3P1vJSocCgo",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=593",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=627",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2386,7 +2713,7 @@
       ],
       "sources": [
         "christian-tissier",
-        "patrice-reuschle"
+        "aikido-club-cheminots"
       ],
       "description": "## Omote\n\n## Ura",
       "legacyIds": [
@@ -2404,21 +2731,33 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=K9JXQkg-TTw",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=654",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=692",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ptPG8pT9k3U",
+          "generique": false,
+          "variantes": [
+            "omote",
+            "ura"
+          ],
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2448,14 +2787,16 @@
           "generique": false,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=zKhTmlWINTo",
           "generique": false,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=aQH8x1-7zVs",
@@ -2489,7 +2830,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=LhDFNQzYKE8",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=c1IGa--L7F8",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2538,11 +2885,26 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=HxkgPM04qK8",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=982",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=krcNKdZ8vKU",
+          "generique": false,
+          "variantes": [
+            "omote"
+          ],
+          "sourceId": "aikido-club-cheminots"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CVrtBW1v3LQ",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -2569,11 +2931,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=7HsGNB_V1Nc",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1020",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2602,7 +2966,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1189",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Kgz-P72jPYQ",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2627,25 +2997,37 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=shSIhWoPm6c",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=F943eD0XhJM",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1062",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1080",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=uc0Grd7kpRg",
+          "generique": false,
+          "variantes": [
+            "omote"
+          ],
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2676,7 +3058,17 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=lpvQQq8N9bk",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tqEbgxsl-H8",
+          "generique": false,
+          "variantes": [
+            "omote",
+            "ura"
+          ],
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -2702,11 +3094,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=I9yxgCQqlME",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=D65OSmnIo5o",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -2799,7 +3193,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=YnQHWC5DbUw",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -2825,7 +3220,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3655",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2850,7 +3246,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3940",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2874,7 +3271,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3700",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2947,11 +3345,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=T0a2kN9sE4M",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3920",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -2977,7 +3377,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=6vxkzcB1ujY",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -3002,11 +3403,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=CkOpuHnmCQM",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=NPzE3aSrkp0",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-club-de-londres"
         }
       ],
       "progressions": [
@@ -3033,11 +3436,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=-CRMXOcicwI",
-          "generique": false
+          "generique": false,
+          "sourceId": "angelina-demilhanova"
         },
         {
           "url": "https://www.youtube.com/watch?v=c1nXVr7_990",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-cantabria"
         }
       ],
       "progressions": [
@@ -3059,19 +3464,23 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3742",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=7hAhNVbQrUk",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=QgMkf1sC1WY",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-cantabria"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3772",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3098,15 +3507,18 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=9B0FDMGLeiE",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=x1KedPctWdw",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3845",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3134,7 +3546,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Q2H_MCJQ2X0",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -3159,7 +3572,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=1EwkZtNvO4w",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -3184,11 +3598,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=oEEkJmGcb7s",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3825",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3214,11 +3630,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=ESiI4wL65eQ",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3896",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3248,14 +3666,16 @@
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1314",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3281,7 +3701,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=W3966IKbPlE",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3305,21 +3726,24 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=_zCVwunKwxU",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1423",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1454",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3347,21 +3771,29 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=IrHylGtoJJQ",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1477",
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1513",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DfsTzqnEHGQ",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -3392,14 +3824,16 @@
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1584",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3427,14 +3861,24 @@
           "generique": true,
           "variantes": [
             "omote"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1674",
           "generique": true,
           "variantes": [
             "ura"
-          ]
+          ],
+          "sourceId": "intelligent-combat-applications"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ps9c5AcmBj4",
+          "generique": false,
+          "variantes": [
+            "ura"
+          ],
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -3460,7 +3904,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3864",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3484,7 +3929,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3967",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3509,11 +3955,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=zG51CPcfiRQ",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3994",
-          "generique": true
+          "generique": true,
+          "sourceId": "intelligent-combat-applications"
         }
       ],
       "progressions": [
@@ -3537,7 +3985,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=PIxA6f9bbGg",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-silverdale"
         }
       ],
       "progressions": [
@@ -3559,7 +4008,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=RVgNC05JxSQ",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DI5fjEtuCM0",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -3584,7 +4039,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=VSf-maxyTOM",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Ad5Sp-wiou4",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -3608,7 +4069,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=g8vjhAqhVLU",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YcAotXibAfo",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -3632,7 +4099,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=zgQIIymWg_k",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=v9xkRJy7FFQ",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -3658,7 +4131,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=1_eExXhiD2w",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -3684,7 +4158,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=hQRDGc3Oc9A",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3708,7 +4183,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Ml52h_GKrqw",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3732,7 +4208,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=7pZ1BMUF_as",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3756,11 +4233,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=vFNRD-_YEYo",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=7Vj485enEm8",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [
@@ -3789,7 +4268,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=J8MpnscyjtA",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3814,7 +4294,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=bRc-UjpA0Jk",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3839,7 +4320,17 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=LRtp2w2-pOY",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ACvrpWQuX8c",
+          "generique": false,
+          "variantes": [
+            "omote",
+            "ura"
+          ],
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -3864,7 +4355,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=oKwQpEJM8pc",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3889,7 +4381,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=fIDhArw7IbA",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3915,7 +4408,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=aPrGOf0qDac",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3942,7 +4436,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=pOLjrSaKR2s",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3968,7 +4463,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=503gVAdBP_A",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -3994,7 +4490,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=gCO1popi3kU",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4018,7 +4515,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=mD62_onL63s",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4043,7 +4541,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=CJf5PdOrwjE",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4069,7 +4568,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=M_2nGeS5iSs",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4pSucOPndCc",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -4094,7 +4599,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=MYicGt3foWA",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4120,7 +4626,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=iu9-_ZpEWOU",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=n2-TuaLkbzI",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -4145,7 +4657,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=WbLNDOMnhpM",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4169,7 +4682,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=rMkDuYwXsGo",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4192,7 +4706,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=XFXoUfnnyr0",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4216,7 +4731,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=dcLYSj8E1q0",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4242,11 +4758,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=hS79SMa5fFE",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=cIWZ1XyvDk8",
-          "generique": false
+          "generique": false,
+          "sourceId": "aikido-dojo-darmstadt"
         }
       ],
       "progressions": [
@@ -4273,7 +4791,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=pLs0ndYRDvY",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4298,7 +4817,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=c1nhaYBZ2No",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4323,7 +4843,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=1HrQDXE-atU",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4347,7 +4868,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=tbCBnAAfDvA",
-          "generique": false
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [
@@ -4371,7 +4893,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=tyVhsUDQRxs",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=nzpAA12t6pU",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -4395,7 +4923,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=gGksHc6Ej5Q",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4419,7 +4948,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Jw2xm8v-euo",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4444,7 +4974,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=nRCBMNb7Go4",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4469,7 +5000,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=ayGnDqqvcFw",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4493,7 +5025,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Sbqpc4REMRw",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4517,7 +5050,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=B-rPybNXlV8",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4541,7 +5075,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=8iBTJK6po4s",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4565,7 +5100,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=-_G-C24DgeE",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=x3B16x9PKQc",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
         }
       ],
       "progressions": [
@@ -4589,7 +5130,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=HdsX2oizp14",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4628,7 +5170,21 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=hh45k7dKPtw",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BJGRevH5i9s",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=URvW5iuAaOA",
+          "generique": false,
+          "variantes": [
+            "omote"
+          ],
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [],
@@ -4650,7 +5206,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=cf0uD0Ys3BU",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4691,7 +5248,18 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=t_f54SvJ5IM",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4i7ZJElOMdQ",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YOxmclQq5aU",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
         }
       ],
       "progressions": [],
@@ -4713,7 +5281,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=-9BBs1F9B1o",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [],
@@ -4735,7 +5304,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=jaBjyrGxzR4",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [
@@ -4758,7 +5328,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=D9k0QMB57CI",
-          "generique": false
+          "generique": false,
+          "sourceId": "edojo"
         }
       ],
       "progressions": [
@@ -4782,7 +5353,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=8-J8fsnJrmQ",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [],
@@ -4804,7 +5376,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=NMDxSu2voBQ",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [],
@@ -4826,7 +5399,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=xPXdIpq-zXc",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [],
@@ -4848,11 +5422,13 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=Hz2J2kM5hus",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         },
         {
           "url": "https://www.youtube.com/watch?v=lDejl6Eu-Dw",
-          "generique": false
+          "generique": false,
+          "sourceId": "paul-muller"
         }
       ],
       "progressions": [],
@@ -4875,7 +5451,8 @@
       "videos": [
         {
           "url": "https://www.youtube.com/watch?v=rpex8NlCwmk",
-          "generique": false
+          "generique": false,
+          "sourceId": "francois-pichereau"
         }
       ],
       "progressions": [],
@@ -4886,6 +5463,143 @@
         "202"
       ],
       "legacyTitle": "Hanmi hantachi waza, Katate dori, Kokyu nage"
+    },
+    {
+      "id": "203",
+      "slug": "tachi-waza-ryote-dori-shihoo-nage",
+      "nature": "combinaison",
+      "situationId": "tachi-waza",
+      "attaqueId": "ryote-dori",
+      "techniqueId": "shihoo-nage",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=BVvEhAbz3Vs",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
+        }
+      ],
+      "progressions": [],
+      "sources": [
+        "aikido-club-cheminots"
+      ]
+    },
+    {
+      "id": "204",
+      "slug": "tachi-waza-katate-dori-gyaku-hanmi-koshi-nage",
+      "nature": "combinaison",
+      "situationId": "tachi-waza",
+      "attaqueId": "katate-dori-gyaku-hanmi",
+      "techniqueId": "koshi-nage",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=DgKy9g71eOw",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
+        }
+      ],
+      "progressions": [],
+      "sources": [
+        "aikido-club-cheminots"
+      ]
+    },
+    {
+      "id": "205",
+      "slug": "tachi-waza-yokomen-uchi-sankyo",
+      "nature": "combinaison",
+      "situationId": "tachi-waza",
+      "attaqueId": "yokomen-uchi",
+      "techniqueId": "sankyo",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=VY1dTZCYSpw",
+          "generique": false,
+          "variantes": [
+            "omote",
+            "ura"
+          ],
+          "sourceId": "aikido-club-cheminots"
+        }
+      ],
+      "progressions": [],
+      "sources": [
+        "aikido-club-cheminots"
+      ]
+    },
+    {
+      "id": "206",
+      "slug": "tachi-waza-kata-dori-men-uchi-kokyu-nage",
+      "nature": "combinaison",
+      "situationId": "tachi-waza",
+      "attaqueId": "kata-dori-men-uchi",
+      "techniqueId": "kokyu-nage",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=0vOxybyieAU",
+          "generique": false,
+          "sourceId": "aikido-club-cheminots"
+        }
+      ],
+      "progressions": [],
+      "sources": [
+        "aikido-club-cheminots"
+      ]
+    },
+    {
+      "id": "207",
+      "slug": "tachi-waza-shomen-uchi-ude-kime-nage",
+      "nature": "combinaison",
+      "situationId": "tachi-waza",
+      "attaqueId": "shomen-uchi",
+      "techniqueId": "ude-kime-nage",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=GwuvgoYZePU",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
+        }
+      ],
+      "progressions": [],
+      "sources": [
+        "la-vaudoise-aikido-budo"
+      ]
+    },
+    {
+      "id": "208",
+      "slug": "tachi-waza-shomen-uchi-koshi-nage",
+      "nature": "combinaison",
+      "situationId": "tachi-waza",
+      "attaqueId": "shomen-uchi",
+      "techniqueId": "koshi-nage",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=TPhw7TjY8AM",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
+        }
+      ],
+      "progressions": [],
+      "sources": [
+        "la-vaudoise-aikido-budo"
+      ]
+    },
+    {
+      "id": "209",
+      "slug": "tachi-waza-ushiro-ryote-dori-kokyu-nage",
+      "nature": "combinaison",
+      "situationId": "tachi-waza",
+      "attaqueId": "ushiro-ryote-dori",
+      "techniqueId": "kokyu-nage",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=h7KKARliIs8",
+          "generique": false,
+          "sourceId": "la-vaudoise-aikido-budo"
+        }
+      ],
+      "progressions": [],
+      "sources": [
+        "la-vaudoise-aikido-budo"
+      ]
     }
   ]
 }

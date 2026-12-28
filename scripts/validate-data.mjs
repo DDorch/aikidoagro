@@ -95,6 +95,18 @@ for (const m of donnees.mouvements ?? []) {
   }
 }
 
+// D1 (ticket #27) : chaque vidéo porte un sourceId (chaîne YouTube qui l'a mise
+// en ligne), sauf les 12 vidéos indisponibles (11× 403, 1× 404 — liste confiée
+// au ticket #12).
+let sansSourceId = 0;
+for (const m of donnees.mouvements ?? []) {
+  for (const v of m.videos ?? []) {
+    if (v.sourceId === undefined) { sansSourceId++; continue; }
+    verifier(parId.get(v.sourceId)?.famille === 'sources', 'mouvement ' + m.id + ' : sourceId non résolu (' + v.sourceId + ')');
+  }
+}
+verifier(sansSourceId === 12, 'vidéos sans sourceId : attendu 12, trouvé ' + sansSourceId);
+
 // Jo dori : présente, sans mouvement.
 const joDori = parId.get('jo-dori');
 verifier(Boolean(joDori), 'situations : Jo dori absente');
@@ -138,8 +150,8 @@ verifier(donnees.techniques.length === 21, 'techniques : attendu 21, trouvé ' +
 verifier(donnees.attaques.length === 17, 'attaques : attendu 17, trouvé ' + donnees.attaques.length);
 verifier(donnees.situations.length === 6, 'situations : attendu 6, trouvé ' + donnees.situations.length);
 verifier(donnees.progressions.length === 15, 'progressions : attendu 15, trouvé ' + donnees.progressions.length);
-verifier(donnees.sources.length === 9, 'sources : attendu 9, trouvé ' + donnees.sources.length);
-verifier(donnees.mouvements.length === 157, 'mouvements : attendu 157, trouvé ' + donnees.mouvements.length);
+verifier(donnees.sources.length === 21, 'sources : attendu 21, trouvé ' + donnees.sources.length);
+verifier(donnees.mouvements.length === 164, 'mouvements : attendu 164, trouvé ' + donnees.mouvements.length);
 
 const enregistrements = donnees.mouvements.reduce((n, m) => n + m.videos.length, 0);
 const urls = new Set();
@@ -148,19 +160,22 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
   urls.add(v.url);
   ids.add(v.url.match(/[?&]v=([\w-]{11})/)[1]);
 }
-verifier(enregistrements === 216, 'enregistrements vidéo : attendu 216, trouvé ' + enregistrements);
-verifier(ids.size === 175, 'identifiants YouTube : attendu 175, trouvé ' + ids.size);
-verifier(urls.size === 214, 'URL vidéo distinctes : attendu 214, trouvé ' + urls.size);
-verifier(compte((m) => m.videos.length === 0) === 8, 'mouvements sans vidéo : attendu 8, trouvé ' + compte((m) => m.videos.length === 0));
-verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 9, 'mouvements à vidéo générale seule : attendu 9, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
+verifier(enregistrements === 273, 'enregistrements vidéo : attendu 273, trouvé ' + enregistrements);
+verifier(ids.size === 232, 'identifiants YouTube : attendu 232, trouvé ' + ids.size);
+verifier(urls.size === 271, 'URL vidéo distinctes : attendu 271, trouvé ' + urls.size);
+// D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
+// 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
+verifier(compte((m) => m.videos.length === 0) === 7, 'mouvements sans vidéo : attendu 7, trouvé ' + compte((m) => m.videos.length === 0));
+verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 7, 'mouvements à vidéo générale seule : attendu 7, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
 verifier(compte((m) => m.description) === 73, 'descriptions de mouvements : attendu 73, trouvé ' + compte((m) => m.description));
 
-// Descriptions de mots-clés : 20 dans le JSON ; deux sources réduites à leur URL
-// (Aïkido Club Cheminots, Patrice Reuschlé) ; la note « Aucune référence » reste
-// hors du modèle (rapport de migration).
+// Descriptions de mots-clés : 33 dans le JSON ; la source Aïkido Clubs
+// Cheminots est réduite à son URL (fusion silencieuse de Patrice Reuschlé,
+// ticket #27) ; la note « Aucune référence » reste hors du modèle (rapport de
+// migration).
 const avecDescription = familles.reduce((n, f) => n + donnees[f].filter((e) => e.description).length, 0);
-verifier(avecDescription === 20, 'descriptions de mots-clés dans le JSON : attendu 20, trouvé ' + avecDescription);
-for (const id of ['aikido-club-cheminots', 'patrice-reuschle']) {
+verifier(avecDescription === 33, 'descriptions de mots-clés dans le JSON : attendu 33, trouvé ' + avecDescription);
+for (const id of ['aikido-club-cheminots']) {
   const s = parId.get(id)?.entite;
   verifier(Boolean(s?.url) && !s?.description, 'source ' + id + ' : URL attendue, description omise');
 }
@@ -173,4 +188,4 @@ if (erreurs.length > 0) {
   process.exit(1);
 }
 console.log('Validation réussie : schéma, intégrité référentielle et critères d\'acceptation conformes.');
-console.log('  157 mouvements, 216 enregistrements vidéo (175 identifiants, 214 URL), 8 sans vidéo, 9 à vidéo générale seule.');
+console.log('  164 mouvements, 273 enregistrements vidéo (232 identifiants, 271 URL), 7 sans vidéo, 7 à vidéo générale seule, 12 sans source identifiée.');

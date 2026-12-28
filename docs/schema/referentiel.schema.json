@@ -178,7 +178,13 @@
         },
         "url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "description": "URL principale de la source : le site, ou la chaîne YouTube quand c'est la seule présence en ligne."
+        },
+        "youtube": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL de la chaîne YouTube de la source, lorsque `url` pointe ailleurs (site du club ou de la personne)."
         },
         "legacyIds": { "$ref": "#/$defs/legacyIds" }
       }
@@ -209,6 +215,11 @@
             "enum": ["omote", "ura"]
           },
           "uniqueItems": true
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifiant de la source (entité `sources`) ayant mis en ligne la vidéo — chaîne YouTube d'après R1. Absent lorsque la vidéo est indisponible ou que la chaîne n'a pu être identifiée."
         }
       }
     },
