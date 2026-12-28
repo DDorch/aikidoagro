@@ -1,0 +1,1959 @@
+{
+ "unique_videos": [
+  "06JwDjxdQCQ",
+  "0F4EZvc96I8",
+  "0vOxybyieAU",
+  "1_eExXhiD2w",
+  "3P1vJSocCgo",
+  "4i7ZJElOMdQ",
+  "ACvrpWQuX8c",
+  "Ad5Sp-wiou4",
+  "BJGRevH5i9s",
+  "BVvEhAbz3Vs",
+  "DI5fjEtuCM0",
+  "DgKy9g71eOw",
+  "Kgz-P72jPYQ",
+  "Nh_8QCAZwwI",
+  "OgnJciEwMCk",
+  "QA5ioqiHOV8",
+  "RFU4r4Y4DEg",
+  "SdYAeRI3n0E",
+  "UcLR386LpCs",
+  "VY1dTZCYSpw",
+  "WAVmjeOpkuI",
+  "Y69RNSwFy6U",
+  "YcAotXibAfo",
+  "ZN0xDA6iwig",
+  "_aeT-Bd8jwg",
+  "c1IGa--L7F8",
+  "d9EdYRlV5ZA",
+  "eujBtLK8ZX4",
+  "hs4CwP6fnCY",
+  "i1yBTthM28U",
+  "krcNKdZ8vKU",
+  "ltsk47HgX9w",
+  "nLsIrMSNIp4",
+  "nzpAA12t6pU",
+  "oIZtN3p0NxA",
+  "ptPG8pT9k3U",
+  "sRprJWkXwFE",
+  "tqEbgxsl-H8",
+  "uc0Grd7kpRg",
+  "v9xkRJy7FFQ",
+  "wgQGWFfxJeA",
+  "x28RBYW8Mt0",
+  "x3B16x9PKQc",
+  "yKRKAjww4-Q"
+ ],
+ "deja_sur_site": [
+  "1_eExXhiD2w",
+  "3P1vJSocCgo",
+  "i1yBTthM28U"
+ ],
+ "nb_ids_referentiel": 175,
+ "resultats": [
+  {
+   "video_id": "06JwDjxdQCQ",
+   "url": "https://youtu.be/06JwDjxdQCQ",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryohiji dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryohiji dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "48",
+     "slug": "tachi-waza-ushiro-ryo-hiji-dori-ikkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ushiro-ryo-hiji-dori",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ushiro Ryo hiji dori",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "ushiro ryo hiji dori",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": true,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "0F4EZvc96I8",
+   "url": "https://youtu.be/0F4EZvc96I8",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ryote dori",
+     "technique_raw": "Kote gaeshi",
+     "technique_base": "Kote gaeshi"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ryote dori",
+     "technique_raw": "Kote gaeshi",
+     "technique_base": "Kote gaeshi"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "39",
+     "slug": "tachi-waza-ryote-dori-kote-gaeshi",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ryote-dori",
+     "techniqueId": "kote-gaeshi",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ryote dori",
+     "technique_nom": "Kote gaeshi",
+     "attaque_appariée_via": "Ryote dori",
+     "technique_appariée_via": "Kote gaeshi",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "0vOxybyieAU",
+   "url": "https://youtu.be/0vOxybyieAU",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Toutes les attaques",
+     "technique_raw": "Kokyu (exemple 1 - exemple 2)",
+     "technique_base": "Kokyu"
+    }
+   ],
+   "notes": [
+    "attaque inconnue: Toutes les attaques"
+   ],
+   "mouvements": []
+  },
+  {
+   "video_id": "1_eExXhiD2w",
+   "url": "https://youtu.be/1_eExXhiD2w",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "SUWARI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "SUWARI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "150",
+     "slug": "suwari-waza-shomen-uchi-ikkyo",
+     "nature": "combinaison",
+     "situationId": "suwari-waza",
+     "attaqueId": "shomen-uchi",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Suwari waza",
+     "attaque_nom": "Shomen uchi",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "Shomen uchi",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "3P1vJSocCgo",
+   "url": "https://youtu.be/3P1vJSocCgo",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Kata dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Kata dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "81",
+     "slug": "tachi-waza-kata-dori-ikkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "kata-dori",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Kata dori",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "Kata dori",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "4i7ZJElOMdQ",
+   "url": "https://youtu.be/4i7ZJElOMdQ",
+   "grades": [
+    "3e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "3e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryote dori",
+     "technique_raw": "Nikyo",
+     "technique_base": "Nikyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryote dori",
+     "technique_raw": "Nikyo",
+     "technique_base": "Nikyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "194",
+     "slug": "tachi-waza-ushiro-ryote-dori-nikyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ushiro-ryote-dori",
+     "techniqueId": "nikyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ushiro Ryote dori",
+     "technique_nom": "Nikyo",
+     "attaque_appariée_via": "Ushiro ryote dori",
+     "technique_appariée_via": "Nikyo",
+     "variante_resolvee": false,
+     "grades": [
+      "3e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "ACvrpWQuX8c",
+   "url": "https://youtu.be/ACvrpWQuX8c",
+   "grades": [
+    "3e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "3e KYU",
+     "situation": "SUWARI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Yonkyo (omote - ura)",
+     "technique_base": "Yonkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "SUWARI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Yonkyo",
+     "technique_base": "Yonkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "158",
+     "slug": "suwari-waza-shomen-uchi-yonkyo",
+     "nature": "combinaison",
+     "situationId": "suwari-waza",
+     "attaqueId": "shomen-uchi",
+     "techniqueId": "yonkyo",
+     "situation_nom": "Suwari waza",
+     "attaque_nom": "Shomen uchi",
+     "technique_nom": "Yonkyo",
+     "attaque_appariée_via": "Shomen uchi",
+     "technique_appariée_via": "Yonkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "3e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "Ad5Sp-wiou4",
+   "url": "https://youtu.be/Ad5Sp-wiou4",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "SUWARI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "SUWARI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "147",
+     "slug": "suwari-waza-ai-hanmi-katate-dori-ikkyo",
+     "nature": "combinaison",
+     "situationId": "suwari-waza",
+     "attaqueId": "ai-hanmi-katate-dori",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Suwari waza",
+     "attaque_nom": "Ai Hanmi katate dori",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "Ai hanmi katate dori",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "BJGRevH5i9s",
+   "url": "https://youtu.be/BJGRevH5i9s",
+   "grades": [
+    "3e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "3e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Yonkyo",
+     "technique_base": "Yonkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Yonkyo",
+     "technique_base": "Yonkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "191",
+     "slug": "tachi-waza-shomen-uchi-yonkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "shomen-uchi",
+     "techniqueId": "yonkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Shomen uchi",
+     "technique_nom": "Yonkyo",
+     "attaque_appariée_via": "Shomen uchi",
+     "technique_appariée_via": "Yonkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "3e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "BVvEhAbz3Vs",
+   "url": "https://youtu.be/BVvEhAbz3Vs",
+   "grades": [
+    "3e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "3e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ryote dori",
+     "technique_raw": "Shiho nage",
+     "technique_base": "Shiho nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ryote dori",
+     "technique_raw": "Shiho nage",
+     "technique_base": "Shiho nage"
+    }
+   ],
+   "notes": [
+    "aucun mouvement (('tachi-waza', 'ryote-dori', 'shihoo-nage')) — ctx [grade/3e KYU] TACHI WAZA / Ryote dori / Shiho nage"
+   ],
+   "mouvements": []
+  },
+  {
+   "video_id": "DI5fjEtuCM0",
+   "url": "https://youtu.be/DI5fjEtuCM0",
+   "grades": [
+    "5e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "5e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Shiho nage",
+     "technique_base": "Shiho nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Shiho nage",
+     "technique_base": "Shiho nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "146",
+     "slug": "tachi-waza-ai-hanmi-katate-dori-shihoo-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ai-hanmi-katate-dori",
+     "techniqueId": "shihoo-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ai Hanmi katate dori",
+     "technique_nom": "Shihoo nage",
+     "attaque_appariée_via": "Ai hanmi katate dori",
+     "technique_appariée_via": "shihoo nage",
+     "variante_resolvee": true,
+     "grades": [
+      "5e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "DgKy9g71eOw",
+   "url": "https://youtu.be/DgKy9g71eOw",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Koshi nage",
+     "technique_base": "Koshi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Koshi nage",
+     "technique_base": "Koshi nage"
+    }
+   ],
+   "notes": [
+    "aucun mouvement (('tachi-waza', 'katate-dori-gyaku-hanmi', 'koshi-nage')) — ctx [grade/2e KYU] TACHI WAZA / katate dori (Gyaku hanmi) / Koshi nage"
+   ],
+   "mouvements": []
+  },
+  {
+   "video_id": "Kgz-P72jPYQ",
+   "url": "https://youtu.be/Kgz-P72jPYQ",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Yokomen uchi",
+     "technique_raw": "Ude kime nage",
+     "technique_base": "Ude kime nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Yokomen uchi",
+     "technique_raw": "Ude kime nage",
+     "technique_base": "Ude kime nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "88",
+     "slug": "tachi-waza-yokomen-uchi-ude-kime-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "yokomen-uchi",
+     "techniqueId": "ude-kime-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Yokomen uchi",
+     "technique_nom": "Ude kime nage",
+     "attaque_appariée_via": "Yokomen uchi",
+     "technique_appariée_via": "Ude kime nage",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "Nh_8QCAZwwI",
+   "url": "https://youtu.be/Nh_8QCAZwwI",
+   "grades": [
+    "3e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "3e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Katate ryote dori",
+     "technique_raw": "Ude kime nage",
+     "technique_base": "Ude kime nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Ude kime nage",
+     "technique_base": "Ude kime nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "152",
+     "slug": "tachi-waza-katate-ryote-dori-ude-kime-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-ryote-dori",
+     "techniqueId": "ude-kime-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate ryote dori",
+     "technique_nom": "Ude kime nage",
+     "attaque_appariée_via": "Katate ryote dori",
+     "technique_appariée_via": "Ude kime nage",
+     "variante_resolvee": false,
+     "grades": [
+      "3e KYU"
+     ]
+    },
+    {
+     "id": "79",
+     "slug": "tachi-waza-katate-dori-gyaku-hanmi-ude-kime-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "ude-kime-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Ude kime nage",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "Ude kime nage",
+     "variante_resolvee": false,
+     "grades": [
+      "3e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "OgnJciEwMCk",
+   "url": "https://youtu.be/OgnJciEwMCk",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "72",
+     "slug": "tachi-waza-katate-dori-gyaku-hanmi-ikkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "QA5ioqiHOV8",
+   "url": "https://youtu.be/QA5ioqiHOV8",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "SUWARI WAZA",
+     "attack": "Yokomen uchi",
+     "technique_raw": "Gokyo",
+     "technique_base": "Gokyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "SUWARI WAZA",
+     "attack": "Yokomen uchi",
+     "technique_raw": "Gokyo",
+     "technique_base": "Gokyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "56",
+     "slug": "suwari-waza-yokomen-uchi-gokyo",
+     "nature": "combinaison",
+     "situationId": "suwari-waza",
+     "attaqueId": "yokomen-uchi",
+     "techniqueId": "gokyo",
+     "situation_nom": "Suwari waza",
+     "attaque_nom": "Yokomen uchi",
+     "technique_nom": "Gokyo",
+     "attaque_appariée_via": "Yokomen uchi",
+     "technique_appariée_via": "Gokyo",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "RFU4r4Y4DEg",
+   "url": "https://youtu.be/RFU4r4Y4DEg",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Soto kaiten nage (omote)",
+     "technique_base": "Soto kaiten nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Soto kaiten nage",
+     "technique_base": "Soto kaiten nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "36",
+     "slug": "tachi-waza-shomen-uchi-soto-kaiten-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "shomen-uchi",
+     "techniqueId": "soto-kaiten-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Shomen uchi",
+     "technique_nom": "Soto kaiten nage",
+     "attaque_appariée_via": "Shomen uchi",
+     "technique_appariée_via": "Soto kaiten nage",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "SdYAeRI3n0E",
+   "url": "https://youtu.be/SdYAeRI3n0E",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Sumi otoshi",
+     "technique_base": "Sumi otoshi"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Sumi otoshi",
+     "technique_base": "Sumi otoshi"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "33",
+     "slug": "tachi-waza-katate-dori-gyaku-hanmi-sumi-otoshi",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "sumi-otoshi",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Sumi otoshi",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "Sumi otoshi",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "UcLR386LpCs",
+   "url": "https://youtu.be/UcLR386LpCs",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Chudan tsuki",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Chudan tsuki",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "45",
+     "slug": "tachi-waza-chudan-tsuki-ikkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "chudan-tsuki",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Chudan tsuki",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "Chudan tsuki",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "VY1dTZCYSpw",
+   "url": "https://youtu.be/VY1dTZCYSpw",
+   "grades": [
+    "3e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "3e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Yokomen uchi",
+     "technique_raw": "Sankyo (omote - ura)",
+     "technique_base": "Sankyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Yokomen uchi",
+     "technique_raw": "Sankyo",
+     "technique_base": "Sankyo"
+    }
+   ],
+   "notes": [
+    "aucun mouvement (('tachi-waza', 'yokomen-uchi', 'sankyo')) — ctx [grade/3e KYU] TACHI WAZA / Yokomen uchi / Sankyo"
+   ],
+   "mouvements": []
+  },
+  {
+   "video_id": "WAVmjeOpkuI",
+   "url": "https://youtu.be/WAVmjeOpkuI",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ryokata dori",
+     "technique_raw": "Sokumen irimi nage",
+     "technique_base": "Sokumen irimi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ryokata dori",
+     "technique_raw": "Sokumen irimi nage",
+     "technique_base": "Sokumen irimi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "49",
+     "slug": "tachi-waza-mae-ryo-kata-dori-sokumen-irimi-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "mae-ryo-kata-dori",
+     "techniqueId": "sokumen-irimi-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "(Mae) Ryo kata dori",
+     "technique_nom": "Sokumen irimi nage",
+     "attaque_appariée_via": "mae ryo kata dori",
+     "technique_appariée_via": "Sokumen irimi nage",
+     "variante_resolvee": true,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "Y69RNSwFy6U",
+   "url": "https://youtu.be/Y69RNSwFy6U",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Aïkiotoshi",
+     "technique_base": "Aïkiotoshi"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Aikiotoshi",
+     "technique_base": "Aikiotoshi"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "34",
+     "slug": "tachi-waza-katate-dori-gyaku-hanmi-aiki-otoshi",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "aiki-otoshi",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Aiki otoshi",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "aiki otoshi",
+     "variante_resolvee": true,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "YcAotXibAfo",
+   "url": "https://youtu.be/YcAotXibAfo",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "SUWARI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Irimi nage",
+     "technique_base": "Irimi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "SUWARI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Irimi nage",
+     "technique_base": "Irimi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "148",
+     "slug": "suwari-waza-ai-hanmi-katate-dori-irimi-nage",
+     "nature": "combinaison",
+     "situationId": "suwari-waza",
+     "attaqueId": "ai-hanmi-katate-dori",
+     "techniqueId": "irimi-nage",
+     "situation_nom": "Suwari waza",
+     "attaque_nom": "Ai Hanmi katate dori",
+     "technique_nom": "Irimi nage",
+     "attaque_appariée_via": "Ai hanmi katate dori",
+     "technique_appariée_via": "Irimi nage",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "ZN0xDA6iwig",
+   "url": "https://youtu.be/ZN0xDA6iwig",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Koshi nage",
+     "technique_base": "Koshi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Koshi nage",
+     "technique_base": "Koshi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "41",
+     "slug": "tachi-waza-ai-hanmi-katate-dori-koshi-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ai-hanmi-katate-dori",
+     "techniqueId": "koshi-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ai Hanmi katate dori",
+     "technique_nom": "Koshi nage",
+     "attaque_appariée_via": "Ai hanmi katate dori",
+     "technique_appariée_via": "Koshi nage",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "_aeT-Bd8jwg",
+   "url": "https://youtu.be/_aeT-Bd8jwg",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Sokumen irimi nage",
+     "technique_base": "Sokumen irimi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Sokumen irimi nage",
+     "technique_base": "Sokumen irimi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "80",
+     "slug": "tachi-waza-katate-dori-gyaku-hanmi-sokumen-irimi-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "sokumen-irimi-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Sokumen irimi nage",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "Sokumen irimi nage",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "c1IGa--L7F8",
+   "url": "https://youtu.be/c1IGa--L7F8",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Kote gaeshi",
+     "technique_base": "Kote gaeshi"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Kote gaeshi",
+     "technique_base": "Kote gaeshi"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "84",
+     "slug": "tachi-waza-ai-hanmi-katate-dori-kote-gaeshi",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ai-hanmi-katate-dori",
+     "techniqueId": "kote-gaeshi",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ai Hanmi katate dori",
+     "technique_nom": "Kote gaeshi",
+     "attaque_appariée_via": "Ai hanmi katate dori",
+     "technique_appariée_via": "Kote gaeshi",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "d9EdYRlV5ZA",
+   "url": "https://youtu.be/d9EdYRlV5ZA",
+   "grades": [
+    "5e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "5e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Tenchi nage",
+     "technique_base": "Tenchi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Tenchi nage",
+     "technique_base": "Tenchi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "68",
+     "slug": "tachi-waza-katate-dori-gyaku-hanmi-tenshi-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "tenshi-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Tenshi nage",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "tenshi nage",
+     "variante_resolvee": true,
+     "grades": [
+      "5e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "eujBtLK8ZX4",
+   "url": "https://youtu.be/eujBtLK8ZX4",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Jodan tsuki",
+     "technique_raw": "Hiji kime osae",
+     "technique_base": "Hiji kime osae"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Jodan tsuki",
+     "technique_raw": "Hiji kime osae",
+     "technique_base": "Hiji kime osae"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "47",
+     "slug": "tachi-waza-jodan-tsuki-hiji-kime-osae",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "jodan-tsuki",
+     "techniqueId": "hiji-kime-osae",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Jodan tsuki",
+     "technique_nom": "Hiji kime osae",
+     "attaque_appariée_via": "Jodan tsuki",
+     "technique_appariée_via": "Hiji kime osae",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "hs4CwP6fnCY",
+   "url": "https://youtu.be/hs4CwP6fnCY",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Nikyo (omote - ura)",
+     "technique_base": "Nikyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Nikyo",
+     "technique_base": "Nikyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "74",
+     "slug": "tachi-waza-katate-dori-gyaku-hanmi-nikyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "nikyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Nikyo",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "Nikyo",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "i1yBTthM28U",
+   "url": "https://youtu.be/i1yBTthM28U",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Katadori men uchi",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Katadori men uchi",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "20",
+     "slug": "tachi-waza-kata-dori-men-uchi-ikkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "kata-dori-men-uchi",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Kata dori Men uchi",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "kata dori men uchi",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": true,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "krcNKdZ8vKU",
+   "url": "https://youtu.be/krcNKdZ8vKU",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Kote gaeshi (omote)",
+     "technique_base": "Kote gaeshi"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Kote gaeshi",
+     "technique_base": "Kote gaeshi"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "86",
+     "slug": "tachi-waza-shomen-uchi-kote-gaeshi",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "shomen-uchi",
+     "techniqueId": "kote-gaeshi",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Shomen uchi",
+     "technique_nom": "Kote gaeshi",
+     "attaque_appariée_via": "Shomen uchi",
+     "technique_appariée_via": "Kote gaeshi",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "ltsk47HgX9w",
+   "url": "https://youtu.be/ltsk47HgX9w",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryokata dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryokata dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "18",
+     "slug": "tachi-waza-ushiro-ryo-kata-dori-ikkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ushiro-ryo-kata-dori",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ushiro Ryo Kata dori",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "ushiro ryo kata dori",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": true,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "nLsIrMSNIp4",
+   "url": "https://youtu.be/nLsIrMSNIp4",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "HANMI HANDACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Kote gaeshi",
+     "technique_base": "Kote gaeshi"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "HANMI HANDACHI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Kote gaeshi",
+     "technique_base": "Kote gaeshi"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "61",
+     "slug": "hanmi-handachi-waza-shomen-uchi-kote-gaeshi",
+     "nature": "combinaison",
+     "situationId": "hanmi-handachi-waza",
+     "attaqueId": "shomen-uchi",
+     "techniqueId": "kote-gaeshi",
+     "situation_nom": "Hanmi Handachi waza",
+     "attaque_nom": "Shomen uchi",
+     "technique_nom": "Kote gaeshi",
+     "attaque_appariée_via": "Shomen uchi",
+     "technique_appariée_via": "Kote gaeshi",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "nzpAA12t6pU",
+   "url": "https://youtu.be/nzpAA12t6pU",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Toutes les attaques",
+     "technique_raw": "Kokyu (exemple 1 - exemple 2)",
+     "technique_base": "Kokyu"
+    }
+   ],
+   "notes": [
+    "attaque inconnue: Toutes les attaques"
+   ],
+   "mouvements": []
+  },
+  {
+   "video_id": "oIZtN3p0NxA",
+   "url": "https://youtu.be/oIZtN3p0NxA",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Katadori men uchi",
+     "technique_raw": "Sankyo",
+     "technique_base": "Sankyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Katadori men uchi",
+     "technique_raw": "Sankyo",
+     "technique_base": "Sankyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "22",
+     "slug": "tachi-waza-kata-dori-men-uchi-sankyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "kata-dori-men-uchi",
+     "techniqueId": "sankyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Kata dori Men uchi",
+     "technique_nom": "Sankyo",
+     "attaque_appariée_via": "kata dori men uchi",
+     "technique_appariée_via": "Sankyo",
+     "variante_resolvee": true,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "ptPG8pT9k3U",
+   "url": "https://youtu.be/ptPG8pT9k3U",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Kata dori",
+     "technique_raw": "Nikyo (omote - ura)",
+     "technique_base": "Nikyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Kata dori",
+     "technique_raw": "Nikyo",
+     "technique_base": "Nikyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "82",
+     "slug": "tachi-waza-kata-dori-nikyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "kata-dori",
+     "techniqueId": "nikyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Kata dori",
+     "technique_nom": "Nikyo",
+     "attaque_appariée_via": "Kata dori",
+     "technique_appariée_via": "Nikyo",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "sRprJWkXwFE",
+   "url": "https://youtu.be/sRprJWkXwFE",
+   "grades": [
+    "5e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "5e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Ikkyo",
+     "technique_base": "Ikkyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "64",
+     "slug": "tachi-waza-ai-hanmi-katate-dori-ikkyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ai-hanmi-katate-dori",
+     "techniqueId": "ikkyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ai Hanmi katate dori",
+     "technique_nom": "Ikkyo",
+     "attaque_appariée_via": "Ai hanmi katate dori",
+     "technique_appariée_via": "Ikkyo",
+     "variante_resolvee": false,
+     "grades": [
+      "5e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "tqEbgxsl-H8",
+   "url": "https://youtu.be/tqEbgxsl-H8",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryote dori",
+     "technique_raw": "Sankyo (omote - ura)",
+     "technique_base": "Sankyo"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryote dori",
+     "technique_raw": "Sankyo",
+     "technique_base": "Sankyo"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "90",
+     "slug": "tachi-waza-ushiro-ryote-dori-sankyo",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ushiro-ryote-dori",
+     "techniqueId": "sankyo",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ushiro Ryote dori",
+     "technique_nom": "Sankyo",
+     "attaque_appariée_via": "Ushiro ryote dori",
+     "technique_appariée_via": "Sankyo",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "uc0Grd7kpRg",
+   "url": "https://youtu.be/uc0Grd7kpRg",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ryote dori",
+     "technique_raw": "Tenchi nage (omote)",
+     "technique_base": "Tenchi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ryote dori",
+     "technique_raw": "Tenchi nage",
+     "technique_base": "Tenchi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "89",
+     "slug": "tachi-waza-ryote-dori-tenshi-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ryote-dori",
+     "techniqueId": "tenshi-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ryote dori",
+     "technique_nom": "Tenshi nage",
+     "attaque_appariée_via": "Ryote dori",
+     "technique_appariée_via": "tenshi nage",
+     "variante_resolvee": true,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "v9xkRJy7FFQ",
+   "url": "https://youtu.be/v9xkRJy7FFQ",
+   "grades": [
+    "4e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "4e KYU",
+     "situation": "SUWARI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Irimi nage",
+     "technique_base": "Irimi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "SUWARI WAZA",
+     "attack": "Shomen uchi",
+     "technique_raw": "Irimi nage",
+     "technique_base": "Irimi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "149",
+     "slug": "suwari-waza-shomen-uchi-irimi-nage",
+     "nature": "combinaison",
+     "situationId": "suwari-waza",
+     "attaqueId": "shomen-uchi",
+     "techniqueId": "irimi-nage",
+     "situation_nom": "Suwari waza",
+     "attaque_nom": "Shomen uchi",
+     "technique_nom": "Irimi nage",
+     "attaque_appariée_via": "Shomen uchi",
+     "technique_appariée_via": "Irimi nage",
+     "variante_resolvee": false,
+     "grades": [
+      "4e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "wgQGWFfxJeA",
+   "url": "https://youtu.be/wgQGWFfxJeA",
+   "grades": [
+    "5e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "5e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Irimi nage (omote)",
+     "technique_base": "Irimi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ai hanmi katate dori",
+     "technique_raw": "Irimi nage",
+     "technique_base": "Irimi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "66",
+     "slug": "tachi-waza-ai-hanmi-katate-dori-irimi-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ai-hanmi-katate-dori",
+     "techniqueId": "irimi-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ai Hanmi katate dori",
+     "technique_nom": "Irimi nage",
+     "attaque_appariée_via": "Ai hanmi katate dori",
+     "technique_appariée_via": "Irimi nage",
+     "variante_resolvee": false,
+     "grades": [
+      "5e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "x28RBYW8Mt0",
+   "url": "https://youtu.be/x28RBYW8Mt0",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryote dori",
+     "technique_raw": "Juji garami",
+     "technique_base": "Juji garami"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Ushiro ryote dori",
+     "technique_raw": "Juji garami",
+     "technique_base": "Juji garami"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "43",
+     "slug": "tachi-waza-ushiro-ryote-dori-juji-garami",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "ushiro-ryote-dori",
+     "techniqueId": "juji-garami",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Ushiro Ryote dori",
+     "technique_nom": "Juji garami",
+     "attaque_appariée_via": "Ushiro ryote dori",
+     "technique_appariée_via": "Juji garami",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "x3B16x9PKQc",
+   "url": "https://youtu.be/x3B16x9PKQc",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "HANMI HANDACHI WAZA",
+     "attack": "Katate dori",
+     "technique_raw": "Soto kaiten nage",
+     "technique_base": "Soto kaiten nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "HANMI HANDACHI WAZA",
+     "attack": "katate dori (Gyaku hanmi)",
+     "technique_raw": "Soto kaiten nage",
+     "technique_base": "Soto kaiten nage"
+    }
+   ],
+   "notes": [
+    "attaque inconnue: Katate dori"
+   ],
+   "mouvements": [
+    {
+     "id": "188",
+     "slug": "hanmi-handachi-waza-katate-dori-gyaku-hanmi-soto-kaiten-nage",
+     "nature": "combinaison",
+     "situationId": "hanmi-handachi-waza",
+     "attaqueId": "katate-dori-gyaku-hanmi",
+     "techniqueId": "soto-kaiten-nage",
+     "situation_nom": "Hanmi Handachi waza",
+     "attaque_nom": "Katate dori (Gyaku hanmi)",
+     "technique_nom": "Soto kaiten nage",
+     "attaque_appariée_via": "katate dori (Gyaku hanmi)",
+     "technique_appariée_via": "Soto kaiten nage",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  },
+  {
+   "video_id": "yKRKAjww4-Q",
+   "url": "https://youtu.be/yKRKAjww4-Q",
+   "grades": [
+    "2e KYU"
+   ],
+   "contexts": [
+    {
+     "section": "grade",
+     "grade": "2e KYU",
+     "situation": "TACHI WAZA",
+     "attack": "Chudan tsuki",
+     "technique_raw": "Irimi nage",
+     "technique_base": "Irimi nage"
+    },
+    {
+     "section": "attaque",
+     "grade": null,
+     "situation": "TACHI WAZA",
+     "attack": "Chudan tsuki",
+     "technique_raw": "Irimi nage",
+     "technique_base": "Irimi nage"
+    }
+   ],
+   "notes": [],
+   "mouvements": [
+    {
+     "id": "46",
+     "slug": "tachi-waza-chudan-tsuki-irimi-nage",
+     "nature": "combinaison",
+     "situationId": "tachi-waza",
+     "attaqueId": "chudan-tsuki",
+     "techniqueId": "irimi-nage",
+     "situation_nom": "Tachi waza",
+     "attaque_nom": "Chudan tsuki",
+     "technique_nom": "Irimi nage",
+     "attaque_appariée_via": "Chudan tsuki",
+     "technique_appariée_via": "Irimi nage",
+     "variante_resolvee": false,
+     "grades": [
+      "2e KYU"
+     ]
+    }
+   ]
+  }
+ ]
+}
