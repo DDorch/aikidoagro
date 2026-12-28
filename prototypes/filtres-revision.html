@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype — filtres de révision et session ciblée</title>
+  <!--
+    PROTOTYPE — jetable, à ne pas fusionner telle quelle.
+    Ticket : https://github.com/DDorch/aikidoagro/issues/22
+    Carte : https://github.com/DDorch/aikidoagro/issues/20
+
+    Plan : trois variantes de la barre de filtres + de la session de révision
+    ciblée sur /reviser/, commutables via ?variant=A|B|C (flèches du clavier).
+    Convention du dépôt : fichier HTML autonome comme prototypes/carte-video.html.
+    Hypothèse assumée : sous-shape B (nouvelle page jetable) plutôt que
+    sous-shape A, parce que la convention du dépôt pour les prototypes est le
+    fichier autonome et que l'île Vue de production ne doit pas porter le
+    jetable. Les données sont réelles (data/referentiel.json embarqué) ; la
+    notation FSRS est simulée (pas d'IndexedDB).
+  -->
+  <style>
+    :root {
+      --bg: #f4f1e9;
+      --panel: #fffdf8;
+      --ink: #25231f;
+      --muted: #6e685f;
+      --line: #ddd5c7;
+      --line-strong: #c5baa8;
+      --accent: #0e6b62;
+      --accent-soft: #e4f1ee;
+      --danger: #9c2f2f;
+      --danger-soft: #fbe9e7;
+      --ok: #2d5d35;
+      --ok-soft: #e9f2e8;
+      --warn: #7a5a12;
+      --warn-soft: #fbf3da;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid #8bbdb6;
+      outline-offset: 2px;
+    }
+    .shell { width: min(760px, 100%); margin: 0 auto; padding: 20px 16px 110px; }
+    .prototype-flag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #faf7f0;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    .sous-titre { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+    .aides { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .aide-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .aide-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .panneau {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .panneau h2 { font-size: 1.05rem; margin: 0 0 10px; }
+
+    /* Puces de filtres actifs */
+    .chips-actifs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid #b9d8d2;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+    .chip button { border: 0; background: none; color: inherit; padding: 0 2px; font-size: 0.9rem; line-height: 1; }
+    .chip .vider-tout {
+      background: none; border: 1px dashed var(--line-strong); color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.8rem;
+    }
+
+    /* Bandeau de session */
+    .bandeau {
+      background: var(--warn-soft);
+      border: 1px solid #e5d9ae;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .bandeau strong { color: var(--warn); }
+
+    /* Contrôles par dimension (variantes A et C) */
+    details.dimension { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; background: #fff; }
+    details.dimension > summary {
+      padding: 10px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.dimension > summary::-webkit-details-marker { display: none; }
+    details.dimension > summary::after { content: "▾"; color: var(--muted); }
+    details.dimension:not([open]) > summary::after { content: "▸"; }
+    .compte-dimension { color: var(--accent); font-weight: 700; margin-right: auto; margin-left: 8px; }
+    .corps-dimension { padding: 4px 12px 12px; }
+    .famille-bloc { margin: 8px 0; }
+    .famille-bloc > .famille-titre {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin-bottom: 4px;
+    }
+    label.choix {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 4px; min-height: 40px;
+      border-radius: 8px; font-size: 0.92rem;
+    }
+    label.choix:hover { background: var(--accent-soft); }
+    label.choix input { width: 18px; height: 18px; accent-color: var(--accent); }
+    label.choix .nbfiltre { margin-left: auto; color: var(--muted); font-size: 0.78rem; }
+
+    /* Puces commutables (variante B) */
+    .rangee-puces { margin-bottom: 14px; }
+    .rangee-puces .titre-rangée {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin: 0 0 6px;
+    }
+    .rangee-puces .fil-famille {
+      font-size: 0.72rem; color: var(--accent); margin: 6px 0 4px; font-weight: 600;
+    }
+    .puces { display: flex; flex-wrap: wrap; gap: 6px; }
+    .puce {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      min-height: 38px;
+    }
+    .puce.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .puce .nbfiltre { opacity: 0.65; font-size: 0.75rem; margin-left: 4px; }
+
+    /* Boutons principaux */
+    .btn-principal {
+      display: block; width: 100%;
+      background: var(--accent); color: #fff;
+      border: 0; border-radius: 12px;
+      padding: 14px; font-size: 1rem; font-weight: 600;
+      margin-top: 12px;
+    }
+    .btn-principal:disabled { background: var(--line-strong); cursor: not-allowed; }
+    .btn-secondaire {
+      display: block; width: 100%;
+      background: var(--panel); color: var(--ink);
+      border: 1px solid var(--line-strong); border-radius: 12px;
+      padding: 12px; font-size: 0.95rem;
+      margin-top: 8px;
+    }
+    .avertissement-vide {
+      background: var(--danger-soft); border: 1px solid #e8c4bf; color: var(--danger);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; margin-top: 10px;
+    }
+
+    /* Fond de page modal (variante C) */
+    .voile {
+      position: fixed; inset: 0; background: rgba(37, 35, 31, 0.45);
+      display: flex; align-items: flex-end; justify-content: center; z-index: 40;
+    }
+    .voile[hidden] { display: none; }
+    .fond-page {
+      background: var(--bg);
+      width: min(760px, 100%);
+      max-height: 85vh;
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px 20px;
+      overflow-y: auto;
+    }
+    .fond-page .entete-fond {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .fond-page .entete-fond h2 { margin: 0; font-size: 1.1rem; }
+    .fond-page .pied-fond {
+      position: sticky; bottom: -20px;
+      background: var(--bg); padding: 12px 0 4px;
+      display: flex; gap: 8px;
+    }
+    .fond-page .pied-fond .btn-principal { margin-top: 0; flex: 1; }
+
+    /* Session de révision */
+    .session-progres { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+    .carte {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px; text-align: center;
+    }
+    .carte .dimensions { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+    .carte .titre-carte { font-size: 1.25rem; font-weight: 700; margin-bottom: 14px; }
+    .facade-video {
+      aspect-ratio: 16 / 9;
+      background: #1c1a17; color: #cfc8ba;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 6px;
+      margin-bottom: 14px; font-size: 0.9rem;
+    }
+    .facade-video .petit { font-size: 0.75rem; opacity: 0.75; }
+    .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .note-btn {
+      border-radius: 12px; border: 1px solid var(--line-strong);
+      padding: 12px 8px; background: #fff; min-height: 52px;
+    }
+    .note-btn .label { font-weight: 600; display: block; }
+    .note-btn .aide { font-size: 0.72rem; color: var(--muted); display: block; margin-top: 2px; }
+    .note-btn[data-note="1"] { border-color: #e0b3ac; background: var(--danger-soft); }
+    .note-btn[data-note="2"] { border-color: #e5d9ae; background: var(--warn-soft); }
+    .note-btn[data-note="3"] { border-color: #b9d8d2; background: var(--accent-soft); }
+    .note-btn[data-note="4"] { border-color: #bcd4bc; background: var(--ok-soft); }
+    .revoir-lien {
+      display: block; margin: 12px auto 0; background: none; border: 0;
+      color: var(--accent); text-decoration: underline; font-size: 0.88rem;
+    }
+    .fin-session { text-align: center; padding: 24px 8px; }
+    .fin-session .grand { font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+
+    /* Ligne d'état (debug) */
+    #etat {
+      background: #211f1c; color: #d8d2c4;
+      border-radius: 12px; padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem; white-space: pre-wrap; word-break: break-all;
+      margin-top: 18px;
+    }
+
+    /* Sélecteur de variantes (haut de page prototype, pas le design) */
+    .selecteur {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 60;
+      display: flex; align-items: center; gap: 4px;
+      background: #211f1c; color: #f4f1e9;
+      border-radius: 999px; padding: 6px 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      font-size: 0.85rem;
+    }
+    .selecteur button {
+      background: none; border: 0; color: #f4f1e9;
+      font-size: 1.1rem; padding: 4px 10px; border-radius: 999px;
+    }
+    .selecteur button:hover { background: #3a3733; }
+    .selecteur .libelle { padding: 0 6px; min-width: 200px; text-align: center; }
+    .selecteur .libelle small { display: block; opacity: 0.6; font-size: 0.68rem; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <span class="prototype-flag">Prototype — jetable · ticket #22</span>
+    <h1>Filtres de révision et session ciblée</h1>
+    <p class="sous-titre">
+      Trois variantes structurellement différentes, commutables en bas d'écran (ou avec ← →).
+      Données réelles du référentiel ; la notation est simulée (pas d'IndexedDB).
+    </p>
+    <div class="aides">
+      <button class="aide-btn" id="aide-exemple">Exemple du mainteneur : Kote gaeshi · FFAAA 3ème Kyu</button>
+      <button class="aide-btn" id="aide-reset">Tout effacer</button>
+    </div>
+
+    <div id="zone"></div>
+
+    <pre id="etat" aria-label="État du prototype"></pre>
+  </div>
+
+  <div class="selecteur" role="group" aria-label="Changer de variante">
+    <button id="prec" aria-label="Variante précédente">←</button>
+    <span class="libelle" id="libelle-variante"></span>
+    <button id="suiv" aria-label="Variante suivante">→</button>
+  </div>
+
+  <div class="voile" id="voile" hidden>
+    <div class="fond-page" role="dialog" aria-modal="true" aria-label="Filtres">
+      <div class="entete-fond">
+        <h2>Filtrer la révision</h2>
+        <button class="aide-btn" id="fermer-fond">Fermer ✕</button>
+      </div>
+      <div id="contenu-fond"></div>
+      <div class="pied-fond">
+        <button class="btn-secondaire" id="effacer-fond" style="margin-top:0">Effacer</button>
+        <button class="btn-principal" id="valider-fond"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+const DATA = {"familles": ["FFAAA", "FFAAA CSDGE", "Strasbourg Université Club", "Hombu Dojo"], "progressions": [{"id": "ffaaa-5eme-kyu", "nom": "FFAAA 5ème Kyu", "famille": "FFAAA"}, {"id": "ffaaa-4eme-kyu", "nom": "FFAAA 4ème Kyu", "famille": "FFAAA"}, {"id": "ffaaa-3eme-kyu", "nom": "FFAAA 3ème Kyu", "famille": "FFAAA"}, {"id": "ffaaa-2eme-kyu", "nom": "FFAAA 2ème Kyu", "famille": "FFAAA"}, {"id": "ffaaa-1er-kyu", "nom": "FFAAA 1er Kyu", "famille": "FFAAA"}, {"id": "ffaaa-csdge-fondamentaux", "nom": "FFAAA CSDGE fondamentaux", "famille": "FFAAA CSDGE"}, {"id": "ffaaa-csdge-exemple-examen-shodan", "nom": "FFAAA CSDGE exemple examen Shodan", "famille": "FFAAA CSDGE"}, {"id": "ffaaa-csdge-exemple-examen-nidan", "nom": "FFAAA CSDGE exemple examen Nidan", "famille": "FFAAA CSDGE"}, {"id": "strasbourg-universite-club-6eme-kyu", "nom": "Strasbourg Université Club 6ème Kyu", "famille": "Strasbourg Université Club"}, {"id": "strasbourg-universite-club-5eme-kyu", "nom": "Strasbourg Université Club 5ème Kyu", "famille": "Strasbourg Université Club"}, {"id": "strasbourg-universite-club-4eme-kyu", "nom": "Strasbourg Université Club 4ème Kyu", "famille": "Strasbourg Université Club"}, {"id": "strasbourg-universite-club-3eme-kyu", "nom": "Strasbourg Université Club 3ème Kyu", "famille": "Strasbourg Université Club"}, {"id": "strasbourg-universite-club-2eme-kyu", "nom": "Strasbourg Université Club 2ème Kyu", "famille": "Strasbourg Université Club"}, {"id": "strasbourg-universite-club-1er-kyu", "nom": "Strasbourg Université Club 1er Kyu", "famille": "Strasbourg Université Club"}, {"id": "hombu-dojo-5eme-kyu", "nom": "Hombu Dojo 5ème Kyu", "famille": "Hombu Dojo"}], "techniques": [{"id": "ikkyo", "nom": "Ikkyo"}, {"id": "nikyo", "nom": "Nikyo"}, {"id": "sankyo", "nom": "Sankyo"}, {"id": "kote-gaeshi", "nom": "Kote gaeshi"}, {"id": "shihoo-nage", "nom": "Shihoo nage"}, {"id": "irimi-nage", "nom": "Irimi nage"}, {"id": "sokumen-irimi-nage", "nom": "Sokumen irimi nage"}, {"id": "yonkyo", "nom": "Yonkyo"}, {"id": "sumi-otoshi", "nom": "Sumi otoshi"}, {"id": "aiki-otoshi", "nom": "Aiki otoshi"}, {"id": "soto-kaiten-nage", "nom": "Soto kaiten nage"}, {"id": "uchi-kaiten-nage", "nom": "Uchi kaiten nage"}, {"id": "gokyo", "nom": "Gokyo"}, {"id": "koshi-nage", "nom": "Koshi nage"}, {"id": "juji-garami", "nom": "Juji garami"}, {"id": "hiji-kime-osae", "nom": "Hiji kime osae"}, {"id": "tenshi-nage", "nom": "Tenshi nage"}, {"id": "kokyu-hoo", "nom": "Kokyu hoo"}, {"id": "kokyu-nage", "nom": "Kokyu nage"}, {"id": "ude-kime-nage", "nom": "Ude kime nage"}, {"id": "uchi-kaiten-sankyo", "nom": "Uchi kaiten sankyo"}], "attaques": [{"id": "ushiro-ryo-kata-dori", "nom": "Ushiro Ryo Kata dori"}, {"id": "kata-dori-men-uchi", "nom": "Kata dori Men uchi"}, {"id": "kata-dori", "nom": "Kata dori"}, {"id": "katate-dori-gyaku-hanmi", "nom": "Katate dori (Gyaku hanmi)"}, {"id": "shomen-uchi", "nom": "Shomen uchi"}, {"id": "yokomen-uchi", "nom": "Yokomen uchi"}, {"id": "ryote-dori", "nom": "Ryote dori"}, {"id": "ai-hanmi-katate-dori", "nom": "Ai Hanmi katate dori"}, {"id": "katate-ryote-dori", "nom": "Katate ryote dori"}, {"id": "ushiro-ryote-dori", "nom": "Ushiro Ryote dori"}, {"id": "chudan-tsuki", "nom": "Chudan tsuki"}, {"id": "jodan-tsuki", "nom": "Jodan tsuki"}, {"id": "ushiro-ryo-hiji-dori", "nom": "Ushiro Ryo hiji dori"}, {"id": "mae-ryo-kata-dori", "nom": "(Mae) Ryo kata dori"}, {"id": "ushiro-eri-dori", "nom": "Ushiro Eri dori"}, {"id": "muna-dori", "nom": "Muna dori"}, {"id": "ushiro-katate-dori-kubi-shime", "nom": "Ushiro katate dori kubi shime"}], "situations": [{"id": "tachi-waza", "nom": "Tachi waza"}, {"id": "suwari-waza", "nom": "Suwari waza"}, {"id": "hanmi-handachi-waza", "nom": "Hanmi Handachi waza"}, {"id": "tanto-dori", "nom": "Tanto dori"}, {"id": "jo-dori", "nom": "Jo dori"}, {"id": "jo-nage-waza", "nom": "Jo nage waza"}], "mouvements": [{"id": "18", "titre": "Tachi waza, Ushiro Ryo Kata dori, Ikkyo", "situation": "tachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "ikkyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "20", "titre": "Tachi waza, Kata dori Men uchi, Ikkyo", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "ikkyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "21", "titre": "Tachi waza, Kata dori Men uchi, Nikyo", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "nikyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "22", "titre": "Tachi waza, Kata dori Men uchi, Sankyo", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "sankyo", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "23", "titre": "Tachi waza, Kata dori Men uchi, Kote gaeshi", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "kote-gaeshi", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "24", "titre": "Tachi waza, Kata dori Men uchi, Shihoo nage", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "shihoo-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "25", "titre": "Tachi waza, Kata dori Men uchi, Irimi nage", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "irimi-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu"], "video": true}, {"id": "26", "titre": "Tachi waza, Ushiro Ryo Kata dori, Nikyo", "situation": "tachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "nikyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "27", "titre": "Tachi waza, Ushiro Ryo Kata dori, Sankyo", "situation": "tachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "sankyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "28", "titre": "Tachi waza, Ushiro Ryo Kata dori, Sokumen irimi nage", "situation": "tachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "sokumen-irimi-nage", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "29", "titre": "Tachi waza, Kata dori, Sankyo", "situation": "tachi-waza", "attaque": "kata-dori", "technique": "sankyo", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "30", "titre": "Tachi waza, Kata dori, Yonkyo", "situation": "tachi-waza", "attaque": "kata-dori", "technique": "yonkyo", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "31", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Sankyo", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "sankyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "32", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Yonkyo", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "yonkyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "33", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Sumi otoshi", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "sumi-otoshi", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "34", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Aiki otoshi", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "aiki-otoshi", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "35", "titre": "Tachi waza, Shomen uchi, Shihoo nage", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "shihoo-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-2eme-kyu"], "video": true}, {"id": "36", "titre": "Tachi waza, Shomen uchi, Soto kaiten nage", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "soto-kaiten-nage", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "37", "titre": "Tachi waza, Shomen uchi, Uchi kaiten nage", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "uchi-kaiten-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-4eme-kyu"], "video": true}, {"id": "38", "titre": "Tachi waza, Yokomen uchi, Gokyo", "situation": "tachi-waza", "attaque": "yokomen-uchi", "technique": "gokyo", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "39", "titre": "Tachi waza, Ryote dori, Kote gaeshi", "situation": "tachi-waza", "attaque": "ryote-dori", "technique": "kote-gaeshi", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "40", "titre": "Tachi waza, Ryote dori, Irimi nage", "situation": "tachi-waza", "attaque": "ryote-dori", "technique": "irimi-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-3eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "41", "titre": "Tachi waza, Ai Hanmi katate dori, Koshi nage", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "koshi-nage", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "42", "titre": "Tachi waza, Katate ryote dori, Irimi nage", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "irimi-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-3eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "43", "titre": "Tachi waza, Ushiro Ryote dori, Juji garami", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "juji-garami", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-3eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "44", "titre": "Tachi waza, Ushiro Ryote dori, Sokumen irimi nage", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "sokumen-irimi-nage", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "45", "titre": "Tachi waza, Chudan tsuki, Ikkyo", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "ikkyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-4eme-kyu"], "video": true}, {"id": "46", "titre": "Tachi waza, Chudan tsuki, Irimi nage", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "irimi-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-4eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "47", "titre": "Tachi waza, Jodan tsuki, Hiji kime osae", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "hiji-kime-osae", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "48", "titre": "Tachi waza, Ushiro Ryo hiji dori, Ikkyo", "situation": "tachi-waza", "attaque": "ushiro-ryo-hiji-dori", "technique": "ikkyo", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "49", "titre": "Tachi waza, (Mae) Ryo kata dori, Sokumen irimi nage", "situation": "tachi-waza", "attaque": "mae-ryo-kata-dori", "technique": "sokumen-irimi-nage", "progs": ["ffaaa-2eme-kyu"], "video": false}, {"id": "50", "titre": "Suwari waza, (Mae) Ryo kata dori, Ikkyo", "situation": "suwari-waza", "attaque": "mae-ryo-kata-dori", "technique": "ikkyo", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "51", "titre": "Suwari waza, (Mae) Ryo kata dori, Nikyo", "situation": "suwari-waza", "attaque": "mae-ryo-kata-dori", "technique": "nikyo", "progs": ["ffaaa-2eme-kyu"], "video": false}, {"id": "52", "titre": "Suwari waza, Yokomen uchi, Ikkyo", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "ikkyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-1er-kyu", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "53", "titre": "Suwari waza, Yokomen uchi, Nikyo", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "nikyo", "progs": ["ffaaa-2eme-kyu", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "54", "titre": "Suwari waza, Yokomen uchi, Sankyo", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "sankyo", "progs": ["ffaaa-2eme-kyu", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "55", "titre": "Suwari waza, Yokomen uchi, Yonkyo", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "yonkyo", "progs": ["ffaaa-2eme-kyu", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "56", "titre": "Suwari waza, Yokomen uchi, Gokyo", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "gokyo", "progs": ["ffaaa-2eme-kyu", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "57", "titre": "Suwari waza, Yokomen uchi, Irimi nage", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "irimi-nage", "progs": ["ffaaa-2eme-kyu", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "58", "titre": "Suwari waza, Kata dori, Sankyo", "situation": "suwari-waza", "attaque": "kata-dori", "technique": "sankyo", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "59", "titre": "Suwari waza, Katate dori (Gyaku hanmi), Kote gaeshi", "situation": "suwari-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "kote-gaeshi", "progs": ["ffaaa-2eme-kyu"], "video": false}, {"id": "60", "titre": "Suwari waza, Katate dori (Gyaku hanmi), Irimi nage", "situation": "suwari-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "irimi-nage", "progs": ["ffaaa-2eme-kyu"], "video": false}, {"id": "61", "titre": "Hanmi Handachi waza, Shomen uchi, Kote gaeshi", "situation": "hanmi-handachi-waza", "attaque": "shomen-uchi", "technique": "kote-gaeshi", "progs": ["ffaaa-2eme-kyu"], "video": true}, {"id": "62", "titre": "Hanmi Handachi waza, Ryote dori, Shihoo nage", "situation": "hanmi-handachi-waza", "attaque": "ryote-dori", "technique": "shihoo-nage", "progs": ["ffaaa-2eme-kyu", "strasbourg-universite-club-1er-kyu"], "video": true}, {"id": "63", "titre": "Hanmi Handachi waza, Kata dori, Soto kaiten nage", "situation": "hanmi-handachi-waza", "attaque": "kata-dori", "technique": "soto-kaiten-nage", "progs": ["ffaaa-2eme-kyu"], "video": false}, {"id": "64", "titre": "Tachi waza, Ai Hanmi katate dori, Ikkyo", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "ikkyo", "progs": ["ffaaa-5eme-kyu", "strasbourg-universite-club-6eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "65", "titre": "Tachi waza, Ai Hanmi katate dori, Nikyo", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "nikyo", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-6eme-kyu"], "video": true}, {"id": "66", "titre": "Tachi waza, Ai Hanmi katate dori, Irimi nage", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "irimi-nage", "progs": ["ffaaa-5eme-kyu", "strasbourg-universite-club-6eme-kyu"], "video": true}, {"id": "67", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Shihoo nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "shihoo-nage", "progs": ["ffaaa-5eme-kyu", "strasbourg-universite-club-5eme-kyu", "hombu-dojo-5eme-kyu"], "video": true}, {"id": "68", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Tenshi nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "tenshi-nage", "progs": ["ffaaa-5eme-kyu", "strasbourg-universite-club-4eme-kyu"], "video": true}, {"id": "69", "titre": "Tachi waza, Shomen uchi, Ikkyo", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "ikkyo", "progs": ["ffaaa-5eme-kyu", "strasbourg-universite-club-6eme-kyu", "hombu-dojo-5eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "70", "titre": "Tachi waza, Shomen uchi, Irimi nage", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "irimi-nage", "progs": ["ffaaa-5eme-kyu", "strasbourg-universite-club-6eme-kyu", "hombu-dojo-5eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "71", "titre": "Suwari waza, Ryote dori, Kokyu hoo", "situation": "suwari-waza", "attaque": "ryote-dori", "technique": "kokyu-hoo", "progs": ["ffaaa-5eme-kyu", "strasbourg-universite-club-5eme-kyu", "hombu-dojo-5eme-kyu"], "video": true}, {"id": "72", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Ikkyo", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "ikkyo", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-5eme-kyu"], "video": true}, {"id": "73", "titre": "Tachi waza, Shomen uchi, Sankyo", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "sankyo", "progs": ["ffaaa-3eme-kyu", "strasbourg-universite-club-4eme-kyu"], "video": true}, {"id": "74", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Nikyo", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "nikyo", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-5eme-kyu"], "video": true}, {"id": "75", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Kote gaeshi", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "kote-gaeshi", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-5eme-kyu"], "video": true}, {"id": "76", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Irimi nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "irimi-nage", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-5eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "77", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Uchi kaiten nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "uchi-kaiten-nage", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-5eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "78", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Kokyu nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "kokyu-nage", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-5eme-kyu"], "video": true}, {"id": "79", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Ude kime nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "ude-kime-nage", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-4eme-kyu"], "video": true}, {"id": "80", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Sokumen irimi nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "sokumen-irimi-nage", "progs": ["ffaaa-4eme-kyu"], "video": true}, {"id": "81", "titre": "Tachi waza, Kata dori, Ikkyo", "situation": "tachi-waza", "attaque": "kata-dori", "technique": "ikkyo", "progs": ["ffaaa-4eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "82", "titre": "Tachi waza, Kata dori, Nikyo", "situation": "tachi-waza", "attaque": "kata-dori", "technique": "nikyo", "progs": ["ffaaa-4eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "83", "titre": "Tachi waza, Ai Hanmi katate dori, Sankyo", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "sankyo", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-4eme-kyu"], "video": true}, {"id": "84", "titre": "Tachi waza, Ai Hanmi katate dori, Kote gaeshi", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "kote-gaeshi", "progs": ["ffaaa-4eme-kyu"], "video": true}, {"id": "85", "titre": "Tachi waza, Ai Hanmi katate dori, Ude kime nage", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "ude-kime-nage", "progs": ["ffaaa-4eme-kyu"], "video": true}, {"id": "86", "titre": "Tachi waza, Shomen uchi, Kote gaeshi", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "kote-gaeshi", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-5eme-kyu"], "video": true}, {"id": "87", "titre": "Tachi waza, Yokomen uchi, Shihoo nage", "situation": "tachi-waza", "attaque": "yokomen-uchi", "technique": "shihoo-nage", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-4eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "88", "titre": "Tachi waza, Yokomen uchi, Ude kime nage", "situation": "tachi-waza", "attaque": "yokomen-uchi", "technique": "ude-kime-nage", "progs": ["ffaaa-4eme-kyu"], "video": true}, {"id": "89", "titre": "Tachi waza, Ryote dori, Tenshi nage", "situation": "tachi-waza", "attaque": "ryote-dori", "technique": "tenshi-nage", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-4eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "90", "titre": "Tachi waza, Ushiro Ryote dori, Sankyo", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "sankyo", "progs": ["ffaaa-4eme-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "102", "titre": "Suwari waza, Shomen uchi, Gokyo", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "gokyo", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "103", "titre": "Hanmi Handachi waza, Shomen uchi, Ikkyo", "situation": "hanmi-handachi-waza", "attaque": "shomen-uchi", "technique": "ikkyo", "progs": ["ffaaa-1er-kyu"], "video": true}, {"id": "104", "titre": "Hanmi Handachi waza, Shomen uchi, Nikyo", "situation": "hanmi-handachi-waza", "attaque": "shomen-uchi", "technique": "nikyo", "progs": ["ffaaa-1er-kyu"], "video": true}, {"id": "105", "titre": "Hanmi Handachi waza, Shomen uchi, Gokyo", "situation": "hanmi-handachi-waza", "attaque": "shomen-uchi", "technique": "gokyo", "progs": ["ffaaa-1er-kyu"], "video": false}, {"id": "106", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Nikyo", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "nikyo", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "107", "titre": "Tachi waza, Ushiro Eri dori, Ikkyo", "situation": "tachi-waza", "attaque": "ushiro-eri-dori", "technique": "ikkyo", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "109", "titre": "Tachi waza, Ushiro Eri dori, Shihoo nage", "situation": "tachi-waza", "attaque": "ushiro-eri-dori", "technique": "shihoo-nage", "progs": ["ffaaa-1er-kyu"], "video": true}, {"id": "110", "titre": "Tachi waza, Jodan tsuki, Ikkyo", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "ikkyo", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "111", "titre": "Tachi waza, Jodan tsuki, Nikyo", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "nikyo", "progs": ["ffaaa-1er-kyu"], "video": true}, {"id": "112", "titre": "Tachi waza, Jodan tsuki, Sankyo", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "sankyo", "progs": ["ffaaa-1er-kyu"], "video": true}, {"id": "113", "titre": "Tachi waza, Jodan tsuki, Shihoo nage", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "shihoo-nage", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-1er-kyu"], "video": true}, {"id": "118", "titre": "Tachi waza, Jodan tsuki, Irimi nage", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "irimi-nage", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-4eme-kyu"], "video": true}, {"id": "119", "titre": "Tachi waza, Jodan tsuki, Soto kaiten nage", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "soto-kaiten-nage", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "120", "titre": "Tachi waza, Chudan tsuki, Nikyo", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "nikyo", "progs": ["ffaaa-1er-kyu"], "video": true}, {"id": "121", "titre": "Tachi waza, Chudan tsuki, Sankyo", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "sankyo", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "122", "titre": "Tachi waza, Chudan tsuki, Kote gaeshi", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "kote-gaeshi", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-5eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "123", "titre": "Tachi waza, Chudan tsuki, Uchi kaiten nage", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "uchi-kaiten-nage", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "124", "titre": "Tachi waza, Chudan tsuki, Soto kaiten nage", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "soto-kaiten-nage", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "125", "titre": "Tachi waza, Shomen uchi, Gokyo", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "gokyo", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-3eme-kyu"], "video": true}, {"id": "126", "titre": "Tachi waza, Muna dori, Shihoo nage", "situation": "tachi-waza", "attaque": "muna-dori", "technique": "shihoo-nage", "progs": ["ffaaa-1er-kyu", "strasbourg-universite-club-2eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "132", "titre": "Tachi waza, Katate ryote dori, Ikkyo", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "ikkyo", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "133", "titre": "Tachi waza, Ryote dori, Ikkyo", "situation": "tachi-waza", "attaque": "ryote-dori", "technique": "ikkyo", "progs": ["ffaaa-3eme-kyu"], "video": true}, {"id": "134", "titre": "Tachi waza, Yokomen uchi, Ikkyo", "situation": "tachi-waza", "attaque": "yokomen-uchi", "technique": "ikkyo", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "135", "titre": "Tachi waza, Ushiro Ryote dori, Ikkyo", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "ikkyo", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "136", "titre": "Tachi waza, Katate ryote dori, Nikyo", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "nikyo", "progs": ["ffaaa-3eme-kyu"], "video": true}, {"id": "137", "titre": "Tachi waza, Shomen uchi, Nikyo", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "nikyo", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "138", "titre": "Tachi waza, Ushiro Eri dori, Kote gaeshi", "situation": "tachi-waza", "attaque": "ushiro-eri-dori", "technique": "kote-gaeshi", "progs": ["ffaaa-1er-kyu"], "video": true}, {"id": "139", "titre": "Tachi waza, Ushiro katate dori kubi shime, Shihoo nage", "situation": "tachi-waza", "attaque": "ushiro-katate-dori-kubi-shime", "technique": "shihoo-nage", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "140", "titre": "Tachi waza, Katate ryote dori, Juji garami", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "juji-garami", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "145", "titre": "Shikko", "situation": "suwari-waza", "attaque": null, "technique": null, "progs": ["ffaaa-5eme-kyu"], "video": true}, {"id": "146", "titre": "Tachi waza, Ai Hanmi katate dori, Shihoo nage", "situation": "tachi-waza", "attaque": "ai-hanmi-katate-dori", "technique": "shihoo-nage", "progs": ["ffaaa-5eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "147", "titre": "Suwari waza, Ai Hanmi katate dori, Ikkyo", "situation": "suwari-waza", "attaque": "ai-hanmi-katate-dori", "technique": "ikkyo", "progs": ["ffaaa-4eme-kyu"], "video": true}, {"id": "148", "titre": "Suwari waza, Ai Hanmi katate dori, Irimi nage", "situation": "suwari-waza", "attaque": "ai-hanmi-katate-dori", "technique": "irimi-nage", "progs": ["ffaaa-4eme-kyu"], "video": true}, {"id": "149", "titre": "Suwari waza, Shomen uchi, Irimi nage", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "irimi-nage", "progs": ["ffaaa-4eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "150", "titre": "Suwari waza, Shomen uchi, Ikkyo", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "ikkyo", "progs": ["ffaaa-4eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "151", "titre": "Tachi waza, Katate ryote dori, Kote gaeshi", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "kote-gaeshi", "progs": ["ffaaa-3eme-kyu"], "video": true}, {"id": "152", "titre": "Tachi waza, Katate ryote dori, Ude kime nage", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "ude-kime-nage", "progs": ["ffaaa-3eme-kyu"], "video": true}, {"id": "153", "titre": "Tachi waza, Katate ryote dori, Kokyu hoo", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "kokyu-hoo", "progs": ["ffaaa-3eme-kyu"], "video": true}, {"id": "154", "titre": "Tachi waza, Katate ryote dori, Shihoo nage", "situation": "tachi-waza", "attaque": "katate-ryote-dori", "technique": "shihoo-nage", "progs": ["ffaaa-3eme-kyu", "strasbourg-universite-club-4eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "156", "titre": "Suwari waza, Shomen uchi, Nikyo", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "nikyo", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "157", "titre": "Suwari waza, Shomen uchi, Sankyo", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "sankyo", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "158", "titre": "Suwari waza, Shomen uchi, Yonkyo", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "yonkyo", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "159", "titre": "Suwari waza, Shomen uchi, Kote gaeshi", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "kote-gaeshi", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "160", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Ikkyo", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "ikkyo", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "161", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Shihoo nage", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "shihoo-nage", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "162", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Uchi kaiten nage", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "uchi-kaiten-nage", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "163", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Irimi nage", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "irimi-nage", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "164", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Kote gaeshi", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "kote-gaeshi", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "165", "titre": "Tachi waza, Kata dori Men uchi, Ude kime nage", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "ude-kime-nage", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "166", "titre": "Tachi waza, Ryote dori, Koshi nage", "situation": "tachi-waza", "attaque": "ryote-dori", "technique": "koshi-nage", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "167", "titre": "Tachi waza, Ushiro Ryote dori, Irimi nage", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "irimi-nage", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "168", "titre": "Tachi waza, Ushiro Ryote dori, Shihoo nage", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "shihoo-nage", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "169", "titre": "Tachi waza, Ushiro Ryote dori, Kote gaeshi", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "kote-gaeshi", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "170", "titre": "Tanto dori, Yokomen uchi, Gokyo", "situation": "tanto-dori", "attaque": "yokomen-uchi", "technique": "gokyo", "progs": ["ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "171", "titre": "Tanto dori, Yokomen uchi, Shihoo nage", "situation": "tanto-dori", "attaque": "yokomen-uchi", "technique": "shihoo-nage", "progs": ["ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "172", "titre": "Jo nage waza, Kokyu nage", "situation": "jo-nage-waza", "attaque": null, "technique": "kokyu-nage", "progs": ["ffaaa-csdge-exemple-examen-shodan"], "video": true}, {"id": "173", "titre": "Suwari waza, Yokomen uchi, Kote gaeshi", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "kote-gaeshi", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "174", "titre": "Hanmi Handachi waza, Ushiro Ryo Kata dori, Ikkyo", "situation": "hanmi-handachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "ikkyo", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux", "ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "175", "titre": "Hanmi Handachi waza, Ushiro Ryo Kata dori, Kokyu nage", "situation": "hanmi-handachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "kokyu-nage", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "176", "titre": "Tachi waza, Katate dori (Gyaku hanmi), Soto kaiten nage", "situation": "tachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "soto-kaiten-nage", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "177", "titre": "Tachi waza, Muna dori, Uchi kaiten sankyo", "situation": "tachi-waza", "attaque": "muna-dori", "technique": "uchi-kaiten-sankyo", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "178", "titre": "Tachi waza, (Mae) Ryo kata dori, Ikkyo", "situation": "tachi-waza", "attaque": "mae-ryo-kata-dori", "technique": "ikkyo", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "179", "titre": "Tachi waza, (Mae) Ryo kata dori, Kokyu nage", "situation": "tachi-waza", "attaque": "mae-ryo-kata-dori", "technique": "kokyu-nage", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "181", "titre": "Tachi waza, Chudan tsuki, Hiji kime osae", "situation": "tachi-waza", "attaque": "chudan-tsuki", "technique": "hiji-kime-osae", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "182", "titre": "Tachi waza, Jodan tsuki, Uchi kaiten nage", "situation": "tachi-waza", "attaque": "jodan-tsuki", "technique": "uchi-kaiten-nage", "progs": ["ffaaa-1er-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "183", "titre": "Tachi waza, Yokomen uchi, Kote gaeshi", "situation": "tachi-waza", "attaque": "yokomen-uchi", "technique": "kote-gaeshi", "progs": ["ffaaa-3eme-kyu", "ffaaa-csdge-fondamentaux"], "video": true}, {"id": "184", "titre": "Tachi waza, Kata dori Men uchi, Koshi nage", "situation": "tachi-waza", "attaque": "kata-dori-men-uchi", "technique": "koshi-nage", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "185", "titre": "Tachi waza, Ushiro Ryo Kata dori, Ude kime nage", "situation": "tachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "ude-kime-nage", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "186", "titre": "Tachi waza, Ushiro katate dori kubi shime, Sankyo", "situation": "tachi-waza", "attaque": "ushiro-katate-dori-kubi-shime", "technique": "sankyo", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "187", "titre": "Tachi waza, Ushiro katate dori kubi shime, Koshi nage", "situation": "tachi-waza", "attaque": "ushiro-katate-dori-kubi-shime", "technique": "koshi-nage", "progs": ["ffaaa-csdge-fondamentaux"], "video": true}, {"id": "188", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Soto kaiten nage", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "soto-kaiten-nage", "progs": ["ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "189", "titre": "Hanmi Handachi waza, Ushiro Ryo Kata dori, Sankyo", "situation": "hanmi-handachi-waza", "attaque": "ushiro-ryo-kata-dori", "technique": "sankyo", "progs": ["ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "190", "titre": "Tachi waza, Shomen uchi, Jyuwaza", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": null, "progs": [], "video": false}, {"id": "191", "titre": "Tachi waza, Shomen uchi, Yonkyo", "situation": "tachi-waza", "attaque": "shomen-uchi", "technique": "yonkyo", "progs": [], "video": true}, {"id": "192", "titre": "Tachi waza, Ryote dori, Kokyu nage", "situation": "tachi-waza", "attaque": "ryote-dori", "technique": "kokyu-nage", "progs": ["ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "193", "titre": "Tachi waza, Ushiro Ryote dori, Jyuwaza", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": null, "progs": ["ffaaa-csdge-exemple-examen-nidan"], "video": false}, {"id": "194", "titre": "Tachi waza, Ushiro Ryote dori, Nikyo", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "nikyo", "progs": [], "video": true}, {"id": "195", "titre": "Tachi waza, Ushiro Ryote dori, Ude kime nage", "situation": "tachi-waza", "attaque": "ushiro-ryote-dori", "technique": "ude-kime-nage", "progs": [], "video": true}, {"id": "196", "titre": "Tanto dori, Shomen uchi, Gokyo", "situation": "tanto-dori", "attaque": "shomen-uchi", "technique": "gokyo", "progs": ["ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "197", "titre": "Tanto dori, Shomen uchi, Jyuwaza", "situation": "tanto-dori", "attaque": "shomen-uchi", "technique": null, "progs": ["ffaaa-csdge-exemple-examen-nidan"], "video": true}, {"id": "198", "titre": "Suwari waza, Shomen uchi, Kokyu nage", "situation": "suwari-waza", "attaque": "shomen-uchi", "technique": "kokyu-nage", "progs": [], "video": true}, {"id": "199", "titre": "Suwari waza, Yokomen uchi, Kokyu nage", "situation": "suwari-waza", "attaque": "yokomen-uchi", "technique": "kokyu-nage", "progs": [], "video": true}, {"id": "200", "titre": "Suwari waza, Kata dori, Ikkyo", "situation": "suwari-waza", "attaque": "kata-dori", "technique": "ikkyo", "progs": [], "video": true}, {"id": "201", "titre": "Suwari waza, Kata dori, Nikyo", "situation": "suwari-waza", "attaque": "kata-dori", "technique": "nikyo", "progs": [], "video": true}, {"id": "202", "titre": "Hanmi Handachi waza, Katate dori (Gyaku hanmi), Kokyu nage", "situation": "hanmi-handachi-waza", "attaque": "katate-dori-gyaku-hanmi", "technique": "kokyu-nage", "progs": [], "video": true}]};
+
+// ---------- État ----------
+const VARIANTES = {
+  A: 'A · Panneaux dépliables',
+  B: 'B · Puces facettées',
+  C: 'C · Bouton + fond de page',
+};
+const params = new URLSearchParams(location.search);
+let variante = ['A','B','C'].includes(params.get('variant')) ? params.get('variant') : 'A';
+
+// filtres : OR dans une dimension, ET entre dimensions
+const filtres = { prog: [], tech: [], att: [], sit: [] };
+const DIMENSIONS = [
+  { cle: 'prog', titre: 'Progressions (grade)' },
+  { cle: 'tech', titre: 'Techniques' },
+  { cle: 'att', titre: 'Attaques' },
+  { cle: 'sit', titre: 'Situations de travail' },
+];
+
+// ---------- Utilitaires ----------
+function correspond(m) {
+  if (filtres.prog.length && !m.progs.some((p) => filtres.prog.includes(p))) return false;
+  if (filtres.tech.length && !filtres.tech.includes(m.technique)) return false;
+  if (filtres.att.length && !filtres.att.includes(m.attaque)) return false;
+  if (filtres.sit.length && !filtres.sit.includes(m.situation)) return false;
+  return true;
+}
+function selection() {
+  const dans = DATA.mouvements.filter(correspond);
+  return {
+    cibles: dans.filter((m) => m.video),
+    exclus: dans.filter((m) => !m.video),
+  };
+}
+function libelleFiltre(cle, valeur) {
+  const listes = { prog: DATA.progressions, tech: DATA.techniques, att: DATA.attaques, sit: DATA.situations };
+  const e = listes[cle].find((x) => x.id === valeur);
+  return e ? e.nom : valeur;
+}
+const LISTES_ENTITES = { sit: DATA.situations, att: DATA.attaques, tec: DATA.techniques };
+function nomDe(cle, id) {
+  if (!id) return null;
+  const e = LISTES_ENTITES[cle].find((x) => x.id === id);
+  return e ? e.nom : id;
+}
+function resumerFiltres() {
+  const puces = [];
+  for (const { cle } of DIMENSIONS) {
+    for (const v of filtres[cle]) {
+      puces.push({ cle, v, label: libelleFiltre(cle, v) });
+    }
+  }
+  return puces;
+}
+function nbParValeur(cle, valeur) {
+  const champ = { prog: 'progs', tech: 'technique', att: 'attaque', sit: 'situation' }[cle];
+  return DATA.mouvements.filter((m) =>
+    cle === 'prog' ? m.progs.includes(valeur) : m[champ] === valeur
+  ).length;
+}
+function texteBandeau() {
+  const { cibles, exclus } = selection();
+  const parties = resumerFiltres().map((p) => p.label);
+  const quand = parties.length ? parties.join(' · ') : 'tout le référentiel';
+  let texte = `Révision ciblée — ${quand} : ${cibles.length} mouvement${cibles.length > 1 ? 's' : ''}`;
+  if (exclus.length) texte += `, ${exclus.length} sans vidéo exclu${exclus.length > 1 ? 's' : ''}`;
+  return texte;
+}
+function chipsActifsHTML() {
+  const puces = resumerFiltres();
+  if (!puces.length) return '<p class="sous-titre" style="margin:0">Aucun filtre — la sélection couvre tout le référentiel.</p>';
+  return puces.map((p) =>
+    `<span class="chip">${p.label}<button data-retirer="${p.cle}:${p.v}" aria-label="Retirer ${p.label}">✕</button></span>`
+  ).join('') + '<button class="vider-tout" id="vider-tout">Effacer tout</button>';
+}
+function boutonLancer() {
+  const { cibles, exclus } = selection();
+  if (cibles.length === 0) {
+    const message = exclus.length
+      ? `Aucun mouvement avec vidéo dans cette sélection (${exclus.length} sans vidéo).`
+      : 'Aucun mouvement dans cette sélection.';
+    return `<div class="avertissement-vide">${message}</div>`;
+  }
+  return `<button class="btn-principal" id="lancer">Réviser les ${cibles.length} mouvement${cibles.length > 1 ? 's' : ''}</button>`;
+}
+
+// ---------- Contrôles partagés (cases à cocher) ----------
+function controlesHTML() {
+  let html = '';
+  // Progressions d'abord, groupées par famille
+  html += `<details class="dimension" data-dim="prog" open>
+    <summary>Progressions (grade)<span class="compte-dimension" data-compte="prog"></span></summary>
+    <div class="corps-dimension">`;
+  for (const famille of DATA.familles) {
+    const progs = DATA.progressions.filter((p) => p.famille === famille);
+    if (!progs.length) continue;
+    html += `<div class="famille-bloc"><div class="famille-titre">${famille}</div>`;
+    for (const p of progs) {
+      html += `<label class="choix"><input type="checkbox" data-cle="prog" value="${p.id}">${p.nom}
+        <span class="nbfiltre">${nbParValeur('prog', p.id)}</span></label>`;
+    }
+    html += '</div>';
+  }
+  html += '</div></details>';
+  for (const { cle, titre } of DIMENSIONS.slice(1)) {
+    const liste = { tech: DATA.techniques, att: DATA.attaques, sit: DATA.situations }[cle];
+    html += `<details class="dimension" data-dim="${cle}">
+      <summary>${titre}<span class="compte-dimension" data-compte="${cle}"></span></summary>
+      <div class="corps-dimension">`;
+    for (const e of liste) {
+      html += `<label class="choix"><input type="checkbox" data-cle="${cle}" value="${e.id}">${e.nom}
+        <span class="nbfiltre">${nbParValeur(cle, e.id)}</span></label>`;
+    }
+    html += '</div></details>';
+  }
+  return html;
+}
+function majComptes() {
+  for (const { cle } of DIMENSIONS) {
+    const el = document.querySelector(`[data-compte="${cle}"]`);
+    if (el) el.textContent = filtres[cle].length ? `(${filtres[cle].length})` : '';
+  }
+}
+
+// ---------- Variante A : panneaux dépliables ----------
+function varianteA() {
+  return `<div class="panneau">
+    <h2>Filtrer la révision</h2>
+    <div class="chips-actifs" id="chips-actifs">${chipsActifsHTML()}</div>
+    <div class="bandeau" id="bandeau">${texteBandeau()}</div>
+    ${controlesHTML()}
+    <div id="lancer-zone">${boutonLancer()}</div>
+  </div>`;
+}
+function bindA() {
+  document.querySelectorAll('input[data-cle]').forEach((cb) => {
+    cb.checked = filtres[cb.dataset.cle].includes(cb.value);
+    cb.addEventListener('change', () => {
+      toggleFiltre(cb.dataset.cle, cb.value, cb.checked);
+    });
+  });
+  bindCommun();
+}
+
+// ---------- Variante B : puces facettées ----------
+function varianteB() {
+  let rangées = '';
+  // Progressions : rangée par famille
+  rangées += '<div class="rangee-puces"><div class="titre-rangée">Progressions (grade)</div>';
+  for (const famille of DATA.familles) {
+    const progs = DATA.progressions.filter((p) => p.famille === famille);
+    if (!progs.length) continue;
+    rangées += `<div class="fil-famille">${famille}</div><div class="puces">`;
+    for (const p of progs) {
+      rangées += `<button class="puce${filtres.prog.includes(p.id) ? ' on' : ''}" data-cle="prog" data-v="${p.id}">${p.nom}<span class="nbfiltre">${nbParValeur('prog', p.id)}</span></button>`;
+    }
+    rangées += '</div>';
+  }
+  rangées += '</div>';
+  for (const { cle, titre } of DIMENSIONS.slice(1)) {
+    const liste = { tech: DATA.techniques, att: DATA.attaques, sit: DATA.situations }[cle];
+    rangées += `<div class="rangee-puces"><div class="titre-rangée">${titre}</div><div class="puces">`;
+    for (const e of liste) {
+      rangées += `<button class="puce${filtres[cle].includes(e.id) ? ' on' : ''}" data-cle="${cle}" data-v="${e.id}">${e.nom}<span class="nbfiltre">${nbParValeur(cle, e.id)}</span></button>`;
+    }
+    rangées += '</div></div>';
+  }
+  return `<div class="panneau">
+    <h2>Filtrer la révision</h2>
+    <div class="chips-actifs" id="chips-actifs">${chipsActifsHTML()}</div>
+    <div class="bandeau" id="bandeau">${texteBandeau()}</div>
+    ${rangées}
+    <div id="lancer-zone">${boutonLancer()}</div>
+  </div>`;
+}
+function bindB() {
+  document.querySelectorAll('.puce[data-cle]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const { cle, v } = b.dataset;
+      const actif = filtres[cle].includes(v);
+      toggleFiltre(cle, v, !actif);
+    });
+  });
+  bindCommun();
+}
+
+// ---------- Variante C : bouton + fond de page ----------
+function texteResumeC() {
+  const puces = resumerFiltres();
+  if (!puces.length) return 'Tout le référentiel';
+  return puces.map((p) => p.label).join(' · ');
+}
+function varianteC() {
+  const { cibles, exclus } = selection();
+  return `<div class="panneau">
+    <h2>Révision ciblée</h2>
+    <p style="margin:0 0 4px"><strong>Sélection :</strong> ${texteResumeC()}</p>
+    <div class="bandeau" id="bandeau">${texteBandeau()}</div>
+    <button class="btn-secondaire" id="ouvrir-fond">Filtrer…</button>
+    <div id="lancer-zone">${boutonLancer()}</div>
+  </div>`;
+}
+function bindC() {
+  document.getElementById('ouvrir-fond').addEventListener('click', () => {
+    document.getElementById('contenu-fond').innerHTML = controlesHTML();
+    document.querySelectorAll('#contenu-fond input[data-cle]').forEach((cb) => {
+      cb.checked = filtres[cb.dataset.cle].includes(cb.value);
+      cb.addEventListener('change', () => toggleFiltre(cb.dataset.cle, cb.value, cb.checked));
+    });
+    majComptes();
+    majValiderFond();
+    document.getElementById('voile').hidden = false;
+  });
+  document.getElementById('fermer-fond').addEventListener('click', fermerFond);
+  document.getElementById('voile').addEventListener('click', (e) => {
+    if (e.target.id === 'voile') fermerFond();
+  });
+  document.getElementById('valider-fond').addEventListener('click', fermerFond);
+  document.getElementById('effacer-fond').addEventListener('click', () => {
+    effacerFiltres();
+    fermerFond();
+  });
+  bindCommun();
+}
+function fermerFond() { document.getElementById('voile').hidden = true; }
+function majValiderFond() {
+  const { cibles } = selection();
+  const b = document.getElementById('valider-fond');
+  if (b) b.textContent = `Voir les ${cibles.length} mouvement${cibles.length > 1 ? 's' : ''}`;
+}
+
+// ---------- Bindings communs ----------
+function bindCommun() {
+  document.querySelectorAll('[data-retirer]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const [cle, v] = b.dataset.retirer.split(/:(.+)/);
+      toggleFiltre(cle, v, false);
+    });
+  });
+  const vt = document.getElementById('vider-tout');
+  if (vt) vt.addEventListener('click', () => effacerFiltres());
+  const lancer = document.getElementById('lancer');
+  if (lancer) lancer.addEventListener('click', lancerSession);
+  majComptes();
+  majValiderFond();
+}
+function toggleFiltre(cle, valeur, actif) {
+  const liste = filtres[cle];
+  const i = liste.indexOf(valeur);
+  if (actif && i === -1) liste.push(valeur);
+  if (!actif && i !== -1) liste.splice(i, 1);
+  rafraichir();
+}
+function effacerFiltres() {
+  filtres.prog = []; filtres.tech = []; filtres.att = []; filtres.sit = [];
+  rafraichir();
+}
+function rafraichir() {
+  // Synchronise les contrôles existants (puces et cases) avec l'état,
+  // sans les reconstruire (préserve l'état ouvert/scroll des panneaux).
+  document.querySelectorAll('input[data-cle]').forEach((cb) => {
+    cb.checked = filtres[cb.dataset.cle].includes(cb.value);
+  });
+  document.querySelectorAll('.puce[data-cle]').forEach((b) => {
+    b.classList.toggle('on', filtres[b.dataset.cle].includes(b.dataset.v));
+  });
+  // Met à jour sans reconstruire les contrôles (préserve l'état ouvert/scroll)
+  const chips = document.getElementById('chips-actifs');
+  if (chips) chips.innerHTML = chipsActifsHTML();
+  const bandeau = document.getElementById('bandeau');
+  if (bandeau) bandeau.innerHTML = texteBandeau();
+  const lz = document.getElementById('lancer-zone');
+  if (lz) lz.innerHTML = boutonLancer();
+  bindCommun();
+  if (variante === 'C') {
+    const p = document.querySelector('#zone .panneau p strong');
+    if (p) p.parentElement.innerHTML = `<strong>Sélection :</strong> ${texteResumeC()}`;
+  }
+  majEtat();
+}
+function majEtat() {
+  const { cibles, exclus } = selection();
+  document.getElementById('etat').textContent = JSON.stringify({
+    variante,
+    filtres,
+    cibles: cibles.length,
+    exclus: exclus.length,
+    session: session ? `carte ${session.index + 1}/${session.file.length}` : 'aucune',
+  }, null, 1);
+}
+
+// ---------- Session de révision (partagée, notation simulée) ----------
+let session = null;
+const NOTES = [
+  { note: 1, label: 'À refaire', aide: 'La vidéo ne correspondait pas à ce que j\'avais en tête.' },
+  { note: 2, label: 'Difficile', aide: 'Correspondance approximate, rappel laborieux.' },
+  { note: 3, label: 'Correct', aide: 'La vidéo correspondait à ce que j\'avais en tête.' },
+  { note: 4, label: 'Facile', aide: 'Correspondance immédiate et nette.' },
+];
+function lancerSession() {
+  const { cibles, exclus } = selection();
+  session = { file: cibles.map((m) => m.id), index: 0, revelee: false, reveues: 0, exclus: exclus.length, attente: [] };
+  rendreSession();
+}
+function carteParId(id) { return DATA.mouvements.find((m) => m.id === id); }
+function rendreSession() {
+  const zone = document.getElementById('zone');
+  if (!session) { rendreFiltres(); return; }
+  if (session.index >= session.file.length + session.attente.length) { rendreFin(); return; }
+  const enAttente = session.index >= session.file.length;
+  const id = enAttente ? session.attente[session.index - session.file.length] : session.file[session.index];
+  const m = carteParId(id);
+  const total = session.file.length;
+  const numero = Math.min(session.index + 1, total);
+  const dims = [nomDe('sit', m.situation), nomDe('att', m.attaque), nomDe('tec', m.technique)].filter(Boolean).join(' · ');
+  zone.innerHTML = `<div class="panneau">
+    <div class="bandeau">${texteBandeau()}</div>
+    <div class="session-progres">
+      <span>Carte ${numero} / ${total}${enAttente ? ' (reprise)' : ''}</span>
+      <span>${session.exclus ? session.exclus + ' sans vidéo exclue' + (session.exclus > 1 ? 's' : '') : ''}</span>
+    </div>
+    <div class="carte">
+      <div class="dimensions">${dims}</div>
+      <div class="titre-carte">${m.titre}</div>
+      ${session.revelee ? `
+        <div class="facade-video">
+          <span>▶ Vidéo du mouvement (simulation)</span>
+          <span class="petit">dans le site : façade YouTube chargée au clic, dédiée d'abord puis générale</span>
+        </div>` : `
+        <p style="color:var(--muted);font-size:0.9rem">Représentez-vous le mouvement, puis révélez.</p>
+        <button class="btn-principal" id="reveler" style="margin-top:0">Révéler la vidéo</button>`}
+      ${session.revelee ? `
+        <div class="notes">
+          ${NOTES.map((n) => `<button class="note-btn" data-note="${n.note}">
+            <span class="label">${n.note} — ${n.label}</span><span class="aide">${n.aide}</span>
+          </button>`).join('')}
+        </div>
+        <button class="revoir-lien" id="revoir">Revoir plus tard dans cette session</button>` : ''}
+    </div>
+    <button class="btn-secondaire" id="retour-filtres">Modifier les filtres</button>
+  </div>`;
+  const rv = document.getElementById('reveler');
+  if (rv) rv.addEventListener('click', () => { session.revelee = true; rendreSession(); majEtat(); });
+  document.querySelectorAll('.note-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      session.reveues += 1;
+      session.index += 1;
+      session.revelee = false;
+      rendreSession();
+      majEtat();
+    });
+  });
+  const r = document.getElementById('revoir');
+  if (r) r.addEventListener('click', () => {
+    session.attente.push(id);
+    session.index += 1;
+    session.revelee = false;
+    rendreSession();
+    majEtat();
+  });
+  document.getElementById('retour-filtres').addEventListener('click', () => { session = null; rendreFiltres(); majEtat(); });
+  majEtat();
+}
+function rendreFin() {
+  document.getElementById('zone').innerHTML = `<div class="panneau fin-session">
+    <div class="grand">Session terminée</div>
+    <p>${session.reveues} carte${session.reveues > 1 ? 's' : ''} révisée${session.reveues > 1 ? 's' : ''}
+       ${session.attente.length ? `· ${session.attente.length} remise${session.attente.length > 1 ? 's' : ''} en fin de file` : ''}.</p>
+    <p style="color:var(--muted);font-size:0.85rem">La mémoire FSRS habituelle a été mise à jour (simulé ici) ; elle n'a pas été réinitialisée.</p>
+    <button class="btn-principal" id="fin-quotidienne" style="margin-top:0">Retour à la révision quotidienne</button>
+    <button class="btn-secondaire" id="fin-autre">Réviser une autre liste</button>
+  </div>`;
+  document.getElementById('fin-quotidienne').addEventListener('click', () => {
+    session = null;
+    effacerFiltres();
+    rendreFiltres();
+  });
+  document.getElementById('fin-autre').addEventListener('click', () => {
+    session = null;
+    rendreFiltres();
+  });
+  majEtat();
+}
+function rendreFiltres() {
+  const zone = document.getElementById('zone');
+  if (variante === 'A') { zone.innerHTML = varianteA(); bindA(); }
+  else if (variante === 'B') { zone.innerHTML = varianteB(); bindB(); }
+  else { zone.innerHTML = varianteC(); bindC(); }
+  majEtat();
+}
+
+// ---------- Aides ----------
+document.getElementById('aide-exemple').addEventListener('click', () => {
+  filtres.prog = ['ffaaa-3eme-kyu'];
+  filtres.tech = ['kote-gaeshi'];
+  session = null;
+  rendreFiltres();
+});
+document.getElementById('aide-reset').addEventListener('click', () => {
+  effacerFiltres();
+  session = null;
+  rendreFiltres();
+});
+
+// ---------- Sélecteur de variantes ----------
+function changerVariante(delta) {
+  const keys = ['A', 'B', 'C'];
+  const i = (keys.indexOf(variante) + delta + keys.length) % keys.length;
+  variante = keys[i];
+  const u = new URL(location.href);
+  u.searchParams.set('variant', variante);
+  try { history.replaceState(null, '', u); } catch (e) { /* protocole file : jsdom refuse replaceState */ }
+  session = null;
+  fermerFond();
+  rendreFiltres();
+  majLibelle();
+}
+function majLibelle() {
+  document.getElementById('libelle-variante').innerHTML =
+    `${VARIANTES[variante]}<small>?variant=${variante}</small>`;
+}
+document.getElementById('prec').addEventListener('click', () => changerVariante(-1));
+document.getElementById('suiv').addEventListener('click', () => changerVariante(1));
+document.addEventListener('keydown', (e) => {
+  const cibles = ['INPUT', 'TEXTAREA', 'SELECT'];
+  const actif = document.activeElement;
+  if (cibles.includes(actif.tagName) || (actif && actif.isContentEditable)) return;
+  if (e.key === 'ArrowLeft') changerVariante(-1);
+  if (e.key === 'ArrowRight') changerVariante(1);
+});
+
+// ---------- Démarrage ----------
+majLibelle();
+rendreFiltres();
+  </script>
+</body>
+</html>
