@@ -1,0 +1,230 @@
+// Banc de tests de la sélection de révision ciblée (préfactorisation #36,
+// conteneur #35). Héritier du banc jsdom du prototype (branche jetable
+// `prototype/filtres-revision`, commit f9329ae, ticket #22) — ce banc n'a
+// jamais été commité ; sa structure d'assertions (rendu des variantes, exemple
+// Kote gaeshi, OU/ET, flux de session) est reprise ici au niveau des helpers
+// purs, avec les chiffres recalculés sur le référentiel « source par vidéo »
+// (157 cibles, 7 exclus — les 149/8 du prototype datent d'avant).
+//
+// Exécution : `npm test` (node --test, aucune dépendance ajoutée).
+// Les assertions d'interface (panneaux, puces, session) arrivent avec #37–#39.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import {
+  FAMILLE_AUTRES,
+  familleProgression,
+  blocsProgressions,
+  mouvementsAvecVideoDeSource,
+  listeRevisionnable,
+  sourceRevisionnable,
+  lienRevision,
+  selectionRevision,
+} from '../src/lib/selection.js';
+
+const data = JSON.parse(
+  readFileSync(new URL('../data/referentiel.json', import.meta.url), 'utf8'),
+);
+
+// Renvois utilitaires du banc (miroir de mouvementsDe, côté ref.js).
+const mouvementsDe = (cleFamille, idEntite) => {
+  const champ = {
+    situations: 'situationId',
+    attaques: 'attaqueId',
+    techniques: 'techniqueId',
+  }[cleFamille];
+  if (champ) return data.mouvements.filter((m) => m[champ] === idEntite);
+  if (cleFamille === 'progressions')
+    return data.mouvements.filter((m) => m.progressions.includes(idEntite));
+  if (cleFamille === 'sources')
+    return data.mouvements.filter((m) => m.sources.includes(idEntite));
+  return [];
+};
+
+test('référentiel courant : 164 mouvements, 157 avec vidéo, 21 sources', () => {
+  assert.equal(data.mouvements.length, 164);
+  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 157);
+  assert.equal(data.sources.length, 21);
+});
+
+test('tout=1 : 157 cibles, 7 sans vidéo exclus', () => {
+  const { cibles, exclus } = selectionRevision(data, { tout: true });
+  assert.equal(cibles.length, 157);
+  assert.equal(exclus, 7);
+  assert.ok(cibles.every((m) => m.videos.length > 0));
+});
+
+test('familles de progressions : dérivation par préfixe fixée', () => {
+  assert.equal(familleProgression('FFAAA 3ème Kyu'), 'FFAAA');
+  assert.equal(familleProgression('FFAAA CSDGE fondamentaux'), 'FFAAA CSDGE');
+  assert.equal(
+    familleProgression('Strasbourg Université Club 1er Kyu'),
+    'Strasbourg Université Club',
+  );
+  assert.equal(familleProgression('Hombu Dojo 5ème Kyu'), 'Hombu Dojo');
+  assert.equal(familleProgression('Progression inconnue'), FAMILLE_AUTRES);
+  // « FFAAA CSDGE » l'emporte sur « FFAAA » (du plus spécifique au plus général).
+  assert.equal(familleProgression('FFAAA CSDGE exemple examen Shodan'), 'FFAAA CSDGE');
+});
+
+test('panneau Progressions : blocs par famille dans l’ordre d’affichage', () => {
+  const blocs = blocsProgressions(data);
+  assert.deepEqual(
+    blocs.map((b) => b.famille),
+    ['FFAAA', 'FFAAA CSDGE', 'Strasbourg Université Club', 'Hombu Dojo'],
+  );
+  const effectifs = Object.fromEntries(blocs.map((b) => [b.famille, b.progressions.length]));
+  assert.deepEqual(effectifs, {
+    FFAAA: 5,
+    'FFAAA CSDGE': 3,
+    'Strasbourg Université Club': 6,
+    'Hombu Dojo': 1,
+  });
+  // Bloc de repli absent tant qu'aucune progression n'est sans préfixe connu.
+  assert.ok(!blocs.some((b) => b.famille === FAMILLE_AUTRES));
+});
+
+test('exemple du mainteneur : tech=kote-gaeshi&prog=ffaaa-3eme-kyu → 4 cartes', () => {
+  const { cibles, exclus } = selectionRevision(data, {
+    tech: ['kote-gaeshi'],
+    prog: ['ffaaa-3eme-kyu'],
+  });
+  assert.equal(cibles.length, 4);
+  assert.equal(exclus, 0);
+  assert.ok(
+    cibles.every((m) => m.techniqueId === 'kote-gaeshi' && m.progressions.includes('ffaaa-3eme-kyu')),
+  );
+});
+
+test('exemple du mainteneur (2026-12-29) : src=francois-pichereau&prog=ffaaa-5eme-kyu → 1 carte', () => {
+  const { cibles } = selectionRevision(data, {
+    src: ['francois-pichereau'],
+    prog: ['ffaaa-5eme-kyu'],
+  });
+  assert.equal(cibles.length, 1);
+  assert.ok(cibles[0].videos.some((v) => v.sourceId === 'francois-pichereau'));
+});
+
+test('sémantique vidéo stricte : le champ `sources` citant ne joue aucun rôle', () => {
+  // Christian Tissier : 42 mouvements le CITENT, aucune vidéo ne lui est
+  // rattachée — sélection vide, page sans bouton.
+  const citesTissier = mouvementsDe('sources', 'christian-tissier');
+  assert.equal(citesTissier.length, 42);
+  assert.equal(mouvementsAvecVideoDeSource(data, 'christian-tissier').length, 0);
+  assert.equal(sourceRevisionnable(data, 'christian-tissier'), false);
+  // François Pichereau : 76 cités, 77 retenus en vidéo stricte — la sélection
+  // diffère d'un cheveu de la liste citée (spécification, arbitrage 6).
+  assert.equal(mouvementsDe('sources', 'francois-pichereau').length, 76);
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 77);
+});
+
+test('OU intra-dimension, ET inter-dimension', () => {
+  const [a, b] = data.techniques;
+  // OU : deux techniques → union des mouvements avec vidéo.
+  const union = new Set([
+    ...mouvementsDe('techniques', a.id),
+    ...mouvementsDe('techniques', b.id),
+  ].filter((m) => m.videos.length > 0).map((m) => m.id));
+  const ou = selectionRevision(data, { tech: [a.id, b.id] });
+  assert.equal(ou.cibles.length, union.size);
+  // ET : technique + progression → intersection.
+  const prog = 'ffaaa-3eme-kyu';
+  const et = selectionRevision(data, { tech: [a.id], prog: [prog] });
+  const attendu = mouvementsDe('techniques', a.id)
+    .filter((m) => m.progressions.includes(prog) && m.videos.length > 0)
+    .map((m) => m.id)
+    .sort();
+  assert.deepEqual(et.cibles.map((m) => m.id).sort(), attendu);
+});
+
+test('mouvement multi-progressions : retenu par chacune de ses progressions', () => {
+  const multi = data.mouvements.find((m) => m.progressions.length > 1 && m.videos.length > 0);
+  assert.ok(multi, 'au moins un mouvement multi-progressions avec vidéo');
+  for (const p of multi.progressions) {
+    const { cibles } = selectionRevision(data, { prog: [p] });
+    assert.ok(cibles.some((m) => m.id === multi.id), `progression ${p}`);
+  }
+});
+
+test('les 16 mouvements sans progression ne sont jamais retenus par prog', () => {
+  const sansProgression = data.mouvements.filter((m) => m.progressions.length === 0);
+  assert.equal(sansProgression.length, 16);
+  for (const p of data.progressions) {
+    const ids = new Set(selectionRevision(data, { prog: [p.id] }).cibles.map((m) => m.id));
+    for (const m of sansProgression) assert.ok(!ids.has(m.id));
+  }
+});
+
+test('jyuwaza et exercices exclus dès qu’un filtre tech est actif', () => {
+  const jyuwaza = data.mouvements.filter((m) => m.nature === 'jyuwaza');
+  const exercices = data.mouvements.filter((m) => m.nature === 'exercice');
+  assert.ok(jyuwaza.length > 0 && exercices.length > 0);
+  const { cibles } = selectionRevision(data, { tech: ['kote-gaeshi'] });
+  for (const m of cibles) {
+    assert.equal(m.techniqueId, 'kote-gaeshi');
+    assert.ok(m.nature !== 'jyuwaza' && m.nature !== 'exercice');
+  }
+  // couverts par tout=1 (arbitrage 5 de la spec).
+  const tout = selectionRevision(data, { tout: true });
+  for (const m of jyuwaza.concat(exercices)) {
+    if (m.videos.length > 0) assert.ok(tout.cibles.some((c) => c.id === m.id));
+  }
+});
+
+test('bouton des pages de sources : règle vidéo stricte', () => {
+  const avecBouton = data.sources.filter((s) => sourceRevisionnable(data, s.id));
+  assert.equal(avecBouton.length, 7);
+  assert.deepEqual(
+    avecBouton.map((s) => s.id).sort(),
+    [
+      'aikido-club-cheminots',
+      'aikido-club-de-londres',
+      'aikido-dojo-darmstadt',
+      'edojo',
+      'francois-pichereau',
+      'la-vaudoise-aikido-budo',
+      'paul-muller',
+    ].sort(),
+  );
+  // Les 13 sources sans mouvement cité n'ont pas de bouton.
+  for (const s of data.sources) {
+    if (mouvementsDe('sources', s.id).length === 0) {
+      assert.equal(sourceRevisionnable(data, s.id), false, s.id);
+    }
+  }
+});
+
+test('bouton des pages d’entité : 65 pages au total (58 non-sources + 7 sources)', () => {
+  let nonSources = 0;
+  for (const cle of ['techniques', 'attaques', 'situations', 'progressions']) {
+    for (const e of data[cle]) {
+      if (listeRevisionnable(mouvementsDe(cle, e.id))) nonSources += 1;
+    }
+  }
+  assert.equal(nonSources, 58);
+  const sources = data.sources.filter((s) => sourceRevisionnable(data, s.id)).length;
+  assert.equal(sources, 7);
+  assert.equal(nonSources + sources, 65);
+  // Jo dori (situation sans mouvement lié) : pas de bouton.
+  assert.equal(listeRevisionnable(mouvementsDe('situations', 'jo-dori')), false);
+});
+
+test('panneau Sources : 20 entrées (celles portant au moins une vidéo)', () => {
+  const avecVideo = data.sources.filter(
+    (s) => mouvementsAvecVideoDeSource(data, s.id).length > 0,
+  );
+  assert.equal(avecVideo.length, 20);
+  assert.ok(!avecVideo.some((s) => s.id === 'christian-tissier'));
+});
+
+test('lienRevision : construit les liens ciblés avec paramètres répétables', () => {
+  assert.equal(lienRevision({ tout: true }), '/reviser/?tout=1');
+  assert.equal(lienRevision({}), '/reviser/');
+  assert.equal(lienRevision({ tech: 'kote-gaeshi', prog: 'ffaaa-3eme-kyu' }),
+    '/reviser/?prog=ffaaa-3eme-kyu&tech=kote-gaeshi');
+  const multi = new URLSearchParams(lienRevision({ src: ['a', 'b'], sit: 'c' }).split('?')[1]);
+  assert.deepEqual(multi.getAll('src'), ['a', 'b']);
+  assert.equal(multi.get('sit'), 'c');
+});

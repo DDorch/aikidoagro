@@ -2,6 +2,19 @@
 // Source de vérité : data/referentiel.json (produit par scripts/migrate-spip.mjs).
 import referentiel from '../../data/referentiel.json';
 
+// Sélection de la révision ciblée (conteneur #35, préfactorisation #36) :
+// logique pure dans selection.js, réexportée ici pour les composants.
+export {
+  FAMILLE_AUTRES,
+  familleProgression,
+  blocsProgressions,
+  mouvementsAvecVideoDeSource,
+  listeRevisionnable,
+  sourceRevisionnable,
+  lienRevision,
+  selectionRevision,
+} from './selection.js';
+
 export const data = referentiel;
 
 export const familles = [
