@@ -155,8 +155,11 @@ const panneaux = computed(() => {
   ];
 });
 
-// État ouvert/fermé des panneaux : Progressions ouvert par défaut.
-const panneauxOuverts = ref({ prog: true });
+// État ouvert/fermé des panneaux : tous minimisés à l'arrivée (retour du
+// mainteneur en vérification, 2026-12-29) — la sélection venue de l'URL est
+// déjà rendue lisible par le bandeau et les puces ; on déplie un panneau pour
+// l'ajuster.
+const panneauxOuverts = ref({});
 
 const puces = computed(() => {
   if (!filtres.value) return [];
