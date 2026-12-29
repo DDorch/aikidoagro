@@ -13,6 +13,8 @@ export {
   sourceRevisionnable,
   lienRevision,
   selectionRevision,
+  lireSelection,
+  libelleSelection,
 } from './selection.js';
 
 export const data = referentiel;

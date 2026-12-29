@@ -9,7 +9,14 @@
 //  - mémoire et compteurs par carte dans IndexedDB ; file/révélation = session ;
 //  - export/import JSON ; aucun compte, aucune synchronisation.
 import { ref, computed, onMounted } from 'vue';
-import { data, titreMouvement, videosDe } from '../../lib/ref';
+import {
+  data,
+  titreMouvement,
+  videosDe,
+  lireSelection,
+  libelleSelection,
+  selectionRevision,
+} from '../../lib/ref';
 import { NOTES, carteVierge, noter, estDue, serialiser, deserialiser } from './fsrs.js';
 import { chargerTout, saverEtat, ajouterSignalement, saverCompteur, exporter, importer } from './stockage.js';
 import VideoFacade from './VideoFacade.vue';
@@ -49,11 +56,51 @@ const carteUnique = ref(null);
 const signalement = ref({ ouvert: false, message: '' });
 const messageImport = ref('');
 
+// Révision ciblée (conteneur #35, tranche traçante #37) : sélection venue de
+// l'URL (`tout=1` d'abord ; prog/tech/att/sit/src lisibles dès maintenant,
+// leur barre de filtres arrive avec #38). La session ne démarre qu'au clic
+// sur le bouton de lancement.
+const filtres = ref(null);
+const sessionLancee = ref(false);
+const reprises = ref(0);
+
 const carteActive = computed(() =>
   carteParId.get(file.value[index.value]) ?? null,
 );
-const totalFile = computed(() => file.value.length);
+const totalFile = computed(() =>
+  modeCible.value && !sessionLancee.value
+    ? fileCible.value.length
+    : file.value.length,
+);
 const restantes = computed(() => Math.max(file.value.length - index.value, 0));
+
+const modeCible = computed(() => !!filtres.value);
+// File ciblée : tous les mouvements de la sélection pourvus d'au moins une
+// vidéo, quelle que soit leur échéance (décision Q3), triés comme la file
+// quotidienne (échéance croissante, jamais révisés « maintenant ») — moins le
+// filtre d'échéance.
+const fileCible = computed(() => {
+  if (!filtres.value) return [];
+  const { cibles } = selectionRevision(data, filtres.value);
+  return trierParEcheance(cibles).map((m) => m.id);
+});
+const exclusionsCible = computed(() =>
+  filtres.value ? selectionRevision(data, filtres.value).exclusions : 0,
+);
+const libelleCible = computed(() =>
+  filtres.value ? libelleSelection(data, filtres.value) : '',
+);
+
+function trierParEcheance(cartes) {
+  const maintenant = new Date();
+  return [...cartes].sort((a, b) => {
+    const brutA = etats.value.get(a.id);
+    const brutB = etats.value.get(b.id);
+    const da = brutA ? new Date(brutA.due) : maintenant;
+    const db = brutB ? new Date(brutB.due) : maintenant;
+    return da - db;
+  });
+}
 
 async function rechargerStockage() {
   const { etats: e, signalements: s, compteurs: c } = await chargerTout();
@@ -64,20 +111,55 @@ async function rechargerStockage() {
 
 function construireFile() {
   const maintenant = new Date();
-  const sources = carteUnique.value ? [carteParId.get(carteUnique.value)] : toutesCartes;
-  const dues = sources
-    .filter((c) => {
-      const brut = etats.value.get(c.id);
-      return !brut || estDue(deserialiser(brut), maintenant);
-    })
-    .sort((a, b) => {
-      const da = etats.value.get(a.id) ? new Date(etats.value.get(a.id).due) : maintenant;
-      const db = etats.value.get(b.id) ? new Date(etats.value.get(b.id).due) : maintenant;
-      return da - db;
-    });
-  file.value = dues.map((c) => c.id);
+  if (modeCible.value && sessionLancee.value) {
+    // File ciblée en cours (ou import en mode ciblé) : la sélection, quelle
+    // que soit l'échéance.
+    file.value = fileCible.value;
+  } else {
+    const sources = carteUnique.value ? [carteParId.get(carteUnique.value)] : toutesCartes;
+    const dues = sources
+      .filter((c) => {
+        const brut = etats.value.get(c.id);
+        return !brut || estDue(deserialiser(brut), maintenant);
+      })
+      .sort((a, b) => {
+        const da = etats.value.get(a.id) ? new Date(etats.value.get(a.id).due) : maintenant;
+        const db = etats.value.get(b.id) ? new Date(etats.value.get(b.id).due) : maintenant;
+        return da - db;
+      });
+    file.value = dues.map((c) => c.id);
+  }
   index.value = 0;
   revelee.value = false;
+  sessionFinie.value = false;
+}
+
+function lancerSession() {
+  file.value = fileCible.value;
+  index.value = 0;
+  revelee.value = false;
+  sessionFinie.value = false;
+  sessionLancee.value = true;
+  reprises.value = 0;
+}
+
+// Sorties de l'écran de fin ciblée (spécification, « Écran de fin de session
+// ciblée ») : le quotidien efface les filtres ; « une autre liste » revient à
+// la barre en gardant la sélection courante.
+function retourQuotidien() {
+  filtres.value = null;
+  sessionLancee.value = false;
+  reprises.value = 0;
+  try {
+    history.replaceState(null, '', base + 'reviser/');
+  } catch (e) {
+    /* protocole file : rien à remplacer */
+  }
+  construireFile();
+}
+
+function reviserUneAutreListe() {
+  sessionLancee.value = false;
   sessionFinie.value = false;
 }
 
@@ -87,8 +169,9 @@ onMounted(async () => {
   } catch (e) {
     erreur.value = 'Stockage local indisponible : ' + e.message;
   }
-  const demande = new URLSearchParams(window.location.search).get('carte');
-  if (demande && carteParId.has(demande)) carteUnique.value = demande;
+  const lue = lireSelection(data, new URLSearchParams(window.location.search));
+  if (lue.carte) carteUnique.value = lue.carte;
+  else if (lue.filtres) filtres.value = lue.filtres;
   construireFile();
   pret.value = true;
   if (window.location.hash === '#donnees-manquantes') onglet.value = 'donnees-manquantes';
@@ -120,6 +203,7 @@ function avancer() {
 function revoir() {
   const id = file.value[index.value];
   file.value.push(id);
+  if (modeCible.value) reprises.value += 1;
   revelee.value = false;
   index.value += 1;
 }
@@ -218,12 +302,66 @@ async function surImport(event) {
     </template>
 
     <template v-else>
+      <section
+        v-if="modeCible"
+        class="mb-4 p-4 border border-roi/40 bg-roi/5 rounded-md"
+        aria-labelledby="titre-bandeau-cible"
+      >
+        <h2 id="titre-bandeau-cible" class="sr-only">Révision ciblée</h2>
+        <p class="font-medium" role="status" aria-live="polite">
+          Révision ciblée — {{ libelleCible }} : {{ fileCible.length }}
+          mouvement{{ fileCible.length > 1 ? 's' : '' }}<template v-if="exclusionsCible > 0"
+            >, {{ exclusionsCible }} sans vidéo exclu{{ exclusionsCible > 1 ? 's' : '' }}</template
+          >.
+        </p>
+        <button
+          v-if="!sessionLancee && !sessionFinie && fileCible.length > 0"
+          class="mt-3 px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce font-medium"
+          @click="lancerSession"
+        >
+          Réviser les {{ fileCible.length }} mouvement{{ fileCible.length > 1 ? 's' : '' }}
+        </button>
+        <p v-else-if="!sessionLancee && !sessionFinie" class="mt-3 text-sm text-roi">
+          {{
+            exclusionsCible > 0
+              ? `Aucun mouvement avec vidéo dans cette sélection (${exclusionsCible} sans vidéo).`
+              : 'Aucun mouvement dans cette sélection.'
+          }}
+        </p>
+      </section>
+
       <p class="mb-4 text-sm text-encre-doux" aria-live="polite">
         <template v-if="sessionFinie">Session terminée.</template>
         <template v-else>{{ restantes }} carte{{ restantes > 1 ? 's' : '' }} à réviser dans la file.</template>
       </p>
 
-      <section v-if="sessionFinie" aria-labelledby="titre-session" class="mb-6">
+      <section v-if="sessionFinie && modeCible" aria-labelledby="titre-session-cible" class="mb-6">
+        <h2 id="titre-session-cible" class="text-2xl font-bold mb-2">
+          Session terminée — {{ fileCible.length }} carte{{ fileCible.length > 1 ? 's' : '' }}
+          révisée{{ fileCible.length > 1 ? 's' : '' }}<template v-if="reprises > 0"
+            > · {{ reprises }} remise{{ reprises > 1 ? 's' : '' }} en fin de file</template
+          >
+        </h2>
+        <p class="mb-4 text-sm text-encre-doux">
+          La mémoire FSRS habituelle a été mise à jour ; elle n'a pas été réinitialisée.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button
+            class="px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce"
+            @click="retourQuotidien"
+          >
+            Retour à la révision quotidienne
+          </button>
+          <button
+            class="px-4 py-2 rounded-md border border-bordure bg-white hover:border-roi"
+            @click="reviserUneAutreListe"
+          >
+            Réviser une autre liste
+          </button>
+        </div>
+      </section>
+
+      <section v-else-if="sessionFinie" aria-labelledby="titre-session" class="mb-6">
         <h2 id="titre-session" class="text-2xl font-bold mb-2">Session terminée</h2>
         <p class="mb-4">
           Toutes les cartes de la file ont été traitées. Les prochaines révision sont calculées par FSRS ;

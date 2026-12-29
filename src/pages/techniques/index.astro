@@ -38,7 +38,15 @@ const tousMouvements = data.mouvements;
   </section>
 
   <section aria-labelledby="liste-mouvements">
-    <h2 id="liste-mouvements" class="text-2xl font-bold mb-4">Mouvements ({tousMouvements.length})</h2>
+    <div class="flex flex-wrap items-center gap-3 mb-4">
+      <h2 id="liste-mouvements" class="text-2xl font-bold">Mouvements ({tousMouvements.length})</h2>
+      <a
+        href={base + 'reviser/?tout=1'}
+        class="px-4 py-2 rounded-md bg-roi text-white hover:bg-roi-fonce text-sm font-medium"
+      >
+        Réviser cette liste
+      </a>
+    </div>
 
     <div class="mb-4">
       <label for="filtre-mouvements" class="block text-sm font-medium mb-1">Filtrer la liste</label>

@@ -22,6 +22,8 @@ import {
   sourceRevisionnable,
   lienRevision,
   selectionRevision,
+  lireSelection,
+  libelleSelection,
 } from '../src/lib/selection.js';
 
 const data = JSON.parse(
@@ -227,4 +229,47 @@ test('lienRevision : construit les liens ciblés avec paramètres répétables',
   const multi = new URLSearchParams(lienRevision({ src: ['a', 'b'], sit: 'c' }).split('?')[1]);
   assert.deepEqual(multi.getAll('src'), ['a', 'b']);
   assert.equal(multi.get('sit'), 'c');
+});
+
+const qs = (s) => new URLSearchParams(s);
+
+test('lireSelection : tout=1 → sélection ciblée sur tout le référentiel', () => {
+  assert.deepEqual(lireSelection(data, qs('tout=1')), { filtres: { tout: true } });
+  // tout=1 est exclusif : les autres paramètres de sélection sont ignorés.
+  assert.deepEqual(lireSelection(data, qs('tout=1&tech=kote-gaeshi&prog=ffaaa-3eme-kyu')), {
+    filtres: { tout: true },
+  });
+});
+
+test('lireSelection : carte l’emporte, repli quotidien si tout est invalide', () => {
+  const avecVideo = data.mouvements.find((m) => m.videos.length > 0).id;
+  const sansVideo = data.mouvements.find((m) => m.videos.length === 0).id;
+  assert.deepEqual(lireSelection(data, qs(`carte=${avecVideo}&tout=1`)), { carte: avecVideo });
+  // carte d'un mouvement sans vidéo : ignorée, tout=1 s'applique.
+  assert.deepEqual(lireSelection(data, qs(`carte=${sansVideo}&tout=1`)), {
+    filtres: { tout: true },
+  });
+  assert.deepEqual(lireSelection(data, qs('carte=inexistant')), { quotidien: true });
+  assert.deepEqual(lireSelection(data, qs('')), { quotidien: true });
+});
+
+test('lireSelection : identifiants inconnus ignorés, dimensions répétables', () => {
+  assert.deepEqual(lireSelection(data, qs('prog=inconnue&src=Fantome')), { quotidien: true });
+  assert.deepEqual(lireSelection(data, qs('tech=kote-gaeshi&att=inexistante')), {
+    filtres: { tech: ['kote-gaeshi'] },
+  });
+  assert.deepEqual(
+    lireSelection(data, qs('prog=ffaaa-3eme-kyu&prog=ffaaa-5eme-kyu&src=francois-pichereau')),
+    { filtres: { prog: ['ffaaa-3eme-kyu', 'ffaaa-5eme-kyu'], src: ['francois-pichereau'] } },
+  );
+});
+
+test('libelleSelection : libellés canoniques dans l’ordre des dimensions', () => {
+  assert.equal(libelleSelection(data, { tout: true }), 'tout le référentiel');
+  // progressions avant techniques (ordre des dimensions de la spec).
+  assert.equal(
+    libelleSelection(data, { tech: ['kote-gaeshi'], prog: ['ffaaa-3eme-kyu'] }),
+    'FFAAA 3ème Kyu · Kote gaeshi',
+  );
+  assert.equal(libelleSelection(data, { src: ['francois-pichereau'] }), 'François Pichereau');
 });

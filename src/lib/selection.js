@@ -124,3 +124,63 @@ export function selectionRevision(data, filtres = {}) {
   const cibles = retenus.filter((m) => m.videos.length > 0);
   return { cibles, exclus: retenus.length - cibles.length };
 }
+
+// Lecture de la sélection venue de l'URL (spécification, « Paramètres d'URL ») :
+//  - `carte=<id>` l'emporte : le mode carte unique gagne (mouvement pourvu
+//    d'au moins une vidéo), les paramètres de sélection sont ignorés ;
+//  - `tout=1` est exclusif : s'il est présent, les autres paramètres de
+//    sélection sont ignorés ;
+//  - les identifiants inconnus ou malformés sont ignorés, sans erreur ; si
+//    tous les paramètres de sélection sont invalides (ou absents), la page
+//    retombe sur la révision quotidienne.
+// `params` : URLSearchParams (ou tout objet get/getAll).
+export function lireSelection(data, params) {
+  const carte = params.get('carte');
+  if (
+    carte &&
+    data.mouvements.some((m) => m.id === carte && m.videos.length > 0)
+  ) {
+    return { carte };
+  }
+  const dimValide = {
+    prog: (id) => data.progressions.some((p) => p.id === id),
+    tech: (id) => data.techniques.some((t) => t.id === id),
+    att: (id) => data.attaques.some((a) => a.id === id),
+    sit: (id) => data.situations.some((s) => s.id === id),
+    src: (id) => data.sources.some((s) => s.id === id),
+  };
+  const filtres = {};
+  if (params.get('tout') === '1') filtres.tout = true;
+  if (!filtres.tout) {
+    for (const cle of Object.keys(dimValide)) {
+      const valeurs = params.getAll(cle).filter((v) => dimValide[cle](v));
+      if (valeurs.length) filtres[cle] = valeurs;
+    }
+  }
+  const actif =
+    filtres.tout ||
+    ['prog', 'tech', 'att', 'sit', 'src'].some((cle) => filtres[cle]);
+  return actif ? { filtres } : { quotidien: true };
+}
+
+// Libellé du bandeau : « tout le référentiel » sans filtre, sinon les libellés
+// canoniques des valeurs sélectionnées, séparés par « · », dans l'ordre des
+// dimensions (progressions, techniques, attaques, situations, sources).
+export function libelleSelection(data, filtres = {}) {
+  if (filtres.tout) return 'tout le référentiel';
+  const segments = [];
+  const familles = {
+    prog: 'progressions',
+    tech: 'techniques',
+    att: 'attaques',
+    sit: 'situations',
+    src: 'sources',
+  };
+  for (const cle of Object.keys(familles)) {
+    for (const id of filtres[cle] ?? []) {
+      const entite = data[familles[cle]].find((e) => e.id === id);
+      if (entite) segments.push(entite.nom);
+    }
+  }
+  return segments.join(' · ');
+}
