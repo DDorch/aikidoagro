@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import Description from './Description.astro';
 import ListeMouvements from './ListeMouvements.astro';
-import { familles, entite, mouvementsDe } from '../lib/ref';
+import { familles, entite, mouvementsDe, listeRevisionnable, lienRevision } from '../lib/ref';
 
 interface Props {
   cleFamille: string;
@@ -15,6 +15,21 @@ const famille = familles.find((f) => f.cle === cleFamille);
 const base = import.meta.env.BASE_URL;
 const lies = mouvementsDe(cleFamille, entite.id);
 const titrePage = entite.nom + ' — ' + famille.titre;
+// Bouton « Réviser cette liste » (spécification, ticket #38) : simple lien
+// vers la sélection ciblée de la page, affiché seulement si la liste contient
+// au moins un mouvement pourvu d'au moins une vidéo. Les pages de sources
+// auront leur règle propre en vidéo stricte (ticket #39).
+const PARAMETRE_SELECTION = {
+  techniques: 'tech',
+  attaques: 'att',
+  situations: 'sit',
+  progressions: 'prog',
+};
+const parametre = PARAMETRE_SELECTION[cleFamille];
+const boutonRevision = parametre && listeRevisionnable(lies);
+const lienRevisionPage = boutonRevision
+  ? base + lienRevision({ [parametre]: entite.id }).replace(/^\//, '')
+  : null;
 ---
 
 <Base titre={titrePage} description={(entite.description ?? entite.nom + ' — ' + famille.titre.toLowerCase() + ' du référentiel d\'aïkido de l\'Aïkido Agro.').slice(0, 200)} pageType={cleFamille.replace(/s$/, '')}>
@@ -48,7 +63,17 @@ const titrePage = entite.nom + ' — ' + famille.titre;
   )}
 
   <section>
-    <h2 class="text-2xl font-bold mb-3">Mouvements liés</h2>
+    <div class="flex flex-wrap items-center gap-3 mb-3">
+      <h2 class="text-2xl font-bold">Mouvements liés</h2>
+      {lienRevisionPage && (
+        <a
+          href={lienRevisionPage}
+          class="px-4 py-2 rounded-md bg-roi text-white hover:bg-roi-fonce text-sm font-medium"
+        >
+          Réviser cette liste
+        </a>
+      )}
+    </div>
     <ListeMouvements mouvements={lies} messageVide={"Aucun mouvement n'est rattaché à « " + entite.nom + " » pour le moment."} />
   </section>
 </Base>

@@ -16,6 +16,9 @@ import {
   lireSelection,
   libelleSelection,
   selectionRevision,
+  blocsProgressions,
+  nbMouvementsParValeur,
+  lienRevision,
 } from '../../lib/ref';
 import { NOTES, carteVierge, noter, estDue, serialiser, deserialiser } from './fsrs.js';
 import { chargerTout, saverEtat, ajouterSignalement, saverCompteur, exporter, importer } from './stockage.js';
@@ -100,6 +103,116 @@ function trierParEcheance(cartes) {
     const db = brutB ? new Date(brutB.due) : maintenant;
     return da - db;
   });
+}
+
+// ---------- Barre de filtres (spécification, « Barre de filtres », #38) ----------
+
+const DIMENSIONS = [
+  { cle: 'prog', titre: 'Progressions', famille: 'progressions' },
+  { cle: 'tech', titre: 'Techniques', famille: 'techniques' },
+  { cle: 'att', titre: 'Attaques', famille: 'attaques' },
+  { cle: 'sit', titre: 'Situations de travail', famille: 'situations' },
+];
+
+// Panneau « Progressions » : blocs par famille (FFAAA, FFAAA CSDGE,
+// Strasbourg Université Club, Hombu Dojo), titre sans « (grade) ». Les autres
+// dimensions : une liste plate. Effectif = tous les mouvements portant la
+// valeur, non croisé (variante A validée) ; le panneau Sources arrive avec #39.
+const panneaux = computed(() => {
+  const liste = (cle, famille, valeurs) =>
+    valeurs.map((v) => ({ id: v.id, nom: v.nom, nb: nbMouvementsParValeur(data, cle, v.id) }));
+  return [
+    {
+      cle: 'prog',
+      titre: 'Progressions',
+      groupes: blocsProgressions(data).map((bloc) => ({
+        famille: bloc.famille,
+        valeurs: liste('prog', 'progressions', bloc.progressions),
+      })),
+    },
+    ...DIMENSIONS.slice(1).map((dim) => ({
+      cle: dim.cle,
+      titre: dim.titre,
+      valeurs: liste(dim.cle, dim.famille, data[dim.famille]),
+    })),
+  ];
+});
+
+// État ouvert/fermé des panneaux : Progressions ouvert par défaut.
+const panneauxOuverts = ref({ prog: true });
+
+const puces = computed(() => {
+  if (!filtres.value) return [];
+  const puces = [];
+  for (const dim of DIMENSIONS) {
+    for (const valeur of filtres.value[dim.cle] ?? []) {
+      const entite = data[dim.famille].find((e) => e.id === valeur);
+      puces.push({ cle: dim.cle, valeur, label: entite ? entite.nom : valeur });
+    }
+  }
+  return puces;
+});
+
+function synchroniserUrl() {
+  try {
+    const url = filtres.value
+      ? base + lienRevision(filtres.value).replace(/^\//, '')
+      : base + 'reviser/';
+    history.replaceState(null, '', url);
+  } catch (e) {
+    /* protocole file : l'URL reste celle de l'arrivée */
+  }
+}
+
+function modifierFiltres(cle, valeur, actif) {
+  if (!filtres.value) return;
+  const courant = { ...filtres.value };
+  if (actif && courant.tout) {
+    // `tout=1` est exclusif : cocher une dimension remplace « tout le
+    // référentiel » par la sélection.
+    delete courant.tout;
+    courant[cle] = [valeur];
+  } else {
+    const valeurs = new Set(courant[cle] ?? []);
+    if (actif) valeurs.add(valeur);
+    else valeurs.delete(valeur);
+    if (valeurs.size) courant[cle] = [...valeurs];
+    else delete courant[cle];
+  }
+  const reste =
+    courant.tout || DIMENSIONS.some((dim) => courant[dim.cle]?.length);
+  if (reste) {
+    filtres.value = courant;
+    synchroniserUrl();
+  } else {
+    // Plus aucune dimension : retour à la révision quotidienne.
+    effacerTout();
+  }
+}
+
+function surChangement(cle, valeur, event) {
+  modifierFiltres(cle, valeur, event.target.checked);
+}
+
+function retirerPuce(puce) {
+  modifierFiltres(puce.cle, puce.valeur, false);
+}
+
+function effacerTout() {
+  filtres.value = null;
+  sessionLancee.value = false;
+  synchroniserUrl();
+  construireFile();
+}
+
+function modifierLesFiltres() {
+  // Lien « Modifier les filtres » pendant une session : revient à la barre en
+  // gardant la sélection courante.
+  sessionLancee.value = false;
+}
+
+function estCoche(cle, valeur) {
+  return !!filtres.value?.[cle]?.includes(valeur);
 }
 
 async function rechargerStockage() {
@@ -314,20 +427,109 @@ async function surImport(event) {
             >, {{ exclusionsCible }} sans vidéo exclu{{ exclusionsCible > 1 ? 's' : '' }}</template
           >.
         </p>
+
+        <template v-if="!sessionLancee && !sessionFinie">
+          <!-- Filtres actifs : une puce par valeur + « Effacer tout » ; sans
+               filtre (tout=1), le message « Aucun filtre… ». -->
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <p v-if="filtres.tout" class="text-sm text-encre-doux m-0">
+              Aucun filtre — la sélection couvre tout le référentiel.
+            </p>
+            <template v-else>
+              <span
+                v-for="puce in puces"
+                :key="puce.cle + ':' + puce.valeur"
+                class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white border border-bordure text-sm"
+              >
+                {{ puce.label }}
+                <button
+                  class="text-encre-doux hover:text-roi px-1"
+                  :aria-label="'Retirer ' + puce.label"
+                  @click="retirerPuce(puce)"
+                >
+                  ✕
+                </button>
+              </span>
+              <button
+                v-if="puces.length"
+                class="px-2 py-1 rounded-full border border-bordure bg-white text-sm hover:border-roi"
+                @click="effacerTout"
+              >
+                Effacer tout
+              </button>
+            </template>
+          </div>
+
+          <!-- Panneaux dépliables, un par dimension (variante A). -->
+          <details
+            v-for="panneau in panneaux"
+            :key="panneau.cle"
+            class="mt-3 bg-white border border-bordure rounded-md"
+            :open="panneauxOuverts[panneau.cle]"
+            @toggle="panneauxOuverts[panneau.cle] = $event.target.open"
+          >
+            <summary class="px-3 py-2 cursor-pointer font-medium">{{ panneau.titre }}</summary>
+            <div class="px-3 pb-3">
+              <template v-if="panneau.groupes">
+                <div v-for="groupe in panneau.groupes" :key="groupe.famille" class="mb-2">
+                  <p class="text-sm font-bold text-encre-doux mb-1">{{ groupe.famille }}</p>
+                  <label
+                    v-for="valeur in groupe.valeurs"
+                    :key="valeur.id"
+                    class="flex items-center gap-2 py-0.5 cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      :checked="estCoche(panneau.cle, valeur.id)"
+                      @change="surChangement(panneau.cle, valeur.id, $event)"
+                    />
+                    <span>{{ valeur.nom }}</span>
+                    <span class="text-encre-doux text-sm">({{ valeur.nb }})</span>
+                  </label>
+                </div>
+              </template>
+              <template v-else>
+                <label
+                  v-for="valeur in panneau.valeurs"
+                  :key="valeur.id"
+                  class="flex items-center gap-2 py-0.5 cursor-pointer"
+                >
+                  <input
+                    type="checkbox"
+                    :checked="estCoche(panneau.cle, valeur.id)"
+                    @change="surChangement(panneau.cle, valeur.id, $event)"
+                  />
+                  <span>{{ valeur.nom }}</span>
+                  <span class="text-encre-doux text-sm">({{ valeur.nb }})</span>
+                </label>
+              </template>
+            </div>
+          </details>
+
+          <!-- Bouton de lancement : la session ne démarre qu'ici. -->
+          <button
+            v-if="fileCible.length > 0"
+            class="mt-3 px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce font-medium"
+            @click="lancerSession"
+          >
+            Réviser les {{ fileCible.length }} mouvement{{ fileCible.length > 1 ? 's' : '' }}
+          </button>
+          <p v-else class="mt-3 text-sm text-roi">
+            {{
+              exclusionsCible > 0
+                ? `Aucun mouvement avec vidéo dans cette sélection (${exclusionsCible} sans vidéo).`
+                : 'Aucun mouvement dans cette sélection.'
+            }}
+          </p>
+        </template>
+
         <button
-          v-if="!sessionLancee && !sessionFinie && fileCible.length > 0"
-          class="mt-3 px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce font-medium"
-          @click="lancerSession"
+          v-else-if="sessionLancee"
+          class="mt-3 text-sm underline hover:text-roi"
+          @click="modifierLesFiltres"
         >
-          Réviser les {{ fileCible.length }} mouvement{{ fileCible.length > 1 ? 's' : '' }}
+          Modifier les filtres
         </button>
-        <p v-else-if="!sessionLancee && !sessionFinie" class="mt-3 text-sm text-roi">
-          {{
-            exclusionsCible > 0
-              ? `Aucun mouvement avec vidéo dans cette sélection (${exclusionsCible} sans vidéo).`
-              : 'Aucun mouvement dans cette sélection.'
-          }}
-        </p>
       </section>
 
       <p class="mb-4 text-sm text-encre-doux" aria-live="polite">

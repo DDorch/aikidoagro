@@ -15,6 +15,7 @@ export {
   selectionRevision,
   lireSelection,
   libelleSelection,
+  nbMouvementsParValeur,
 } from './selection.js';
 
 export const data = referentiel;

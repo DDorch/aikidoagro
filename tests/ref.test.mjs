@@ -24,6 +24,7 @@ import {
   selectionRevision,
   lireSelection,
   libelleSelection,
+  nbMouvementsParValeur,
 } from '../src/lib/selection.js';
 
 const data = JSON.parse(
@@ -272,4 +273,18 @@ test('libelleSelection : libellés canoniques dans l’ordre des dimensions', ()
     'FFAAA 3ème Kyu · Kote gaeshi',
   );
   assert.equal(libelleSelection(data, { src: ['francois-pichereau'] }), 'François Pichereau');
+});
+
+test('nbMouvementsParValeur : effectif de tous les mouvements, non croisé', () => {
+  assert.equal(nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'), 15);
+  assert.equal(nbMouvementsParValeur(data, 'prog', 'ffaaa-3eme-kyu'), 21);
+  assert.equal(nbMouvementsParValeur(data, 'sit', 'tachi-waza'), 115);
+  assert.equal(nbMouvementsParValeur(data, 'att', 'shomen-uchi'), 27);
+  // Effectif ≠ file : Kote gaeshi porte 15 mouvements dont 14 avec vidéo —
+  // l'effectif ne croise ni la vidéo ni les autres filtres (variante A).
+  assert.equal(
+    nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'),
+    data.mouvements.filter((m) => m.techniqueId === 'kote-gaeshi').length,
+  );
+  assert.equal(nbMouvementsParValeur(data, 'src', 'francois-pichereau'), 0);
 });

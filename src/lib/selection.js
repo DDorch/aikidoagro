@@ -163,6 +163,23 @@ export function lireSelection(data, params) {
   return actif ? { filtres } : { quotidien: true };
 }
 
+// Effectif d'une valeur de filtre : nombre de TOUS les mouvements portant
+// cette valeur (vidéos comprises), non croisé avec les autres filtres actifs
+// (sémantique de la variante A du prototype, validée — ticket #38). Exception
+// à venir pour la dimension source : effectif en vidéo stricte (#39).
+export function nbMouvementsParValeur(data, cle, valeur) {
+  const champ = {
+    prog: 'progressions',
+    tech: 'techniqueId',
+    att: 'attaqueId',
+    sit: 'situationId',
+  }[cle];
+  if (!champ) return 0;
+  return data.mouvements.filter((m) =>
+    cle === 'prog' ? m.progressions.includes(valeur) : m[champ] === valeur,
+  ).length;
+}
+
 // Libellé du bandeau : « tout le référentiel » sans filtre, sinon les libellés
 // canoniques des valeurs sélectionnées, séparés par « · », dans l'ordre des
 // dimensions (progressions, techniques, attaques, situations, sources).
