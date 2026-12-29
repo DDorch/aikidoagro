@@ -19,6 +19,9 @@ import {
   blocsProgressions,
   nbMouvementsParValeur,
   lienRevision,
+  sourcesRevisionnables,
+  mouvementsAvecVideoDeSource,
+  videosAffichees,
 } from '../../lib/ref';
 import { NOTES, carteVierge, noter, estDue, serialiser, deserialiser } from './fsrs.js';
 import { chargerTout, saverEtat, ajouterSignalement, saverCompteur, exporter, importer } from './stockage.js';
@@ -112,12 +115,17 @@ const DIMENSIONS = [
   { cle: 'tech', titre: 'Techniques', famille: 'techniques' },
   { cle: 'att', titre: 'Attaques', famille: 'attaques' },
   { cle: 'sit', titre: 'Situations de travail', famille: 'situations' },
+  { cle: 'src', titre: 'Sources', famille: 'sources' },
 ];
 
-// Panneau « Progressions » : blocs par famille (FFAAA, FFAAA CSDGE,
-// Strasbourg Université Club, Hombu Dojo), titre sans « (grade) ». Les autres
-// dimensions : une liste plate. Effectif = tous les mouvements portant la
-// valeur, non croisé (variante A validée) ; le panneau Sources arrive avec #39.
+// Panneaux dépliables (variante A) : Progressions groupé par famille (FFAAA,
+// FFAAA CSDGE, Strasbourg Université Club, Hombu Dojo), titre sans « (grade) » ;
+// Techniques, Attaques, Situations en liste plate ; Sources en cinquième
+// dimension (amendée le 2026-12-29) : seules les sources portant au moins une
+// vidéo (20 sur 21), effectif en vidéo stricte — mouvements portant au moins
+// une vidéo de la source, non les mouvements qui la citent. Effectifs non
+// croisés (tous les mouvements portant la valeur pour les quatre premières
+// dimensions, sémantique variante A validée).
 const panneaux = computed(() => {
   const liste = (cle, famille, valeurs) =>
     valeurs.map((v) => ({ id: v.id, nom: v.nom, nb: nbMouvementsParValeur(data, cle, v.id) }));
@@ -130,11 +138,20 @@ const panneaux = computed(() => {
         valeurs: liste('prog', 'progressions', bloc.progressions),
       })),
     },
-    ...DIMENSIONS.slice(1).map((dim) => ({
+    ...DIMENSIONS.filter((dim) => dim.cle !== 'src' && dim.cle !== 'prog').map((dim) => ({
       cle: dim.cle,
       titre: dim.titre,
       valeurs: liste(dim.cle, dim.famille, data[dim.famille]),
     })),
+    {
+      cle: 'src',
+      titre: 'Sources',
+      valeurs: sourcesRevisionnables(data).map((s) => ({
+        id: s.id,
+        nom: s.nom,
+        nb: mouvementsAvecVideoDeSource(data, s.id).length,
+      })),
+    },
   ];
 });
 
@@ -214,6 +231,20 @@ function modifierLesFiltres() {
 function estCoche(cle, valeur) {
   return !!filtres.value?.[cle]?.includes(valeur);
 }
+
+// Vidéos de la carte (spécification, « File de révision ciblée », amendée le
+// 2026-12-29) : quand un filtre `src` est actif, seules les vidéos dont le
+// `sourceId` figure dans la sélection (plusieurs sources actives : l'union) ;
+// repli toutes les vidéos si aucune ne correspond (jamais de carte vide). Le
+// filtrage ne touche pas la mémoire FSRS : la carte reste le mouvement, notée
+// comme d'habitude.
+const videosCarte = computed(() => {
+  if (!carteActive.value) return [];
+  return videosAffichees(carteActive.value, filtres.value?.src ?? []);
+});
+const generiqueSeuleCarte = computed(
+  () => videosCarte.value.length > 0 && videosCarte.value.every((v) => v.generique),
+);
 
 async function rechargerStockage() {
   const { etats: e, signalements: s, compteurs: c } = await chargerTout();
@@ -580,7 +611,7 @@ async function surImport(event) {
         <div class="bg-white border border-bordure rounded-lg p-6 mb-4">
           <p class="text-sm text-encre-doux mb-2">Mouvement à se représenter</p>
           <p class="text-2xl font-bold mb-4">{{ carteActive.titre }}</p>
-          <p v-if="carteActive.videoGeneriqueSeule" class="text-sm mb-4">
+          <p v-if="generiqueSeuleCarte" class="text-sm mb-4">
             <span class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Vidéo générale</span>
           </p>
 
@@ -598,13 +629,13 @@ async function surImport(event) {
               La vidéo la mieux assortie au mouvement en tête ? Notez ensuite avec un des quatre boutons.
             </p>
             <VideoFacade
-              v-for="(v, i) in carteActive.videos"
+              v-for="(v, i) in videosCarte"
               :key="v.url"
               :url="v.url"
               :generique="v.generique"
               :variante="v.variantes && v.variantes[0]"
               :titre="carteActive.titre + ' — vidéo ' + (i + 1)"
-              :reference="!v.generique && carteActive.videos.filter((x) => !x.generique)[0] === v"
+              :reference="!v.generique && videosCarte.filter((x) => !x.generique)[0] === v"
             />
 
             <div class="mt-6">

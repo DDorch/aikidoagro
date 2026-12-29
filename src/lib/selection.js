@@ -163,6 +163,28 @@ export function lireSelection(data, params) {
   return actif ? { filtres } : { quotidien: true };
 }
 
+// Sources sélectionnables au panneau « Sources » (spécification, cinquième
+// dimension, amendée le 2026-12-29) : seules les sources portant au moins une
+// vidéo (20 sur 21 dans l'état actuel des données ; « Christian Tissier » en
+// est exclu faute de vidéo).
+export function sourcesRevisionnables(data) {
+  return data.sources.filter((s) => mouvementsAvecVideoDeSource(data, s.id).length > 0);
+}
+
+// Vidéos affichées par la carte de révision quand un filtre `src` est actif
+// (spécification, « File de révision ciblée ») : seules les vidéos dont le
+// `sourceId` figure dans la sélection (plusieurs sources actives : l'union).
+// Si aucune vidéo de la carte ne provient des sources actives — cas
+// inatteignable en vidéo stricte — repli : toutes les vidéos (jamais de carte
+// vide). Le filtrage ne touche pas la mémoire FSRS : la carte reste le
+// mouvement. Sans filtre `src`, la sélection habituelle s'applique (vidéos
+// déjà triées dédiées d'abord puis générales par `videosDe`).
+export function videosAffichees(carte, sourcesActives = []) {
+  if (!sourcesActives.length) return carte.videos;
+  const filtrées = carte.videos.filter((v) => sourcesActives.includes(v.sourceId));
+  return filtrées.length ? filtrées : carte.videos;
+}
+
 // Effectif d'une valeur de filtre : nombre de TOUS les mouvements portant
 // cette valeur (vidéos comprises), non croisé avec les autres filtres actifs
 // (sémantique de la variante A du prototype, validée — ticket #38). Exception

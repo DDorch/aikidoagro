@@ -170,6 +170,17 @@ en vis-à-vis agenouillés.
 **Hanmi handachi waza** : techniques débutant depuis la posture *hanmi handachi* —
 position d'ouverture un côté devant, l'une des six situations du référentiel.
 
+## Révision
+
+**Révision ciblée** : session de révision restreinte à une sélection de mouvements,
+portée par les paramètres d'URL de `/reviser/` ; **cinq dimensions** de filtrage —
+**Progression**, **technique**, **attaque**, **situation de travail**, **source**.
+La dimension source a une sémantique **vidéo stricte** : un mouvement n'est retenu
+que s'il porte au moins une vidéo de la source (les références qui le citent ne
+jouent aucun rôle). Par opposition à la **révision quotidienne** : seules les cartes
+dont l'échéance est arrivée, triées par échéance. Spécification :
+`docs/reviser/specification-revision-ciblee.md`.
+
 ## Praxis
 
 **Dojo** (道場) : le lieu d'entraînement, littéralement « le lieu de la voie ».

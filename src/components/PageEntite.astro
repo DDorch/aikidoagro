@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import Description from './Description.astro';
 import ListeMouvements from './ListeMouvements.astro';
-import { familles, entite, mouvementsDe, listeRevisionnable, lienRevision } from '../lib/ref';
+import { familles, data, entite, mouvementsDe, listeRevisionnable, sourceRevisionnable, lienRevision } from '../lib/ref';
 
 interface Props {
   cleFamille: string;
@@ -15,18 +15,25 @@ const famille = familles.find((f) => f.cle === cleFamille);
 const base = import.meta.env.BASE_URL;
 const lies = mouvementsDe(cleFamille, entite.id);
 const titrePage = entite.nom + ' — ' + famille.titre;
-// Bouton « Réviser cette liste » (spécification, ticket #38) : simple lien
-// vers la sélection ciblée de la page, affiché seulement si la liste contient
-// au moins un mouvement pourvu d'au moins une vidéo. Les pages de sources
-// auront leur règle propre en vidéo stricte (ticket #39).
+// Bouton « Réviser cette liste » (spécification, tickets #38–#39) : simple
+// lien vers la sélection ciblée de la page, affiché seulement si la liste
+// contient au moins un mouvement pourvu d'au moins une vidéo. Pages de
+// sources : règle spécifique en vidéo stricte — au moins un mouvement CITÉ
+// portant une vidéo de la source, car `?src=<id>` sélectionne par vidéo ;
+// « Christian Tissier » (42 citations, aucune vidéo) et les 13 sources sans
+// mouvement cité n'ont pas de bouton.
 const PARAMETRE_SELECTION = {
   techniques: 'tech',
   attaques: 'att',
   situations: 'sit',
   progressions: 'prog',
+  sources: 'src',
 };
 const parametre = PARAMETRE_SELECTION[cleFamille];
-const boutonRevision = parametre && listeRevisionnable(lies);
+const boutonRevision =
+  cleFamille === 'sources'
+    ? sourceRevisionnable(data, entite.id)
+    : parametre && listeRevisionnable(lies);
 const lienRevisionPage = boutonRevision
   ? base + lienRevision({ [parametre]: entite.id }).replace(/^\//, '')
   : null;

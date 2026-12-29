@@ -25,6 +25,8 @@ import {
   lireSelection,
   libelleSelection,
   nbMouvementsParValeur,
+  sourcesRevisionnables,
+  videosAffichees,
 } from '../src/lib/selection.js';
 
 const data = JSON.parse(
@@ -287,4 +289,29 @@ test('nbMouvementsParValeur : effectif de tous les mouvements, non croisé', () 
     data.mouvements.filter((m) => m.techniqueId === 'kote-gaeshi').length,
   );
   assert.equal(nbMouvementsParValeur(data, 'src', 'francois-pichereau'), 0);
+});
+
+test('panneau Sources : 20 entrées (celles portant au moins une vidéo)', () => {
+  const selectionnables = sourcesRevisionnables(data);
+  assert.equal(selectionnables.length, 20);
+  assert.ok(!selectionnables.some((s) => s.id === 'christian-tissier'));
+  // Effectif en vidéo stricte : mouvements portant au moins une vidéo de la
+  // source — Pichereau 77 (contre 76 cités).
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 77);
+});
+
+test('videosAffichees : filtrage par source actif, union et repli', () => {
+  const carte = data.mouvements.find((m) => m.id === '18'); // 3 sources : paul-muller, pichereau, cheminots
+  assert.equal(carte.videos.length, 3);
+  // Sans filtre src : toutes les vidéos (sélection habituelle).
+  assert.equal(videosAffichees(carte, []).length, 3);
+  // Une source active : seule sa vidéo.
+  const pich = videosAffichees(carte, ['francois-pichereau']);
+  assert.equal(pich.length, 1);
+  assert.equal(pich[0].sourceId, 'francois-pichereau');
+  // Plusieurs sources actives : l'union.
+  assert.equal(videosAffichees(carte, ['paul-muller', 'aikido-club-cheminots']).length, 2);
+  // Aucune vidéo ne provient des sources actives : repli, toutes les vidéos
+  // (jamais de carte vide).
+  assert.equal(videosAffichees(carte, ['howcast']).length, 3);
 });
