@@ -149,7 +149,7 @@ const compte = (fn) => (donnees.mouvements ?? []).filter(fn).length;
 verifier(donnees.techniques.length === 23, 'techniques : attendu 23, trouvé ' + donnees.techniques.length);
 verifier(donnees.attaques.length === 19, 'attaques : attendu 19, trouvé ' + donnees.attaques.length);
 verifier(donnees.situations.length === 6, 'situations : attendu 6, trouvé ' + donnees.situations.length);
-verifier(donnees.progressions.length === 15, 'progressions : attendu 15, trouvé ' + donnees.progressions.length);
+verifier(donnees.progressions.length === 21, 'progressions : attendu 21, trouvé ' + donnees.progressions.length);
 verifier(donnees.sources.length === 21, 'sources : attendu 21, trouvé ' + donnees.sources.length);
 verifier(donnees.mouvements.length === 202, 'mouvements : attendu 202, trouvé ' + donnees.mouvements.length);
 
@@ -184,7 +184,7 @@ verifier(compte((m) => m.description) === 73, 'descriptions de mouvements : atte
 // Reuschlé, ticket #27) ; la note « Aucune référence » reste hors du modèle
 // (rapport de migration).
 const avecDescription = familles.reduce((n, f) => n + donnees[f].filter((e) => e.description).length, 0);
-verifier(avecDescription === 35, 'descriptions de mots-clés dans le JSON : attendu 35, trouvé ' + avecDescription);
+verifier(avecDescription === 41, 'descriptions de mots-clés dans le JSON : attendu 41, trouvé ' + avecDescription);
 for (const id of ['aikido-club-cheminots']) {
   const s = parId.get(id)?.entite;
   verifier(Boolean(s?.url) && !s?.description, 'source ' + id + ' : URL attendue, description omise');

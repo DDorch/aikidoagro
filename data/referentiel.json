@@ -479,6 +479,42 @@
     "74"
    ],
    "description": "Pages 41 et suivantes du Règlement de la CSDGE"
+  },
+  {
+   "id": "asu-6eme-kyu",
+   "nom": "ASU 6ème Kyu",
+   "legacyIds": [],
+   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+  },
+  {
+   "id": "asu-5eme-kyu",
+   "nom": "ASU 5ème Kyu",
+   "legacyIds": [],
+   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+  },
+  {
+   "id": "asu-4eme-kyu",
+   "nom": "ASU 4ème Kyu",
+   "legacyIds": [],
+   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+  },
+  {
+   "id": "asu-3eme-kyu",
+   "nom": "ASU 3ème Kyu",
+   "legacyIds": [],
+   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+  },
+  {
+   "id": "asu-2eme-kyu",
+   "nom": "ASU 2ème Kyu",
+   "legacyIds": [],
+   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+  },
+  {
+   "id": "asu-1er-kyu",
+   "nom": "ASU 1er Kyu",
+   "legacyIds": [],
+   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   }
  ],
  "sources": [
@@ -664,7 +700,10 @@
     "ffaaa-2eme-kyu",
     "strasbourg-universite-club-2eme-kyu",
     "ffaaa-csdge-fondamentaux",
-    "ffaaa-csdge-exemple-examen-nidan"
+    "ffaaa-csdge-exemple-examen-nidan",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -1714,7 +1753,9 @@
     "ffaaa-2eme-kyu",
     "strasbourg-universite-club-1er-kyu",
     "ffaaa-csdge-fondamentaux",
-    "ffaaa-csdge-exemple-examen-nidan"
+    "ffaaa-csdge-exemple-examen-nidan",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -1997,7 +2038,9 @@
    ],
    "progressions": [
     "ffaaa-2eme-kyu",
-    "strasbourg-universite-club-1er-kyu"
+    "strasbourg-universite-club-1er-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2178,7 +2221,13 @@
    "progressions": [
     "ffaaa-5eme-kyu",
     "strasbourg-universite-club-5eme-kyu",
-    "hombu-dojo-5eme-kyu"
+    "hombu-dojo-5eme-kyu",
+    "asu-6eme-kyu",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -2285,7 +2334,13 @@
     "strasbourg-universite-club-6eme-kyu",
     "hombu-dojo-5eme-kyu",
     "ffaaa-csdge-fondamentaux",
-    "strasbourg-universite-club-5eme-kyu"
+    "strasbourg-universite-club-5eme-kyu",
+    "asu-6eme-kyu",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2321,7 +2376,13 @@
     "ffaaa-5eme-kyu",
     "strasbourg-universite-club-6eme-kyu",
     "hombu-dojo-5eme-kyu",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "asu-6eme-kyu",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -2466,7 +2527,11 @@
    ],
    "progressions": [
     "ffaaa-3eme-kyu",
-    "strasbourg-universite-club-4eme-kyu"
+    "strasbourg-universite-club-4eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2814,7 +2879,12 @@
    "progressions": [
     "ffaaa-4eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -2868,7 +2938,12 @@
    ],
    "progressions": [
     "ffaaa-4eme-kyu",
-    "ffaaa-csdge-exemple-examen-shodan"
+    "ffaaa-csdge-exemple-examen-shodan",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -3157,7 +3232,11 @@
     "strasbourg-universite-club-4eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
-    "ffaaa-csdge-exemple-examen-nidan"
+    "ffaaa-csdge-exemple-examen-nidan",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3687,7 +3766,13 @@
    "progressions": [
     "ffaaa-1er-kyu",
     "strasbourg-universite-club-5eme-kyu",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "asu-6eme-kyu",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3716,7 +3801,12 @@
    ],
    "progressions": [
     "ffaaa-1er-kyu",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -3743,7 +3833,12 @@
    ],
    "progressions": [
     "ffaaa-1er-kyu",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -3937,7 +4032,11 @@
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -4098,7 +4197,12 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-fondamentaux",
-    "strasbourg-universite-club-4eme-kyu"
+    "strasbourg-universite-club-4eme-kyu",
+    "asu-5eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "christian-tissier"
@@ -4406,7 +4510,9 @@
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
     "ffaaa-4eme-kyu",
-    "strasbourg-universite-club-5eme-kyu"
+    "strasbourg-universite-club-5eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "aikido-club-cheminots"
@@ -4742,7 +4848,9 @@
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
     "ffaaa-csdge-exemple-examen-nidan",
-    "strasbourg-universite-club-1er-kyu"
+    "strasbourg-universite-club-1er-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -4963,7 +5071,10 @@
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5375,7 +5486,11 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-fondamentaux",
-    "strasbourg-universite-club-4eme-kyu"
+    "strasbourg-universite-club-4eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5628,7 +5743,11 @@
    ],
    "progressions": [
     "ffaaa-3eme-kyu",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5876,7 +5995,9 @@
     }
    ],
    "progressions": [
-    "ffaaa-3eme-kyu"
+    "ffaaa-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5963,7 +6084,11 @@
     }
    ],
    "progressions": [
-    "ffaaa-3eme-kyu"
+    "ffaaa-3eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "aikido-club-cheminots"
@@ -5984,7 +6109,10 @@
      "sourceId": "aikido-club-cheminots"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
+   ],
    "sources": [
     "aikido-club-cheminots"
    ],
@@ -6015,7 +6143,9 @@
    ],
    "progressions": [
     "ffaaa-3eme-kyu",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "aikido-club-cheminots"
@@ -6076,7 +6206,10 @@
      "sourceId": "la-vaudoise-aikido-budo"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
+   ],
    "sources": [
     "la-vaudoise-aikido-budo"
    ],
@@ -6233,7 +6366,9 @@
    ],
    "progressions": [
     "ffaaa-3eme-kyu",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -6278,7 +6413,9 @@
    ],
    "progressions": [
     "ffaaa-3eme-kyu",
-    "strasbourg-universite-club-2eme-kyu"
+    "strasbourg-universite-club-2eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -6304,7 +6441,11 @@
    ],
    "progressions": [
     "ffaaa-3eme-kyu",
-    "strasbourg-universite-club-4eme-kyu"
+    "strasbourg-universite-club-4eme-kyu",
+    "asu-4eme-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -6348,7 +6489,9 @@
     }
    ],
    "progressions": [
-    "strasbourg-universite-club-2eme-kyu"
+    "strasbourg-universite-club-2eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -6833,7 +6976,10 @@
    ],
    "progressions": [
     "ffaaa-1er-kyu",
-    "strasbourg-universite-club-1er-kyu"
+    "strasbourg-universite-club-1er-kyu",
+    "asu-3eme-kyu",
+    "asu-2eme-kyu",
+    "asu-1er-kyu"
    ],
    "sources": [
     "paul-muller"

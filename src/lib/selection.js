@@ -14,6 +14,7 @@ const PREFIXES_PROGRESSION = [
   'Strasbourg Université Club',
   'Hombu Dojo',
   'FFAAA',
+  'ASU',
 ];
 
 // Ordre d'affichage des blocs du panneau « Progressions » (spécification,
@@ -24,6 +25,7 @@ const FAMILLES_AFFICHAGE = [
   'FFAAA CSDGE',
   'Strasbourg Université Club',
   'Hombu Dojo',
+  'ASU',
   'Autres progressions',
 ];
 

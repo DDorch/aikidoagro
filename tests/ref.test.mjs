@@ -69,6 +69,7 @@ test('familles de progressions : dérivation par préfixe fixée', () => {
     'Strasbourg Université Club',
   );
   assert.equal(familleProgression('Hombu Dojo 5ème Kyu'), 'Hombu Dojo');
+  assert.equal(familleProgression('ASU 3ème Kyu'), 'ASU');
   assert.equal(familleProgression('Progression inconnue'), FAMILLE_AUTRES);
   // « FFAAA CSDGE » l'emporte sur « FFAAA » (du plus spécifique au plus général).
   assert.equal(familleProgression('FFAAA CSDGE exemple examen Shodan'), 'FFAAA CSDGE');
@@ -78,7 +79,7 @@ test('panneau Progressions : blocs par famille dans l’ordre d’affichage', ()
   const blocs = blocsProgressions(data);
   assert.deepEqual(
     blocs.map((b) => b.famille),
-    ['FFAAA', 'FFAAA CSDGE', 'Strasbourg Université Club', 'Hombu Dojo'],
+    ['FFAAA', 'FFAAA CSDGE', 'Strasbourg Université Club', 'Hombu Dojo', 'ASU'],
   );
   const effectifs = Object.fromEntries(blocs.map((b) => [b.famille, b.progressions.length]));
   assert.deepEqual(effectifs, {
@@ -86,6 +87,7 @@ test('panneau Progressions : blocs par famille dans l’ordre d’affichage', ()
     'FFAAA CSDGE': 3,
     'Strasbourg Université Club': 6,
     'Hombu Dojo': 1,
+    ASU: 6,
   });
   // Bloc de repli absent tant qu'aucune progression n'est sans préfixe connu.
   assert.ok(!blocs.some((b) => b.famille === FAMILLE_AUTRES));
@@ -156,12 +158,12 @@ test('mouvement multi-progressions : retenu par chacune de ses progressions', ()
   }
 });
 
-test('les 11 mouvements sans progression ne sont jamais retenus par prog', () => {
-  // 11 depuis la correction des grades FFAAA d'après le guide du débutant
-  // (mv 195, 201, 203 rattaches ffaaa-3eme-kyu ; avant : 14 après le
-  // rattachement Strasbourg Université Club et PDF des grades).
+test('les 9 mouvements sans progression ne sont jamais retenus par prog', () => {
+  // 9 depuis la progression ASU (mv 208 et 204 rattachés asu-2eme-kyu +
+  // cumulatif) ; avant : 11 après la correction des grades FFAAA d'après le
+  // guide du débutant (mv 195, 201, 203 rattachés ffaaa-3eme-kyu).
   const sansProgression = data.mouvements.filter((m) => m.progressions.length === 0);
-  assert.equal(sansProgression.length, 11);
+  assert.equal(sansProgression.length, 9);
   for (const p of data.progressions) {
     const ids = new Set(selectionRevision(data, { prog: [p.id] }).cibles.map((m) => m.id));
     for (const m of sansProgression) assert.ok(!ids.has(m.id));
@@ -207,17 +209,17 @@ test('bouton des pages de sources : règle vidéo stricte', () => {
   }
 });
 
-test('bouton des pages d’entité : 69 pages au total (62 non-sources + 7 sources)', () => {
+test('bouton des pages d’entité : 75 pages au total (68 non-sources + 7 sources)', () => {
   let nonSources = 0;
   for (const cle of ['techniques', 'attaques', 'situations', 'progressions']) {
     for (const e of data[cle]) {
       if (listeRevisionnable(mouvementsDe(cle, e.id))) nonSources += 1;
     }
   }
-  assert.equal(nonSources, 62);
+  assert.equal(nonSources, 68);
   const sources = data.sources.filter((s) => sourceRevisionnable(data, s.id)).length;
   assert.equal(sources, 7);
-  assert.equal(nonSources + sources, 69);
+  assert.equal(nonSources + sources, 75);
   // Jo dori (situation sans mouvement lié) : pas de bouton.
   assert.equal(listeRevisionnable(mouvementsDe('situations', 'jo-dori')), false);
 });
