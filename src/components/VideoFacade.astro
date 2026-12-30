@@ -5,10 +5,11 @@ interface Props {
   url: string;
   generique: boolean;
   variante?: 'omote' | 'ura';
+  consigne?: string;
   titre: string;
 }
 
-const { url, generique, variante, titre } = Astro.props;
+const { url, generique, variante, consigne, titre } = Astro.props;
 const id = idVideo(url);
 const debut = debutVideo(url);
 const lienYoutube = 'https://www.youtube.com/watch?v=' + id + (debut ? '&t=' + debut : '');
@@ -27,15 +28,18 @@ const lienYoutube = 'https://www.youtube.com/watch?v=' + id + (debut ? '&t=' + d
       <span>Voir la vidéo</span>
     </a>
   </div>
-  <figcaption class="mt-2 flex flex-wrap gap-2 text-sm text-encre-doux">
-    {generique && (
-      <span class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Vidéo générale</span>
-    )}
-    {variante && (
-      <span class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">
-        {variante === 'omote' ? 'Omote' : 'Ura'}
-      </span>
-    )}
-    <a href={lienYoutube} target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
+  <figcaption class="mt-2 text-sm text-encre-doux">
+    <span class="flex flex-wrap gap-2">
+      {generique && (
+        <span class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Vidéo générale</span>
+      )}
+      {variante && (
+        <span class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">
+          {variante === 'omote' ? 'Omote' : 'Ura'}
+        </span>
+      )}
+      <a href={lienYoutube} target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
+    </span>
+    {consigne && <p class="mt-1">{consigne}</p>}
   </figcaption>
 </figure>

@@ -654,7 +654,7 @@
   },
   {
    "id": "aikidoe-dintorni",
-   "nom": "AikidoeDintorni",
+   "nom": "AikidoeDintorni (Christian Tissier)",
    "url": "https://www.youtube.com/@AikidoeDintorni",
    "description": "Chaîne YouTube : [@AikidoeDintorni](https://www.youtube.com/@AikidoeDintorni)."
   },
@@ -709,7 +709,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "18"
    ],
@@ -746,7 +745,6 @@
     "paul-muller",
     "aikido-club-cheminots"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "20"
    ],
@@ -795,7 +793,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :\n\n## Omote\n\n## Ura\n\nExtrait de la vidéo de Christian Tissier «Apprenez l'Aïkido» :",
    "legacyIds": [
     "21"
    ],
@@ -825,7 +822,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Démonstration de Ichiro Shishiya Sensei",
    "legacyIds": [
     "22"
    ],
@@ -861,7 +857,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "23"
    ],
@@ -897,7 +892,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "24"
    ],
@@ -925,7 +919,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "25"
    ],
@@ -960,7 +953,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "26"
    ],
@@ -995,7 +987,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "27"
    ],
@@ -1022,7 +1013,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "Christian Tissier montre la forme \"basique\" lors d'un stage à Berlin en juin 2013 :",
    "legacyIds": [
     "28"
    ],
@@ -1135,7 +1125,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/99-mouvements-pour-le-3eme-kyu) :",
    "legacyIds": [
     "32"
    ],
@@ -1196,7 +1185,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Leçon proposée par Mike Jones du New York Aikikaï :",
    "legacyIds": [
     "34"
    ],
@@ -1235,7 +1223,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu/100-mouvements-pour-le-2eme-kyu) :",
    "legacyIds": [
     "35"
    ],
@@ -1251,10 +1238,6 @@
    "techniqueId": "soto-kaiten-nage",
    "videos": [
     {
-     "url": "https://www.youtube.com/watch?v=6Xib9Igafyc",
-     "generique": false
-    },
-    {
      "url": "https://www.youtube.com/watch?v=RFU4r4Y4DEg",
      "generique": false,
      "variantes": [
@@ -1267,7 +1250,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Une vidéo proposée par l'[Aikido Kobayashi Dojo Souf](https://www.facebook.com/aikido.kobayashi.dojo.souf/) en Algérie. La technique de base est au début de la vidéo :",
    "legacyIds": [
     "36"
    ],
@@ -1289,7 +1271,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Cette technique n'a pas été trouvée sur Internet.\n\n[Le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/98-mouvements-pour-le-4eme-kyu) propose Tachi waza, Shomen uchi, Uchi kaiten Sankyo. Pour Uchi kaiten nage, l'entrée est la même que la vidéo ci-dessous mais la fin sera identique à [Soto kaiten nage](/mouvements/36-tachi-waza-shomen-uchi-soto-kaiten-nage/).",
    "legacyIds": [
     "37"
    ],
@@ -1314,7 +1295,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Vidéo proposée par l’[Aïkido Club Saint-Privaden](http://www.aikido-club-privaden.fr/site/) :",
    "legacyIds": [
     "38"
    ],
@@ -1347,7 +1327,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/99-mouvements-pour-le-3eme-kyu) :",
    "legacyIds": [
     "39"
    ],
@@ -1382,7 +1361,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/99-mouvements-pour-le-3eme-kyu) :",
    "legacyIds": [
     "40"
    ],
@@ -1400,6 +1378,7 @@
     {
      "url": "https://www.youtube.com/watch?v=n-FRjEfP94s",
      "generique": false,
+     "consigne": "La saisie Ai Hanmi katate dori est la première technique parmi plusieurs mouvements de Koshi nage montrés dans la vidéo.",
      "sourceId": "aikidoe-dintorni"
     },
     {
@@ -1414,7 +1393,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "Une vidéo extraite de «Apprenez l'aïkido» de Christian Tissier (1985). La saisie «Ai Hanmi katate dori» est la première technique parmi plusieurs mouvements de Koshi nage montrés ici.",
    "legacyIds": [
     "41"
    ],
@@ -1443,7 +1421,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/99-mouvements-pour-le-3eme-kyu) :",
    "legacyIds": [
     "42"
    ],
@@ -1477,7 +1454,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/99-mouvements-pour-le-3eme-kyu) :",
    "legacyIds": [
     "43"
    ],
@@ -1495,6 +1471,7 @@
     {
      "url": "https://www.youtube.com/watch?v=it1tU6SI2Bg",
      "generique": false,
+     "consigne": "La forme de base est la deuxième forme montrée dans la vidéo.",
      "sourceId": "ondrej-malina"
     }
    ],
@@ -1502,7 +1479,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "La forme de base est la deuxième forme montrée dans la vidéo ci-dessous :",
    "legacyIds": [
     "44"
    ],
@@ -1535,7 +1511,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/98-mouvements-pour-le-4eme-kyu) :",
    "legacyIds": [
     "45"
    ],
@@ -1586,7 +1561,6 @@
     "paul-muller",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/98-mouvements-pour-le-4eme-kyu) :\n\n## Ura (forme de base)\n\n## Omote (forme directe)",
    "legacyIds": [
     "46"
    ],
@@ -1616,7 +1590,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Vidéo de Mouliko Halén (Sandan Aikikai Tokyo, du Sunyata Dojo à Oslo, http://www.sunyata-aikido.org). Uke: Alex Schwartz (TomoSei dojo Berlin, http://www.tomosei-aikido.de).",
    "legacyIds": [
     "47"
    ],
@@ -1646,7 +1619,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Démonstration en vidéo par Oscar Gonzales de l'Aikikai Honduras :",
    "legacyIds": [
     "48"
    ],
@@ -1671,7 +1643,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Aucune vidéo sur cette technique trouvée sur le net... Contactez-nous si vous la trouvez !",
    "legacyIds": [
     "49"
    ],
@@ -1702,7 +1673,6 @@
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [],
-   "description": "Vidéo proposée par l'[Aïkido Klub Centar de Belgrade (Serbie)](http://www.aikido-centar.org.rs/) :",
    "legacyIds": [
     "50"
    ],
@@ -1728,7 +1698,6 @@
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [],
-   "description": "Très proche de [Ryo Kata dori Ikkyo sur la forme Omote](/mouvements/50-suwari-waza-mae-ryo-kata-dori-ikkyo/).\n\nExemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/techniques-par-attaques/).",
    "legacyIds": [
     "51"
    ],
@@ -1760,7 +1729,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/101-mouvements-pour-le-1er-kyu) :",
    "legacyIds": [
     "52"
    ],
@@ -1864,6 +1832,7 @@
     {
      "url": "https://www.youtube.com/watch?v=ZQSntjGg42I",
      "generique": false,
+     "consigne": "Cette vidéo montre le Gokyo depuis le Shomen uchi et le Yokomen uchi.",
      "sourceId": "aikido-club-de-londres"
     },
     {
@@ -1880,7 +1849,6 @@
     "francois-pichereau",
     "aikido-club-de-londres"
    ],
-   "description": "Vidéo d'un cours de l'aïkido club de Londres (http://www.thelondonaikidoclub.co.uk/) sur Gokyo avec Shomen uchi et Yokomen Uchi :",
    "legacyIds": [
     "56"
    ],
@@ -1903,6 +1871,7 @@
     {
      "url": "https://www.youtube.com/watch?v=SgEiO_iP8UI",
      "generique": false,
+     "consigne": "Cette vidéo montre la forme Omote (forme directe).",
      "sourceId": "aikido-club-de-londres"
     }
    ],
@@ -1914,7 +1883,6 @@
     "francois-pichereau",
     "aikido-club-de-londres"
    ],
-   "description": "Vidéo de la forme Omote (forme directe) d'un cours à l'Aîkido Club de Londres (http://www.thelondonaikidoclub.co.uk/) :",
    "legacyIds": [
     "57"
    ],
@@ -1942,7 +1910,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "La forme Omote est proposée sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/99-mouvements-pour-le-3eme-kyu) :",
    "legacyIds": [
     "58"
    ],
@@ -1961,7 +1928,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Aucune vidéo trouvée sur le net pour ce mouvement. Si vous trouvez une vidéo, contactez-nous !",
    "legacyIds": [
     "59"
    ],
@@ -1980,7 +1946,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Aucune vidéo en Katate dori Gyaku Hanmi sur Irimi nage en Suwari Waza n'a été trouvé sur le net. Si vous en trouve une, contactez-nous !",
    "legacyIds": [
     "60"
    ],
@@ -2011,7 +1976,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "Vidéo de Christian Tissier proposée sur le site http://tsapanoglou.com/aikido2/ :",
    "legacyIds": [
     "61"
    ],
@@ -2046,7 +2010,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/101-mouvements-pour-le-1er-kyu) :\n\nVidéo de Christian Tissier :",
    "legacyIds": [
     "62"
    ],
@@ -2065,7 +2028,6 @@
     "ffaaa-2eme-kyu"
    ],
    "sources": [],
-   "description": "Aucune vidéo trouvée sur le net pour ce mouvement. Si vous en trouvez une, contactez-nous !",
    "legacyIds": [
     "63"
    ],
@@ -2110,7 +2072,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/96-mouvements-pour-le-6eme-kyu) :\n\n## Omote\n\n## Ura",
    "legacyIds": [
     "64"
    ],
@@ -2150,7 +2111,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/96-mouvements-pour-le-6eme-kyu) :\n\n## Ura",
    "legacyIds": [
     "65"
    ],
@@ -2186,7 +2146,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/96-mouvements-pour-le-6eme-kyu) :",
    "legacyIds": [
     "66"
    ],
@@ -2232,7 +2191,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/97-mouvements-pour-le-5eme-kyu) :\n\n## Omote\n\n## Ura",
    "legacyIds": [
     "67"
    ],
@@ -2265,7 +2223,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/98-mouvements-pour-le-4eme-kyu) :",
    "legacyIds": [
     "68"
    ],
@@ -2346,7 +2303,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "## Omote\n\nExemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/96-mouvements-pour-le-6eme-kyu) :\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:\n\n## Ura",
    "legacyIds": [
     "69"
    ],
@@ -2387,7 +2343,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/96-mouvements-pour-le-6eme-kyu) :",
    "legacyIds": [
     "70"
    ],
@@ -2416,7 +2371,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu/97-mouvements-pour-le-5eme-kyu) :",
    "legacyIds": [
     "71"
    ],
@@ -2477,7 +2431,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\n## Omote\n\n## Ura\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:\n\n## Omote\n\n## Ura",
    "legacyIds": [
     "72"
    ],
@@ -2537,7 +2490,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "73"
    ],
@@ -2602,7 +2554,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\n## Omote\n\n## Ura\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:\n\n## Omote\n\n## Ura",
    "legacyIds": [
     "74"
    ],
@@ -2636,7 +2587,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:",
    "legacyIds": [
     "75"
    ],
@@ -2671,7 +2621,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:",
    "legacyIds": [
     "76"
    ],
@@ -2728,7 +2677,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\n## Omote\n\n## Ura\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:\n\n## Omote\n\n## Ura",
    "legacyIds": [
     "77"
    ],
@@ -2756,7 +2704,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :",
    "legacyIds": [
     "78"
    ],
@@ -2808,7 +2755,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\n## Omote\n\n## Ura\n\nVidéo de Christian Tissier :",
    "legacyIds": [
     "79"
    ],
@@ -2839,7 +2785,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "Vidéo de Christian Tissier :",
    "legacyIds": [
     "80"
    ],
@@ -2890,7 +2835,6 @@
     "christian-tissier",
     "aikido-club-cheminots"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "81"
    ],
@@ -2949,7 +2893,6 @@
     "christian-tissier",
     "francois-pichereau"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "82"
    ],
@@ -2996,7 +2939,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\n## Omote\n\n## Ura\n\nVidéo de Christian Tissier  :",
    "legacyIds": [
     "83"
    ],
@@ -3062,7 +3004,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "Vidéo de Christian Tissier «Apprendre l'Aïkido» :",
    "legacyIds": [
     "85"
    ],
@@ -3109,7 +3050,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:",
    "legacyIds": [
     "86"
    ],
@@ -3145,7 +3085,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:",
    "legacyIds": [
     "87"
    ],
@@ -3177,7 +3116,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "Vidéo \"Aïkido fondamental\" de Christian Tissier:",
    "legacyIds": [
     "88"
    ],
@@ -3243,7 +3181,6 @@
     "christian-tissier",
     "francois-pichereau"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :\n\nVidéo \"Aïkido fondamental\" de Christian Tissier:\n\n## Omote\n\n## Ura",
    "legacyIds": [
     "89"
    ],
@@ -3280,7 +3217,6 @@
    "sources": [
     "paul-muller"
    ],
-   "description": "Exemple en vidéo proposé sur [le site de Paul Muller](http://www.aikido-paul-muller.com/technique/progression-technique-grades-kyu) :",
    "legacyIds": [
     "90"
    ],
@@ -3383,7 +3319,6 @@
     "ffaaa-1er-kyu"
    ],
    "sources": [],
-   "description": "Nous n'avons trouvé aucune vidéo concernant ce mouvement sur le web.",
    "legacyIds": [
     "105"
    ],
@@ -3732,7 +3667,6 @@
     "paul-muller",
     "christian-tissier"
    ],
-   "description": "## Uchi kaiten sankyo\n\n## Sankyo ura",
    "legacyIds": [
     "121"
    ],
@@ -3954,7 +3888,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "132"
    ],
@@ -4042,7 +3975,6 @@
     "christian-tissier",
     "francois-pichereau"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "134"
    ],
@@ -4102,7 +4034,6 @@
     "christian-tissier",
     "francois-pichereau"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "135"
    ],
@@ -4149,7 +4080,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "136"
    ],
@@ -4207,7 +4137,6 @@
    "sources": [
     "christian-tissier"
    ],
-   "description": "## Omote\n\n## Ura",
    "legacyIds": [
     "137"
    ],
@@ -5699,7 +5628,6 @@
    "videos": [],
    "progressions": [],
    "sources": [],
-   "description": "Techniques libres à réaliser parmi:\n\n- [Tachi waza, Shomen uchi, Ikkyo](/mouvements/69-tachi-waza-shomen-uchi-ikkyo/)\n- [Tachi waza, Shomen uchi, Nikyo](/mouvements/137-tachi-waza-shomen-uchi-nikyo/)\n- [Tachi waza, Shomen uchi, Sankyo](/mouvements/73-tachi-waza-shomen-uchi-sankyo/)\n- [Tachi waza, Shomen uchi, Yonkyo](/mouvements/191-tachi-waza-shomen-uchi-yonkyo/)\n- [Tachi waza, Shomen uchi, Gokyo](/mouvements/125-tachi-waza-shomen-uchi-gokyo/)\n- [Tachi waza, Shomen uchi, Irimi nage](/mouvements/70-tachi-waza-shomen-uchi-irimi-nage/)\n- [Tachi waza, Shomen uchi, Kote gaeshi](/mouvements/86-tachi-waza-shomen-uchi-kote-gaeshi/)\n- [Tachi waza, Shomen uchi, Shiho nage](/mouvements/35-tachi-waza-shomen-uchi-shihoo-nage/)\n- [Tachi waza, Shomen uchi, Soto kaiten nage](/mouvements/36-tachi-waza-shomen-uchi-soto-kaiten-nage/)\n- [Tachi waza, Shomen uchi, Uchi kaiten nage](/mouvements/37-tachi-waza-shomen-uchi-uchi-kaiten-nage/)",
    "legacyIds": [
     "190"
    ],
@@ -5801,7 +5729,6 @@
     "ffaaa-csdge-exemple-examen-nidan"
    ],
    "sources": [],
-   "description": "- [Tachi waza, Ushiro Ryote dori, Ikkyo](/mouvements/135-tachi-waza-ushiro-ryote-dori-ikkyo/)\n- [Tachi waza, Ushiro Ryote dori, Nikyo](/mouvements/194-tachi-waza-ushiro-ryote-dori-nikyo/)\n- [Tachi waza, Ushiro Ryote dori, Sankyo](/mouvements/90-tachi-waza-ushiro-ryote-dori-sankyo/)\n- [Tachi waza, Ushiro Ryote dori, Irimi nage](/mouvements/167-tachi-waza-ushiro-ryote-dori-irimi-nage/)\n- [Tachi waza, Ushiro Ryote dori, Juji garami](/mouvements/43-tachi-waza-ushiro-ryote-dori-juji-garami/)\n- [Tachi waza, Ushiro Ryote dori, Kote gaeshi](/mouvements/169-tachi-waza-ushiro-ryote-dori-kote-gaeshi/)\n- [Tachi waza, Ushiro Ryote dori, Shihoo nage](/mouvements/168-tachi-waza-ushiro-ryote-dori-shihoo-nage/)\n- [Tachi waza, Ushiro Ryote dori, Sokumen irimi nage](/mouvements/44-tachi-waza-ushiro-ryote-dori-sokumen-irimi-nage/)\n- [Tachi waza, Ushiro Ryote dori, Ude kime nage](/mouvements/195-tachi-waza-ushiro-ryote-dori-ude-kime-nage/)",
    "legacyIds": [
     "193"
    ],

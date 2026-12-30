@@ -96,8 +96,8 @@ for (const m of donnees.mouvements ?? []) {
 }
 
 // D1 (ticket #27) : chaque vidéo porte un sourceId (chaîne YouTube qui l'a mise
-// en ligne), sauf les 12 vidéos indisponibles (11× 403, 1× 404 — liste confiée
-// au ticket #12).
+// en ligne), sauf les 11 vidéos indisponibles (11× 403 — liste confiée au
+// ticket #12). Le seul 404 (6Xib9Igafyc, mv 36) a été retiré du référentiel.
 let sansSourceId = 0;
 for (const m of donnees.mouvements ?? []) {
   for (const v of m.videos ?? []) {
@@ -105,7 +105,7 @@ for (const m of donnees.mouvements ?? []) {
     verifier(parId.get(v.sourceId)?.famille === 'sources', 'mouvement ' + m.id + ' : sourceId non résolu (' + v.sourceId + ')');
   }
 }
-verifier(sansSourceId === 12, 'vidéos sans sourceId : attendu 12, trouvé ' + sansSourceId);
+verifier(sansSourceId === 11, 'vidéos sans sourceId : attendu 11, trouvé ' + sansSourceId);
 
 // Jo dori : présente, sans mouvement.
 const joDori = parId.get('jo-dori');
@@ -160,9 +160,10 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
   urls.add(v.url);
   ids.add(v.url.match(/[?&]v=([\w-]{11})/)[1]);
 }
-verifier(enregistrements === 354, 'enregistrements vidéo : attendu 354, trouvé ' + enregistrements);
-verifier(ids.size === 312, 'identifiants YouTube : attendu 312, trouvé ' + ids.size);
-verifier(urls.size === 351, 'URL vidéo distinctes : attendu 351, trouvé ' + urls.size);
+// Le mv 36 perd sa vidéo 6Xib9Igafyc (retirée de YouTube, HTTP 404) → 353, 311, 350.
+verifier(enregistrements === 353, 'enregistrements vidéo : attendu 353, trouvé ' + enregistrements);
+verifier(ids.size === 311, 'identifiants YouTube : attendu 311, trouvé ' + ids.size);
+verifier(urls.size === 350, 'URL vidéo distinctes : attendu 350, trouvé ' + urls.size);
 // D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
 // 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
 // Paul Muller « techniques par attaques » : 46 vidéos dédiées ajoutées ; le mv 51
@@ -176,7 +177,11 @@ verifier(urls.size === 351, 'URL vidéo distinctes : attendu 351, trouvé ' + ur
 // qui ne portait que celle-là, devient sans vidéo → 7 et 2.
 verifier(compte((m) => m.videos.length === 0) === 7, 'mouvements sans vidéo : attendu 7, trouvé ' + compte((m) => m.videos.length === 0));
 verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 2, 'mouvements à vidéo générale seule : attendu 2, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
-verifier(compte((m) => m.description) === 73, 'descriptions de mouvements : attendu 73, trouvé ' + compte((m) => m.description));
+// Les mouvements n'ont plus de champ description ; les consignes de repérage
+// vivent sur les vidéos (mv 41, 44, 56 et 57 — le mv 36 a perdu sa vidéo
+// 6Xib9Igafyc, retirée de YouTube).
+const nbConsignes = donnees.mouvements.reduce((n, m) => n + m.videos.filter((v) => v.consigne).length, 0);
+verifier(nbConsignes === 4, 'consignes de repérage sur les vidéos : attendu 4, trouvé ' + nbConsignes);
 
 // Descriptions de mots-clés : 35 dans le JSON (les 2 attaques ajoutées depuis la
 // page Paul Muller, mae geri et niningake, portent une description) ; la source
@@ -198,4 +203,4 @@ if (erreurs.length > 0) {
   process.exit(1);
 }
 console.log('Validation réussie : schéma, intégrité référentielle et critères d\'acceptation conformes.');
-console.log('  202 mouvements, 354 enregistrements vidéo (312 identifiants, 351 URL), 7 sans vidéo, 2 à vidéo générale seule, 12 sans source identifiée.');
+console.log('  ' + donnees.mouvements.length + ' mouvements, ' + enregistrements + ' enregistrements vidéo (' + ids.size + ' identifiants, ' + urls.size + ' URL), ' + compte((m) => m.videos.length === 0) + ' sans vidéo, ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) + ' à vidéo générale seule, ' + sansSourceId + ' sans source identifiée.');

@@ -182,6 +182,14 @@ identifiants de la situation, de l'attaque et de la technique
 (`tachi-waza-ushiro-ryo-kata-dori-ikkyo`). Le libellé humain se construit depuis les noms des
 trois entités ; le titre hérité du site SPIP (`legacyTitle`) n'est jamais un libellé.
 
+## Vidéos
+
+**Consigne de repérage** : note attachée à une vidéo du référentiel ; elle indique
+quelle forme ou quelle technique la vidéo montre et où la situer dans la vidéo
+(début de la vidéo, deuxième forme, première d'une série…), pour guider le
+praticien qui révise par la vidéo. Portée par la vidéo et non par le mouvement :
+un mouvement peut porter plusieurs vidéos, chacune avec sa propre consigne.
+
 ## Révision
 
 **Révision ciblée** : session de révision restreinte à une sélection de mouvements,

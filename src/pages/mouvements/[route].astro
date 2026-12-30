@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import VideoFacade from '../../components/VideoFacade.astro';
-import Description from '../../components/Description.astro';
 import { data, entite, routeMouvement, titreMouvement, routeEntite, videosDe, idVideo } from '../../lib/ref';
 
 export function getStaticPaths() {
@@ -102,6 +101,7 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
               url={v.url}
               generique={v.generique}
               variante={v.variantes?.[0]}
+              consigne={v.consigne}
               titre={titre + (videos.length > 1 ? ' — vidéo ' + (i + 1) : '')}
             />
           ))}
@@ -113,13 +113,6 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
       Aucune vidéo pour ce mouvement. Il est listé dans
       <a href={base + 'reviser/#donnees-manquantes'} class="underline hover:text-roi">les données manquantes</a> de la révision.
     </p>
-  )}
-
-  {m.description && (
-    <section class="mb-8" aria-labelledby="description">
-      <h2 id="description" class="text-2xl font-bold mb-2">Description</h2>
-      <Description texte={m.description} />
-    </section>
   )}
 
   {autresLibelles && (

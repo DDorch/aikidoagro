@@ -207,6 +207,11 @@
           "type": "string",
           "minLength": 1
         },
+        "consigne": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Consigne de repérage : forme ou technique montrée dans la vidéo et sa localisation dans la vidéo (voir le GLOSSARY, section « Vidéos »)."
+        },
         "variantes": {
           "type": "array",
           "description": "Variantes explicitement nommées dans la source ; vide ou absente si la source ne les distingue pas.",
@@ -257,9 +262,6 @@
           "type": "array",
           "items": { "$ref": "#/$defs/identifiant" },
           "uniqueItems": true
-        },
-        "description": {
-          "type": "string"
         },
         "legacyIds": { "$ref": "#/$defs/legacyIds" },
         "legacyTitle": {
