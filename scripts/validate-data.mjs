@@ -146,12 +146,12 @@ verifier(m145?.nature === 'exercice', 'mouvement 145 (Shikko) : nature attendue 
 // --- 3. Critères d'acceptation (comptages) -----------------------------------
 
 const compte = (fn) => (donnees.mouvements ?? []).filter(fn).length;
-verifier(donnees.techniques.length === 21, 'techniques : attendu 21, trouvé ' + donnees.techniques.length);
-verifier(donnees.attaques.length === 17, 'attaques : attendu 17, trouvé ' + donnees.attaques.length);
+verifier(donnees.techniques.length === 23, 'techniques : attendu 23, trouvé ' + donnees.techniques.length);
+verifier(donnees.attaques.length === 19, 'attaques : attendu 19, trouvé ' + donnees.attaques.length);
 verifier(donnees.situations.length === 6, 'situations : attendu 6, trouvé ' + donnees.situations.length);
 verifier(donnees.progressions.length === 15, 'progressions : attendu 15, trouvé ' + donnees.progressions.length);
 verifier(donnees.sources.length === 21, 'sources : attendu 21, trouvé ' + donnees.sources.length);
-verifier(donnees.mouvements.length === 164, 'mouvements : attendu 164, trouvé ' + donnees.mouvements.length);
+verifier(donnees.mouvements.length === 202, 'mouvements : attendu 202, trouvé ' + donnees.mouvements.length);
 
 const enregistrements = donnees.mouvements.reduce((n, m) => n + m.videos.length, 0);
 const urls = new Set();
@@ -160,21 +160,31 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
   urls.add(v.url);
   ids.add(v.url.match(/[?&]v=([\w-]{11})/)[1]);
 }
-verifier(enregistrements === 273, 'enregistrements vidéo : attendu 273, trouvé ' + enregistrements);
-verifier(ids.size === 232, 'identifiants YouTube : attendu 232, trouvé ' + ids.size);
-verifier(urls.size === 271, 'URL vidéo distinctes : attendu 271, trouvé ' + urls.size);
+verifier(enregistrements === 354, 'enregistrements vidéo : attendu 354, trouvé ' + enregistrements);
+verifier(ids.size === 312, 'identifiants YouTube : attendu 312, trouvé ' + ids.size);
+verifier(urls.size === 351, 'URL vidéo distinctes : attendu 351, trouvé ' + urls.size);
 // D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
 // 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
+// Paul Muller « techniques par attaques » : 46 vidéos dédiées ajoutées ; le mv 51
+// reçoit sa première vidéo ; les mv 107, 110, 132, 136 et 139 passent de la vidéo
+// générale seule à une vidéo dédiée → 6 et 2.
+// Complément Paul Muller (questions 1 à 3 du référent) : 38 nouveaux mouvements
+// (ids 210 à 247, dont 1 jyuwaza niningake), 2 attaques (mae geri, niningake) et
+// 2 techniques (ashi barai, ushiro kiri otoshi) ; la vidéo 7Vj485enEm8 quitte le
+// mv 154 (c'est du ryote dori) ; 3 vidéos « uchi kaiten sankyo » sont déplacées
+// des mv 37, 121 et 90 vers les nouveaux mouvements uchi kaiten sankyo — le mv 37,
+// qui ne portait que celle-là, devient sans vidéo → 7 et 2.
 verifier(compte((m) => m.videos.length === 0) === 7, 'mouvements sans vidéo : attendu 7, trouvé ' + compte((m) => m.videos.length === 0));
-verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 7, 'mouvements à vidéo générale seule : attendu 7, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
+verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 2, 'mouvements à vidéo générale seule : attendu 2, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
 verifier(compte((m) => m.description) === 73, 'descriptions de mouvements : attendu 73, trouvé ' + compte((m) => m.description));
 
-// Descriptions de mots-clés : 33 dans le JSON ; la source Aïkido Clubs
-// Cheminots est réduite à son URL (fusion silencieuse de Patrice Reuschlé,
-// ticket #27) ; la note « Aucune référence » reste hors du modèle (rapport de
-// migration).
+// Descriptions de mots-clés : 35 dans le JSON (les 2 attaques ajoutées depuis la
+// page Paul Muller, mae geri et niningake, portent une description) ; la source
+// Aïkido Clubs Cheminots est réduite à son URL (fusion silencieuse de Patrice
+// Reuschlé, ticket #27) ; la note « Aucune référence » reste hors du modèle
+// (rapport de migration).
 const avecDescription = familles.reduce((n, f) => n + donnees[f].filter((e) => e.description).length, 0);
-verifier(avecDescription === 33, 'descriptions de mots-clés dans le JSON : attendu 33, trouvé ' + avecDescription);
+verifier(avecDescription === 35, 'descriptions de mots-clés dans le JSON : attendu 35, trouvé ' + avecDescription);
 for (const id of ['aikido-club-cheminots']) {
   const s = parId.get(id)?.entite;
   verifier(Boolean(s?.url) && !s?.description, 'source ' + id + ' : URL attendue, description omise');
@@ -188,4 +198,4 @@ if (erreurs.length > 0) {
   process.exit(1);
 }
 console.log('Validation réussie : schéma, intégrité référentielle et critères d\'acceptation conformes.');
-console.log('  164 mouvements, 273 enregistrements vidéo (232 identifiants, 271 URL), 7 sans vidéo, 7 à vidéo générale seule, 12 sans source identifiée.');
+console.log('  202 mouvements, 354 enregistrements vidéo (312 identifiants, 351 URL), 7 sans vidéo, 2 à vidéo générale seule, 12 sans source identifiée.');

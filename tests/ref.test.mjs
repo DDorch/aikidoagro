@@ -4,7 +4,7 @@
 // jamais été commité ; sa structure d'assertions (rendu des variantes, exemple
 // Kote gaeshi, OU/ET, flux de session) est reprise ici au niveau des helpers
 // purs, avec les chiffres recalculés sur le référentiel « source par vidéo »
-// (157 cibles, 7 exclus — les 149/8 du prototype datent d'avant).
+// (195 cibles, 7 exclus — les 149/8 du prototype datent d'avant).
 //
 // Exécution : `npm test` (node --test, aucune dépendance ajoutée).
 // Les assertions d'interface (panneaux, puces, session) arrivent avec #37–#39.
@@ -48,15 +48,15 @@ const mouvementsDe = (cleFamille, idEntite) => {
   return [];
 };
 
-test('référentiel courant : 164 mouvements, 157 avec vidéo, 21 sources', () => {
-  assert.equal(data.mouvements.length, 164);
-  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 157);
+test('référentiel courant : 202 mouvements, 195 avec vidéo, 21 sources', () => {
+  assert.equal(data.mouvements.length, 202);
+  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 195);
   assert.equal(data.sources.length, 21);
 });
 
-test('tout=1 : 157 cibles, 7 sans vidéo exclus', () => {
+test('tout=1 : 195 cibles, 7 sans vidéo exclus', () => {
   const { cibles, exclus } = selectionRevision(data, { tout: true });
-  assert.equal(cibles.length, 157);
+  assert.equal(cibles.length, 195);
   assert.equal(exclus, 7);
   assert.ok(cibles.every((m) => m.videos.length > 0));
 });
@@ -103,12 +103,15 @@ test('exemple du mainteneur : tech=kote-gaeshi&prog=ffaaa-3eme-kyu → 4 cartes'
   );
 });
 
-test('exemple du mainteneur (2026-12-29) : src=francois-pichereau&prog=ffaaa-5eme-kyu → 1 carte', () => {
+test('exemple du mainteneur (2026-12-29) : src=francois-pichereau&prog=ffaaa-5eme-kyu → 2 cartes', () => {
+  // 2 cartes depuis le rattachement des progressions FFAAA (PDF des grades) :
+  // mv 84 (aï hanmi katate dori, kote gaeshi) y est passé 5ème kyu d'après le
+  // PDF, et porte une vidéo Pichereau — il rejoint mv 146 dans cette sélection.
   const { cibles } = selectionRevision(data, {
     src: ['francois-pichereau'],
     prog: ['ffaaa-5eme-kyu'],
   });
-  assert.equal(cibles.length, 1);
+  assert.equal(cibles.length, 2);
   assert.ok(cibles[0].videos.some((v) => v.sourceId === 'francois-pichereau'));
 });
 
@@ -153,9 +156,11 @@ test('mouvement multi-progressions : retenu par chacune de ses progressions', ()
   }
 });
 
-test('les 16 mouvements sans progression ne sont jamais retenus par prog', () => {
+test('les 14 mouvements sans progression ne sont jamais retenus par prog', () => {
+  // 14 depuis le rattachement des progressions Strasbourg Université Club et
+  // FFAAA (PDF des grades) aux mouvements porteurs des vidéos Paul Muller.
   const sansProgression = data.mouvements.filter((m) => m.progressions.length === 0);
-  assert.equal(sansProgression.length, 16);
+  assert.equal(sansProgression.length, 14);
   for (const p of data.progressions) {
     const ids = new Set(selectionRevision(data, { prog: [p.id] }).cibles.map((m) => m.id));
     for (const m of sansProgression) assert.ok(!ids.has(m.id));
@@ -201,17 +206,17 @@ test('bouton des pages de sources : règle vidéo stricte', () => {
   }
 });
 
-test('bouton des pages d’entité : 65 pages au total (58 non-sources + 7 sources)', () => {
+test('bouton des pages d’entité : 69 pages au total (62 non-sources + 7 sources)', () => {
   let nonSources = 0;
   for (const cle of ['techniques', 'attaques', 'situations', 'progressions']) {
     for (const e of data[cle]) {
       if (listeRevisionnable(mouvementsDe(cle, e.id))) nonSources += 1;
     }
   }
-  assert.equal(nonSources, 58);
+  assert.equal(nonSources, 62);
   const sources = data.sources.filter((s) => sourceRevisionnable(data, s.id)).length;
   assert.equal(sources, 7);
-  assert.equal(nonSources + sources, 65);
+  assert.equal(nonSources + sources, 69);
   // Jo dori (situation sans mouvement lié) : pas de bouton.
   assert.equal(listeRevisionnable(mouvementsDe('situations', 'jo-dori')), false);
 });
@@ -278,11 +283,11 @@ test('libelleSelection : libellés canoniques dans l’ordre des dimensions', ()
 });
 
 test('nbMouvementsParValeur : effectif de tous les mouvements, non croisé', () => {
-  assert.equal(nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'), 15);
-  assert.equal(nbMouvementsParValeur(data, 'prog', 'ffaaa-3eme-kyu'), 21);
-  assert.equal(nbMouvementsParValeur(data, 'sit', 'tachi-waza'), 115);
-  assert.equal(nbMouvementsParValeur(data, 'att', 'shomen-uchi'), 27);
-  // Effectif ≠ file : Kote gaeshi porte 15 mouvements dont 14 avec vidéo —
+  assert.equal(nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'), 19);
+  assert.equal(nbMouvementsParValeur(data, 'prog', 'ffaaa-3eme-kyu'), 29);
+  assert.equal(nbMouvementsParValeur(data, 'sit', 'tachi-waza'), 153);
+  assert.equal(nbMouvementsParValeur(data, 'att', 'shomen-uchi'), 30);
+  // Effectif ≠ file : Kote gaeshi porte 19 mouvements dont 18 avec vidéo —
   // l'effectif ne croise ni la vidéo ni les autres filtres (variante A).
   assert.equal(
     nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'),

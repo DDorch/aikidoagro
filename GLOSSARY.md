@@ -45,7 +45,9 @@ travaillées avec sincérité, à une puissance compatible avec le niveau de tor
 plupart ressemble à des coupes d'épée ou de sabre (origine des techniques dans le
 combat armé). Les atemi du référentiel sont les *uchi* et *tsuki* ci-dessous ; les
 coups de pied (mae geri, mawashi geri) existent dans les arts martiaux voisins mais
-ne font pas partie des attaques du référentiel du club.
+ne font pas partie des attaques du référentiel du club. Exception, à la demande du
+club : l'attaque « Mae geri » (irimi nage ura et ashi barai, vidéos de la page
+« Techniques par attaques » de Paul Muller).
 
 **Yokomen uchi** (横面打ち) : frappe de biais sur la tempe avec le tranchant de la
 main, toute l'allonge du bras déployée (la tempe gauche frappée avec le bras droit et
@@ -169,6 +171,16 @@ en vis-à-vis agenouillés.
 
 **Hanmi handachi waza** : techniques débutant depuis la posture *hanmi handachi* —
 position d'ouverture un côté devant, l'une des six situations du référentiel.
+
+## Mouvement
+
+Un mouvement est une combinaison situation × attaque × technique (ADR 0001), une pratique
+libre (`jywaza`) ou un exercice ; il porte les vidéos, les progressions et les sources.
+
+Chaque mouvement est identifié par ses dimensions : l'identifiant est la concaténation des
+identifiants de la situation, de l'attaque et de la technique
+(`tachi-waza-ushiro-ryo-kata-dori-ikkyo`). Le libellé humain se construit depuis les noms des
+trois entités ; le titre hérité du site SPIP (`legacyTitle`) n'est jamais un libellé.
 
 ## Révision
 

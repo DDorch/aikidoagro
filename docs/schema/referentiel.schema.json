@@ -265,6 +265,10 @@
         "legacyTitle": {
           "type": "string",
           "minLength": 1
+        },
+        "mediaApprouvee": {
+          "type": "boolean",
+          "description": "Indique si les médias du mouvement sont approuvés."
         }
       }
     }
