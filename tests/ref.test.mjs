@@ -103,15 +103,15 @@ test('exemple du mainteneur : tech=kote-gaeshi&prog=ffaaa-3eme-kyu → 4 cartes'
   );
 });
 
-test('exemple du mainteneur (2026-12-29) : src=francois-pichereau&prog=ffaaa-5eme-kyu → 2 cartes', () => {
-  // 2 cartes depuis le rattachement des progressions FFAAA (PDF des grades) :
-  // mv 84 (aï hanmi katate dori, kote gaeshi) y est passé 5ème kyu d'après le
-  // PDF, et porte une vidéo Pichereau — il rejoint mv 146 dans cette sélection.
+test('exemple du mainteneur (2026-12-29) : src=francois-pichereau&prog=ffaaa-5eme-kyu → 1 carte', () => {
+  // mv 84 (aï hanmi katate dori, kote gaeshi) avait été passé 5ème kyu d'après
+  // le PDF des grades ; le guide du débutant FFAAA (source plus fiable) le
+  // place 4ème kyu — il quitte cette sélection, mv 146 reste la seule carte.
   const { cibles } = selectionRevision(data, {
     src: ['francois-pichereau'],
     prog: ['ffaaa-5eme-kyu'],
   });
-  assert.equal(cibles.length, 2);
+  assert.equal(cibles.length, 1);
   assert.ok(cibles[0].videos.some((v) => v.sourceId === 'francois-pichereau'));
 });
 
@@ -156,11 +156,12 @@ test('mouvement multi-progressions : retenu par chacune de ses progressions', ()
   }
 });
 
-test('les 14 mouvements sans progression ne sont jamais retenus par prog', () => {
-  // 14 depuis le rattachement des progressions Strasbourg Université Club et
-  // FFAAA (PDF des grades) aux mouvements porteurs des vidéos Paul Muller.
+test('les 11 mouvements sans progression ne sont jamais retenus par prog', () => {
+  // 11 depuis la correction des grades FFAAA d'après le guide du débutant
+  // (mv 195, 201, 203 rattaches ffaaa-3eme-kyu ; avant : 14 après le
+  // rattachement Strasbourg Université Club et PDF des grades).
   const sansProgression = data.mouvements.filter((m) => m.progressions.length === 0);
-  assert.equal(sansProgression.length, 14);
+  assert.equal(sansProgression.length, 11);
   for (const p of data.progressions) {
     const ids = new Set(selectionRevision(data, { prog: [p.id] }).cibles.map((m) => m.id));
     for (const m of sansProgression) assert.ok(!ids.has(m.id));
@@ -284,7 +285,7 @@ test('libelleSelection : libellés canoniques dans l’ordre des dimensions', ()
 
 test('nbMouvementsParValeur : effectif de tous les mouvements, non croisé', () => {
   assert.equal(nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'), 19);
-  assert.equal(nbMouvementsParValeur(data, 'prog', 'ffaaa-3eme-kyu'), 29);
+  assert.equal(nbMouvementsParValeur(data, 'prog', 'ffaaa-3eme-kyu'), 31);
   assert.equal(nbMouvementsParValeur(data, 'sit', 'tachi-waza'), 153);
   assert.equal(nbMouvementsParValeur(data, 'att', 'shomen-uchi'), 30);
   // Effectif ≠ file : Kote gaeshi porte 19 mouvements dont 18 avec vidéo —

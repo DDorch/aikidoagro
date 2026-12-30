@@ -2956,7 +2956,7 @@
     }
    ],
    "progressions": [
-    "ffaaa-5eme-kyu",
+    "ffaaa-4eme-kyu",
     "strasbourg-universite-club-6eme-kyu"
    ],
    "sources": [
@@ -4405,8 +4405,7 @@
    "progressions": [
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
-    "ffaaa-3eme-kyu",
-    "ffaaa-5eme-kyu",
+    "ffaaa-4eme-kyu",
     "strasbourg-universite-club-5eme-kyu"
    ],
    "sources": [
@@ -5538,7 +5537,8 @@
     }
    ],
    "progressions": [
-    "ffaaa-csdge-exemple-examen-nidan"
+    "ffaaa-csdge-exemple-examen-nidan",
+    "ffaaa-2eme-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5745,7 +5745,9 @@
      "sourceId": "francois-pichereau"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "ffaaa-3eme-kyu"
+   ],
    "sources": [
     "francois-pichereau"
    ],
@@ -5904,7 +5906,9 @@
      "sourceId": "paul-muller"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "ffaaa-3eme-kyu"
+   ],
    "sources": [
     "paul-muller",
     "francois-pichereau"
@@ -5958,7 +5962,9 @@
      "sourceId": "paul-muller"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "ffaaa-3eme-kyu"
+   ],
    "sources": [
     "aikido-club-cheminots"
    ],
