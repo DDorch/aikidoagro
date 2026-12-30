@@ -59,11 +59,17 @@ describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () 
     expect(
       w.findAll('button').some((b) => b.text().startsWith('Réviser les')),
     ).toBe(true);
+    // La ligne de file ne parle plus de la file quotidienne (revue 2026-12-30) :
+    // masquée en mode ciblé avant lancement.
+    expect(w.text()).not.toContain('file quotidienne');
   });
 
   it('(b) arrivée depuis une page de liste : filtre en mode replié, dépliable', async () => {
     const w = await monter('/aikidoagro/reviser/?prog=ffaaa-5eme-kyu');
     expect(w.text()).toContain('Révision ciblée —');
+    // La ligne de file ne parle pas de la file quotidienne avant lancement
+    // (revue du mainteneur, 2026-12-30) : elle est masquée en mode ciblé.
+    expect(w.text()).not.toContain('file quotidienne');
     const bouton = w.find('button[aria-expanded]');
     expect(bouton.text()).toContain('Modifier les filtres');
     // Replié à l'arrivée (exigence du mainteneur, 2026-12-30 bis).
@@ -90,6 +96,9 @@ describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () 
     await flushPromises();
     // Session démarrée : la carte du mouvement est affichée…
     expect(w.text()).toContain('Kote gaeshi');
+    // …la ligne de file contextualise la session ciblée (4 cartes dans la
+    // sélection, revue du mainteneur 2026-12-30)…
+    expect(w.text()).toMatch(/4 cartes restantes dans la session ciblée/);
     // …et le bloc filtre s'est replié au lancement.
     expect(bouton.attributes('aria-expanded')).toBe('false');
     // Rouvrir le bloc pendant la session : retour à la barre, sélection gardée.
@@ -103,6 +112,8 @@ describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () 
   it('régression : la file quotidienne reste affichée sur /reviser/ nu', async () => {
     const w = await monter('/aikidoagro/reviser/');
     expect(w.text()).toMatch(/À réviser \(\d+\)/);
+    // La ligne de file parle de la file quotidienne en mode quotidien.
+    expect(w.text()).toMatch(/\d+ cartes? à réviser dans la file quotidienne/);
     // Pas de bandeau de révision ciblée sans paramètre de sélection.
     expect(w.text()).not.toContain('Révision ciblée —');
   });

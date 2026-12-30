@@ -592,9 +592,21 @@ async function surImport(event) {
         </div>
       </div>
 
-      <p class="mb-4 text-sm text-encre-doux" aria-live="polite">
+      <!-- Ligne consciente du mode (revue du mainteneur, 2026-12-30) : elle
+           affichait le reste de la file quotidienne y compris en mode ciblé
+           avant lancement (« 156 cartes à réviser dans la file » sous le
+           bandeau de la sélection) — confusion entre les deux files. Masquée
+           en mode ciblé avant lancement (le bandeau dit déjà tout), « restantes
+           dans la session ciblée » pendant une session ciblée, « file
+           quotidienne » en mode quotidien. -->
+      <p
+        v-if="sessionFinie || !modeCible || sessionLancee"
+        class="mb-4 text-sm text-encre-doux"
+        aria-live="polite"
+      >
         <template v-if="sessionFinie">Session terminée.</template>
-        <template v-else>{{ restantes }} carte{{ restantes > 1 ? 's' : '' }} à réviser dans la file.</template>
+        <template v-else-if="modeCible">{{ restantes }} carte{{ restantes > 1 ? 's' : '' }} restante{{ restantes > 1 ? 's' : '' }} dans la session ciblée.</template>
+        <template v-else>{{ restantes }} carte{{ restantes > 1 ? 's' : '' }} à réviser dans la file quotidienne.</template>
       </p>
 
       <section v-if="sessionFinie && modeCible" aria-labelledby="titre-session-cible" class="mb-6">
