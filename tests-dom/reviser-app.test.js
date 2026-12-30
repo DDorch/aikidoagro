@@ -10,6 +10,7 @@ import 'fake-indexeddb/auto';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import ReviserApp from '../src/components/reviser/ReviserApp.vue';
+import { data, titreMouvement, selectionRevision } from '../src/lib/ref.js';
 
 let wrapper = null;
 
@@ -107,6 +108,29 @@ describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () 
     expect(
       w.findAll('button').some((b) => b.text().startsWith('Réviser les')),
     ).toBe(true);
+  });
+
+  it("(e) arrivée ciblée : session active dès l'arrivée, carte proposée dans la sélection", async () => {
+    // Symptôme rapporté (revue du mainteneur, 2026-12-30) : à l'arrivée sur
+    // ?prog=ffaaa-5eme-kyu, le mouvement proposé ne correspondait pas au
+    // filtre (file quotidienne affichée sous le bandeau de la sélection).
+    // Attendu : la session ciblée est active dès l'arrivée.
+    const w = await monter('/aikidoagro/reviser/?prog=ffaaa-5eme-kyu');
+    const { cibles } = selectionRevision(data, { prog: ['ffaaa-5eme-kyu'] });
+    const titresAttendus = new Set(cibles.map(titreMouvement));
+    // La ligne de file contextualise la session (elle est active) :
+    const n = cibles.length;
+    expect(w.text()).toContain(
+      n > 1
+        ? `${n} cartes restantes dans la session ciblée.`
+        : '1 carte restante dans la session ciblée.',
+    );
+    // La carte proposée appartient à la sélection…
+    const titreCarte = w.find('p.text-2xl').text();
+    expect(titresAttendus.has(titreCarte), `carte « ${titreCarte} »`).toBe(true);
+    // …et le bloc filtre est replié (le bandeau dit déjà tout).
+    const bouton = w.find('button[aria-expanded]');
+    expect(bouton.attributes('aria-expanded')).toBe('false');
   });
 
   it('régression : la file quotidienne reste affichée sur /reviser/ nu', async () => {

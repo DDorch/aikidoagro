@@ -273,9 +273,11 @@ async function rechargerStockage() {
 
 function construireFile() {
   const maintenant = new Date();
-  if (modeCible.value && sessionLancee.value) {
-    // File ciblée en cours (ou import en mode ciblé) : la sélection, quelle
-    // que soit l'échéance.
+  if (modeCible.value) {
+    // Mode ciblé : la file est toujours celle de la sélection — à l'arrivée
+    // (session démarrée dès l'arrivée, décision Q3 amendée le 2026-12-30)
+    // comme pendant l'édition des filtres : le mouvement proposé doit
+    // correspondre au filtre.
     file.value = fileCible.value;
   } else {
     const sources = carteUnique.value ? [carteParId.get(carteUnique.value)] : toutesCartes;
@@ -336,7 +338,13 @@ onMounted(async () => {
   }
   const lue = lireSelection(data, new URLSearchParams(window.location.search));
   if (lue.carte) carteUnique.value = lue.carte;
-  else if (lue.filtres) filtres.value = lue.filtres;
+  else if (lue.filtres) {
+    filtres.value = lue.filtres;
+    // Décision Q3 amendée (revue du mainteneur, 2026-12-30) : la session
+    // ciblée démarre dès l'arrivée — la première carte de la sélection est
+    // affichée immédiatement, le mouvement proposé correspond au filtre.
+    sessionLancee.value = true;
+  }
   construireFile();
   pret.value = true;
   if (window.location.hash === '#donnees-manquantes') onglet.value = 'donnees-manquantes';
