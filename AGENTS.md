@@ -11,3 +11,10 @@ Default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-f
 ### Domain docs
 
 Single-context: root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`.
+
+### Change reports
+
+In every work report, include links to the affected pages — mouvement,
+progression, and entity pages — under the deployed base URL
+`https://ddorch.github.io/aikidoagro/`, plus links to the sources used
+(source site pages, attached documents). Don't wait to be asked.
