@@ -1,11 +1,11 @@
 // Boucle de retour DOM pour les symptômes rapportés par le mainteneur sur la
-// page /reviser/ (revue du conteneur #35, 2026-12-30) :
-//   (a) /reviser/ nu ne contient aucun bloc de filtres — le mainteneur veut un
-//       bloc replié pour pouvoir filtrer depuis cette page ;
-//   (b) l'arrivée depuis une page de liste affiche les filtres dépliés (et
-//       aucun bouton replier) — corrigé dans 03fe7ae, vérifié ici ;
-//   (c) le bouton « Réviser les N mouvements » est supposé « ne rien faire »
-//       — vérifié ici qu'il démarre bien la session.
+// page /reviser/ (revue du conteneur #35, 2026-12-30 et 2026-12-30 bis) :
+//   (a) /reviser/ nu doit contenir un bloc « Filtrer la révision » replié,
+//       avec un bouton fold/unfold classique ;
+//   (b) l'arrivée depuis une page de liste (?prog=…) doit faire apparaître le
+//       filtre en mode replié, dépliable par le même bouton ;
+//   (c) le bouton « Réviser les N mouvements » démarre la session, le bloc se
+//       replie au lancement et se rouvre pendant la session.
 import 'fake-indexeddb/auto';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
@@ -36,22 +36,23 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-describe('page /reviser/ — symptômes du mainteneur (2026-12-30)', () => {
-  it('(a) /reviser/ nu : un bloc de filtres replié doit être présent', async () => {
+describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () => {
+  it('(a) /reviser/ nu : bloc « Filtrer la révision » replié, bouton fold/unfold', async () => {
     const w = await monter('/aikidoagro/reviser/');
     // L'onglet « À réviser » est bien là…
     expect(w.text()).toContain('À réviser');
-    // …le bloc « Filtrer la révision » existe (correction demandée le
-    // 2026-12-30) et arrive replié.
-    const bloc = w.find('details');
-    expect(bloc.exists(), 'bloc « Filtrer la révision » présent').toBe(true);
-    expect(bloc.text()).toContain('Filtrer la révision');
-    expect(bloc.attributes('open')).toBeUndefined();
-    // Cocher une valeur fait passer la page en mode ciblé : bandeau et
-    // bouton de lancement apparaissent.
-    await bloc.find('summary').trigger('click');
+    // …le bloc existe, replié à l'arrivée, avec un bouton classique.
+    const bouton = w.find('button[aria-expanded]');
+    expect(bouton.exists(), 'bouton fold/unfold présent').toBe(true);
+    expect(bouton.text()).toContain('Filtrer la révision');
+    expect(bouton.attributes('aria-expanded')).toBe('false');
+    // Déplier : les cases à cocher apparaissent ; le bouton dit « Replier ».
+    await bouton.trigger('click');
+    expect(bouton.attributes('aria-expanded')).toBe('true');
+    expect(bouton.text()).toContain('Replier les filtres');
     const cases = w.findAll('input[type="checkbox"]');
     expect(cases.length).toBeGreaterThan(0);
+    // Cocher une valeur bascule la page en mode ciblé.
     await cases[0].setValue(true);
     await flushPromises();
     expect(w.text()).toContain('Révision ciblée —');
@@ -60,22 +61,27 @@ describe('page /reviser/ — symptômes du mainteneur (2026-12-30)', () => {
     ).toBe(true);
   });
 
-  it('(b) arrivée depuis une page de liste : panneaux minimisés', async () => {
-    const w = await monter('/aikidoagro/reviser/?prog=ffaaa-4eme-kyu');
+  it('(b) arrivée depuis une page de liste : filtre en mode replié, dépliable', async () => {
+    const w = await monter('/aikidoagro/reviser/?prog=ffaaa-5eme-kyu');
     expect(w.text()).toContain('Révision ciblée —');
-    const panneaux = w.findAll('details');
-    expect(panneaux.length).toBe(5);
-    // Aucun panneau déplié à l'arrivée (correctif 03fe7ae).
-    for (const p of panneaux) {
+    const bouton = w.find('button[aria-expanded]');
+    expect(bouton.text()).toContain('Modifier les filtres');
+    // Replié à l'arrivée (exigence du mainteneur, 2026-12-30 bis).
+    expect(bouton.attributes('aria-expanded')).toBe('false');
+    await bouton.trigger('click');
+    expect(bouton.attributes('aria-expanded')).toBe('true');
+    expect(bouton.text()).toContain('Replier les filtres');
+    // Les panneaux internes (panneaux par dimension) restent minimisés.
+    for (const p of w.findAll('details')) {
       expect(p.attributes('open')).toBeUndefined();
     }
-    // Le repli se fait par le titre du panneau (élément <summary> natif).
-    expect(w.find('summary').text()).toContain('Progressions');
   });
 
-  it('(c) le bouton « Réviser les N mouvements » démarre bien la session', async () => {
+  it('(c) lancement : session démarrée, bloc replié, réouverture pendant la session', async () => {
     // Exemple de la spec : Kote gaeshi en FFAAA 3ème Kyu → 4 mouvements.
     const w = await monter('/aikidoagro/reviser/?tech=kote-gaeshi&prog=ffaaa-3eme-kyu');
+    const bouton = w.find('button[aria-expanded]');
+    await bouton.trigger('click'); // déplier le bloc
     const lancement = w
       .findAll('button')
       .find((b) => b.text().startsWith('Réviser les'));
@@ -84,8 +90,14 @@ describe('page /reviser/ — symptômes du mainteneur (2026-12-30)', () => {
     await flushPromises();
     // Session démarrée : la carte du mouvement est affichée…
     expect(w.text()).toContain('Kote gaeshi');
-    // …et le lien « Modifier les filtres » remplace le bouton.
-    expect(w.text()).toContain('Modifier les filtres');
+    // …et le bloc filtre s'est replié au lancement.
+    expect(bouton.attributes('aria-expanded')).toBe('false');
+    // Rouvrir le bloc pendant la session : retour à la barre, sélection gardée.
+    await bouton.trigger('click');
+    expect(bouton.attributes('aria-expanded')).toBe('true');
+    expect(
+      w.findAll('button').some((b) => b.text().startsWith('Réviser les')),
+    ).toBe(true);
   });
 
   it('régression : la file quotidienne reste affichée sur /reviser/ nu', async () => {

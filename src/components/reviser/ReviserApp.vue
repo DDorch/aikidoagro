@@ -162,6 +162,22 @@ const panneaux = computed(() => {
 // l'ajuster.
 const panneauxOuverts = ref({});
 
+// Bloc filtre replié/déplié (revue du mainteneur, 2026-12-30) : un bouton
+// classique (chevron + aria-expanded) replie et déplie le bloc entier — sans
+// lui, la seule façon de replier le bloc était de lancer la session. Partagé
+// entre la barre ciblée et le bloc quotidien « Filtrer la révision » ; replié
+// à l'arrivée dans les deux modes.
+const filtresOuverts = ref(false);
+
+function basculerBarre() {
+  filtresOuverts.value = !filtresOuverts.value;
+  // Ouvrir le bloc pendant une session ramène à la barre en gardant la
+  // sélection courante (ancienne fonction du lien « Modifier les filtres »).
+  if (filtresOuverts.value && sessionLancee.value) {
+    sessionLancee.value = false;
+  }
+}
+
 const puces = computed(() => {
   if (!filtres.value) return [];
   const puces = [];
@@ -230,12 +246,6 @@ function effacerTout() {
   construireFile();
 }
 
-function modifierLesFiltres() {
-  // Lien « Modifier les filtres » pendant une session : revient à la barre en
-  // gardant la sélection courante.
-  sessionLancee.value = false;
-}
-
 function estCoche(cle, valeur) {
   return !!filtres.value?.[cle]?.includes(valeur);
 }
@@ -292,6 +302,9 @@ function lancerSession() {
   revelee.value = false;
   sessionFinie.value = false;
   sessionLancee.value = true;
+  // Le bloc filtre se replie au lancement : la session a commencé, la barre
+  // redevient un repli classique (revue du mainteneur, 2026-12-30).
+  filtresOuverts.value = false;
   reprises.value = 0;
 }
 
@@ -467,6 +480,22 @@ async function surImport(event) {
           >.
         </p>
 
+        <!-- Replier/déplier le bloc filtre (revue du mainteneur, 2026-12-30) :
+             bouton classique — chevron + aria-expanded. Le bloc arrive replié
+             en mode ciblé ; l'ouvrir pendant une session ramène à la barre en
+             gardant la sélection courante. -->
+        <button
+          v-if="!sessionFinie"
+          type="button"
+          class="mt-3 inline-flex items-center gap-1 text-sm font-medium underline hover:text-roi"
+          :aria-expanded="filtresOuverts"
+          @click="basculerBarre"
+        >
+          <span aria-hidden="true">{{ filtresOuverts ? '▾' : '▸' }}</span>
+          {{ filtresOuverts ? 'Replier les filtres' : 'Modifier les filtres' }}
+        </button>
+
+        <div v-show="filtresOuverts">
         <template v-if="!sessionLancee && !sessionFinie">
           <!-- Filtres actifs : une puce par valeur + « Effacer tout » ; sans
                filtre (tout=1), le message « Aucun filtre… ». -->
@@ -526,25 +555,30 @@ async function surImport(event) {
             }}
           </p>
         </template>
-
-        <button
-          v-else-if="sessionLancee"
-          class="mt-3 text-sm underline hover:text-roi"
-          @click="modifierLesFiltres"
-        >
-          Modifier les filtres
-        </button>
+        </div>
       </section>
 
-      <!-- Mode quotidien : bloc « Filtrer la révision » replié (revue du
-           mainteneur, 2026-12-30) — permet de construire une sélection depuis
-           cette page sans passer par une page de liste. Cocher une valeur fait
-           passer la page en mode ciblé (bandeau + bouton de lancement) ;
-           tout décocher y ramène. -->
-      <details v-if="!modeCible" class="mb-4 bg-white border border-bordure rounded-md">
-        <summary class="px-3 py-2 cursor-pointer font-medium">Filtrer la révision</summary>
-        <div class="px-3 pb-3">
-          <p class="text-sm text-encre-doux mt-2 mb-1">
+      <!-- Mode quotidien : bloc « Filtrer la révision » (revue du mainteneur,
+           2026-12-30) — replié/déplié par un bouton classique, comme la barre
+           ciblée ; permet de construire une sélection depuis cette page sans
+           passer par une page de liste. Cocher une valeur fait passer la page
+           en mode ciblé (bandeau + bouton de lancement) ; tout décocher y
+           ramène. -->
+      <div v-if="!modeCible" class="mb-4">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-2 bg-white border border-bordure rounded-md font-medium hover:border-roi"
+          :aria-expanded="filtresOuverts"
+          @click="basculerBarre"
+        >
+          <span aria-hidden="true">{{ filtresOuverts ? '▾' : '▸' }}</span>
+          {{ filtresOuverts ? 'Replier les filtres' : 'Filtrer la révision' }}
+        </button>
+        <div
+          v-show="filtresOuverts"
+          class="mt-2 p-3 bg-white border border-bordure rounded-md"
+        >
+          <p class="text-sm text-encre-doux mb-1">
             Cochez des valeurs pour former une sélection ; le lancement de la session
             ciblée apparaîtra dans le bandeau.
           </p>
@@ -556,7 +590,7 @@ async function surImport(event) {
             @change="surChangement"
           />
         </div>
-      </details>
+      </div>
 
       <p class="mb-4 text-sm text-encre-doux" aria-live="polite">
         <template v-if="sessionFinie">Session terminée.</template>
