@@ -32,8 +32,16 @@ const labelAria = computed(
 
 <template>
   <figure class="my-3">
-    <div v-if="!charge" class="video-facade bg-encre rounded-lg">
+    <!-- L'iframe est ENFANT de .video-facade : le CSS global.css
+         (.video-facade iframe { width: 100%; aspect-ratio: 16/9 }) la
+         dimensionne en pleine largeur. Frère du conteneur, elle rendait
+         300×150 par défaut (« toute petite », #41). La version Astro du site
+         (VideoFacade.astro) obtient le même DOM rendu — iframe à l'intérieur
+         de .video-facade — mais par injection du script global ; ici la façade
+         Vue rend l'iframe directement (pas de script global dans l'île). -->
+    <div class="video-facade bg-encre rounded-lg">
       <a
+        v-if="!charge"
         :href="lienYoutube"
         target="_blank"
         rel="noopener noreferrer"
@@ -44,14 +52,14 @@ const labelAria = computed(
         <span aria-hidden="true" class="text-3xl">▶</span>
         <span>Voir la vidéo</span>
       </a>
+      <iframe
+        v-else
+        :src="embed"
+        :title="'Vidéo YouTube — ' + titre"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
     </div>
-    <iframe
-      v-else
-      :src="embed"
-      :title="'Vidéo YouTube — ' + titre"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-    ></iframe>
     <figcaption class="mt-2 flex flex-wrap gap-2 text-sm text-encre-doux items-center">
       <span v-if="reference" class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">
         Vidéo de référence

@@ -18,7 +18,9 @@ async function monter(url) {
   window.history.replaceState({}, '', url);
   wrapper = mount(ReviserApp, {
     attachTo: document.body,
-    global: { stubs: { VideoFacade: true } },
+    // VideoFacade n'est pas stubbé : la façade ne charge rien avant le clic
+    // (pas de réseau en test), et le test (f) vérifie la structure réelle de
+    // l'iframe (enfant de .video-facade — non-régression #41).
   });
   // L'île charge son état (IndexedDB) avant de rendre la barre : on attend la
   // fin du chargement plutôt que de deviner un nombre de ticks.
@@ -131,6 +133,22 @@ describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () 
     // …et le bloc filtre est replié (le bandeau dit déjà tout).
     const bouton = w.find('button[aria-expanded]');
     expect(bouton.attributes('aria-expanded')).toBe('false');
+  });
+
+  it("(f) lecteur vidéo chargé : l'iframe est DANS .video-facade (le CSS .video-facade iframe le dimensionne)", async () => {
+    // Non-régression #41 : l'iframe était frère du conteneur .video-facade —
+    // le sélecteur CSS ne matchait jamais → iframe nu 300×150 (« toute
+    // petite »). Attendu : l'iframe chargé est un enfant de .video-facade.
+    const w = await monter('/aikidoagro/reviser/');
+    const reveler = w.findAll('button').find((b) => b.text() === 'Révéler');
+    expect(reveler, 'bouton Révéler').toBeTruthy();
+    await reveler.trigger('click');
+    await flushPromises();
+    const appel = w.find('.video-appel');
+    expect(appel.exists(), 'facade « Voir la vidéo »').toBe(true);
+    await appel.trigger('click');
+    await flushPromises();
+    expect(w.find('.video-facade iframe').exists()).toBe(true);
   });
 
   it('régression : la file quotidienne reste affichée sur /reviser/ nu', async () => {
