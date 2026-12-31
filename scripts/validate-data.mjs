@@ -146,12 +146,12 @@ verifier(m145?.nature === 'exercice', 'mouvement 145 (Shikko) : nature attendue 
 // --- 3. Critères d'acceptation (comptages) -----------------------------------
 
 const compte = (fn) => (donnees.mouvements ?? []).filter(fn).length;
-verifier(donnees.techniques.length === 23, 'techniques : attendu 23, trouvé ' + donnees.techniques.length);
-verifier(donnees.attaques.length === 19, 'attaques : attendu 19, trouvé ' + donnees.attaques.length);
+verifier(donnees.techniques.length === 26, 'techniques : attendu 26, trouvé ' + donnees.techniques.length);
+verifier(donnees.attaques.length === 21, 'attaques : attendu 21, trouvé ' + donnees.attaques.length);
 verifier(donnees.situations.length === 6, 'situations : attendu 6, trouvé ' + donnees.situations.length);
 verifier(donnees.progressions.length === 21, 'progressions : attendu 21, trouvé ' + donnees.progressions.length);
 verifier(donnees.sources.length === 21, 'sources : attendu 21, trouvé ' + donnees.sources.length);
-verifier(donnees.mouvements.length === 262, 'mouvements : attendu 262, trouvé ' + donnees.mouvements.length);
+verifier(donnees.mouvements.length === 267, 'mouvements : attendu 267, trouvé ' + donnees.mouvements.length);
 
 const enregistrements = donnees.mouvements.reduce((n, m) => n + m.videos.length, 0);
 const urls = new Set();
@@ -170,9 +170,12 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
 // Audit chaîne Pichereau, lot 2 : 60 nouveaux mouvements (ids 248 à 307) créés
 // pour les combinaisons jusqu'ici absentes, chacun avec sa vidéo dédiée → 520,
 // 478, 517.
-verifier(enregistrements === 520, 'enregistrements vidéo : attendu 520, trouvé ' + enregistrements);
-verifier(ids.size === 478, 'identifiants YouTube : attendu 478, trouvé ' + ids.size);
-verifier(urls.size === 517, 'URL vidéo distinctes : attendu 517, trouvé ' + urls.size);
+// Audit chaîne Pichereau, lot 3 : 3 techniques (kubi-nage, uki-otoshi,
+// ude-garami) et 2 attaques (ushiro-hage-ijime, sode-dori) créées, avec leurs
+// 5 mouvements (ids 308 à 312) → 525, 483, 522.
+verifier(enregistrements === 525, 'enregistrements vidéo : attendu 525, trouvé ' + enregistrements);
+verifier(ids.size === 483, 'identifiants YouTube : attendu 483, trouvé ' + ids.size);
+verifier(urls.size === 522, 'URL vidéo distinctes : attendu 522, trouvé ' + urls.size);
 // D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
 // 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
 // Paul Muller « techniques par attaques » : 46 vidéos dédiées ajoutées ; le mv 51
@@ -202,9 +205,11 @@ verifier(nbConsignes === 4, 'consignes de repérage sur les vidéos : attendu 4,
 // (site Paul Muller) et l'origine de la section d'aïkido du club ; la source
 // Aïkido Clubs Cheminots est réduite à son URL (fusion silencieuse de Patrice
 // Reuschlé, ticket #27) ; la note « Aucune référence » reste hors du modèle
-// (rapport de migration).
+// (rapport de migration). Lot 3 Pichereau : la nouvelle attaque
+// ushiro-hage-ijime porte sa description (encerclement du corps au niveau des
+// coudes) → 48.
 const avecDescription = familles.reduce((n, f) => n + donnees[f].filter((e) => e.description).length, 0);
-verifier(avecDescription === 47, 'descriptions de mots-clés dans le JSON : attendu 47, trouvé ' + avecDescription);
+verifier(avecDescription === 48, 'descriptions de mots-clés dans le JSON : attendu 48, trouvé ' + avecDescription);
 for (const id of ['aikido-club-cheminots']) {
   const s = parId.get(id)?.entite;
   verifier(Boolean(s?.url) && !s?.description, 'source ' + id + ' : URL attendue, description omise');

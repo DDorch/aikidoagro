@@ -169,6 +169,18 @@
   {
    "id": "ushiro-kiri-otoshi",
    "nom": "Ushiro kiri otoshi"
+  },
+  {
+   "id": "kubi-nage",
+   "nom": "Kubi nage"
+  },
+  {
+   "id": "uki-otoshi",
+   "nom": "Uki otoshi"
+  },
+  {
+   "id": "ude-garami",
+   "nom": "Ude garami"
   }
  ],
  "attaques": [
@@ -326,6 +338,15 @@
    "id": "niningake",
    "nom": "Niningake",
    "description": "Randori contre deux adversaires."
+  },
+  {
+   "id": "ushiro-hage-ijime",
+   "nom": "Ushiro hage ijime",
+   "description": "Encerclement du corps au niveau des coudes."
+  },
+  {
+   "id": "sode-dori",
+   "nom": "Sode dori"
   }
  ],
  "situations": [
@@ -8910,6 +8931,106 @@
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=RPryQjo1sCI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "308",
+   "slug": "tachi-waza-yokomen-uchi-kubi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "kubi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ePfGjYQ8P2Q",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "309",
+   "slug": "tachi-waza-katate-dori-gyaku-hanmi-uki-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-dori-gyaku-hanmi",
+   "techniqueId": "uki-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=xjNctJ-XY7A",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "310",
+   "slug": "tachi-waza-katate-dori-gyaku-hanmi-ude-garami",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-dori-gyaku-hanmi",
+   "techniqueId": "ude-garami",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=BonMjaHqay4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "311",
+   "slug": "tachi-waza-ushiro-hage-ijime-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-hage-ijime",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=0Wa80MMFtbs",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "312",
+   "slug": "tachi-waza-sode-dori-sokumen-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "sode-dori",
+   "techniqueId": "sokumen-irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=7kTgS4g0BMc",
      "generique": false,
      "sourceId": "francois-pichereau"
     }
