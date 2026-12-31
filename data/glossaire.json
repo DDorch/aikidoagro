@@ -2,7 +2,123 @@
   "meta": {
     "version": 1,
     "maj": "2026-12-31",
-    "corpus": "16 documents (15 PDF + Hombu dojo.txt)"
+    "corpus": "16 documents (15 PDF + Hombu dojo.txt)",
+    "sources": {
+      "aikido-student-manual_aikido association of America.pdf": {
+        "code": "AAA",
+        "titre": "Aikido Student Manual",
+        "organisation": "Aikido Association of America",
+        "langue": "en",
+        "note": "code historique du corpus : AIS"
+      },
+      "aikido-ffaaa-guide-debutant.pdf": {
+        "code": "FFFAAA",
+        "titre": "Guide du débutant",
+        "organisation": "Fédération française d'aïkido, aïkibudo et affinitaires (FFFAAA)",
+        "langue": "fr",
+        "note": "codes historiques : FFG, « guide FFAAA actuel »"
+      },
+      "GuidedudebutantFFAAA_historique.pdf": {
+        "code": "FFFAAA-H",
+        "titre": "Guide du débutant (version historique)",
+        "organisation": "FFFAAA",
+        "langue": "fr",
+        "note": "code historique : FFH"
+      },
+      "livret-jeunes-ffaaa.pdf": {
+        "code": "FFFAAA-J",
+        "titre": "Livret jeunes",
+        "organisation": "FFFAAA",
+        "langue": "fr",
+        "url": "http://www.bushido2000.fr/wp-content/uploads/2023/02/livret-jeunes-ffaaa.pdf"
+      },
+      "Manuel du pratiquant web 2022.pdf": {
+        "code": "FFAB",
+        "titre": "Manuel du pratiquant",
+        "organisation": "Fédération française d'aïkido et de budo — Aïkikaï de France",
+        "annee": 2022,
+        "langue": "fr",
+        "url": "https://www.ffabaikido.fr/fr/pdf/Manuel%20du%20pratiquant%20web%202022.pdf",
+        "note": "code historique : MAN"
+      },
+      "Fascicule-debutant-carnet-rouge AFA.pdf": {
+        "code": "AFA",
+        "titre": "Guide à l'usage du débutant — programme fédéral du 6e kyu au 1er kyu (carnet rouge)",
+        "organisation": null,
+        "langue": "fr",
+        "note": "organisation « AFA » non identifiée ; le document cite son « Programme de progression de l'AFA »"
+      },
+      "aikido-pinner-club-aik-beginners-guide.pdf": {
+        "code": "PIN",
+        "titre": "Beginners Guide",
+        "organisation": "Pinner Aikido Club",
+        "langue": "en",
+        "url": "http://www.pinner-aikido.com/userfiles/download/aikido-pinner-club-aik-beginners-guide.pdf"
+      },
+      "asuhandbook.pdf": {
+        "code": "ASU",
+        "titre": "ASU Training Handbook",
+        "organisation": "Aikido Schools of Ueshiba (Mitsugi Saotome Shihan)",
+        "annee": 1975,
+        "langue": "en",
+        "url": "https://shindai.com/asu-handbook/"
+      },
+      "2011_kyu_requirements.pdf": {
+        "code": "KYU2011",
+        "titre": "Aikido Minimum Promotion Test Requirements — Kyu Ranks",
+        "organisation": "Aikido Association of America & Aikido Association International",
+        "annee": 2011,
+        "langue": "en"
+      },
+      "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf": {
+        "code": "KRS",
+        "titre": "Aikido Kyu Testing Requirements",
+        "organisation": "Ki-Rei-Shinkan Aikido",
+        "langue": "en",
+        "url": "https://aikido-dojo.org/wp-content/uploads/2014/08/Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      },
+      "PRH_dubutant_aikido-saintgilles.be.pdf": {
+        "code": "PRH",
+        "titre": "Guide du débutant",
+        "organisation": "Aikido Bruxelles (dojo de Jonathan Philippe, Saint-Gilles/Bruxelles)",
+        "langue": "fr",
+        "url": "http://www.aikido-saintgilles.be/wp-content/uploads/2019/06/PRH_dubutant.pdf",
+        "note": "page imprimée = page PDF + 19"
+      },
+      "Memento Julien - aikido-et-musubi-rhone-alpes.pdf": {
+        "code": "MEMENTO",
+        "titre": "Memento des techniques",
+        "organisation": "Aikido et Musubi Rhône-Alpes",
+        "langue": "fr"
+      },
+      "techniquesgrades.pdf": {
+        "code": "DIAPO",
+        "titre": "Formes d'application (diaporama)",
+        "organisation": null,
+        "langue": "fr"
+      },
+      "!USAF.testing.4.twin.2010.pdf": {
+        "code": "USAF",
+        "titre": "Testing Requirements",
+        "organisation": "United States Aikido Federation",
+        "annee": 2010,
+        "langue": "en",
+        "url": "http://www.chushinaikikai.com/uploads/1/6/2/4/16247442/usaf_09_test_req_4.3.pdf",
+        "note": "URL = version 2009 en ligne ; l'exemplaire du corpus est la version 2010"
+      },
+      "Hombu dojo.txt": {
+        "code": "HOMBUDOJO",
+        "titre": "Notes Hombu dojo",
+        "organisation": null,
+        "langue": null
+      },
+      "Beginners-Guide_griffithaikido.com.au.pdf": {
+        "code": "GRIFFITH",
+        "titre": "Beginners Guide",
+        "organisation": "Griffith Aikido (Australie)",
+        "langue": "en"
+      }
+    }
   },
   "termes": [
     {
@@ -398,11 +514,11 @@
       },
       "divergences": [
         {
-          "source": "AIS (aikido-student-manual, p. 1)",
+          "source": "AAA p. 1",
           "texte": "合氣道, forme calligraphique traditionnelle"
         },
         {
-          "source": "USAF (!USAF.testing, p. 1)",
+          "source": "USAF p. 1",
           "texte": "合気道, forme moderne ; aucune traduction japonaise inventée par ailleurs"
         }
       ],
@@ -539,7 +655,7 @@
           "texte": "lecture étymologique « arrêter la lance poussante »"
         },
         {
-          "source": "FFAAA, FFAB",
+          "source": "FFFAAA, FFAB",
           "texte": "« voie du guerrier / art martial »"
         }
       ],
@@ -723,7 +839,7 @@
           "texte": "distingue keikogi (veste) / judogi (tenue de judo) / kimono (vêtement traditionnel)"
         },
         {
-          "source": "FFG, AIS",
+          "source": "FFFAAA, AAA",
           "texte": "traitent gi/keikogi/dogi comme synonymes"
         }
       ],
@@ -748,7 +864,7 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "ASU p. 11 (manuel ASU)",
+          "source": "ASU p. 11",
           "texte": "« obligatoire dès le 6e kyu » — règle du manuel ASU, pas FFAAA"
         }
       ],
@@ -963,11 +1079,11 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "AIS",
+          "source": "AAA",
           "texte": "côté droit, assises… (OCR partiellement illisible)"
         },
         {
-          "source": "FFAAA",
+          "source": "FFFAAA",
           "texte": "« mur d'honneur » (confondu avec kamiza/joseki du mur)"
         }
       ],
@@ -1003,7 +1119,7 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "AIS p. 11",
+          "source": "AAA p. 11",
           "texte": "kamiza (siège divin, sens shinto) vs shomen (la face/le devant) : les sources les utilisent l'un pour l'autre (« the kamiza may also be called the shomen »)"
         }
       ],
@@ -1974,8 +2090,8 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "AIS p. 23 (AAA/Jyushinkan)",
-          "texte": "attribue le jaune au 6e kyu et le blanc à bande au 7e"
+          "source": "AAA p. 23",
+          "texte": "attribue le jaune au 6e kyu et le blanc à bande au 7e (variante AAA/Jyushinkan)"
         },
         {
           "source": "AFA p. 6 ; PIN p. 3",
@@ -2001,8 +2117,8 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "AIS p. 23 (AAA/Jyushinkan)",
-          "texte": "6e kyu = jaune, 7e = blanc à bande (variante du programme)"
+          "source": "AAA p. 23",
+          "texte": "6e kyu = jaune, 7e = blanc à bande (variante du programme AAA/Jyushinkan)"
         }
       ],
       "sources": [
@@ -2069,11 +2185,11 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "FFH p. 20",
+          "source": "FFFAAA-H p. 20",
           "texte": "2 ans après 1er dan"
         },
         {
-          "source": "guide FFAAA actuel (FFG p. 13)",
+          "source": "FFFAAA p. 13",
           "texte": "2 ans de session à session"
         },
         {
@@ -2494,7 +2610,7 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "guide FFFAA",
+          "source": "FFFAAA",
           "texte": "omote/ura plutôt « recto/verso, pile/face » que « positif/négatif »"
         },
         {
@@ -2755,7 +2871,7 @@
       },
       "divergences": [
         {
-          "source": "AIS p. 16",
+          "source": "AAA p. 16",
           "texte": "tenkan/irimi désignent les variations de projection, omote/ura celles d'immobilisation"
         },
         {
@@ -3122,7 +3238,7 @@
       },
       "divergences": [
         {
-          "source": "FFAB (MAN p. 8)",
+          "source": "FFAB p. 8",
           "texte": "définit « aïte » comme le partenaire ; les autres sources ne retiennent que uke"
         }
       ],
@@ -3330,11 +3446,11 @@
       },
       "divergences": [
         {
-          "source": "Memento, MAN",
+          "source": "MEMENTO, FFAB",
           "texte": "kata = épaule"
         },
         {
-          "source": "AIS p. 29",
+          "source": "AAA p. 29",
           "texte": "glossaire AAA : katatori = « shoulder or lapel » — recouvrement avec mune dori"
         }
       ],
@@ -3501,7 +3617,7 @@
       },
       "divergences": [
         {
-          "source": "AIS",
+          "source": "AAA",
           "texte": "mune = poitrine"
         },
         {
@@ -3607,11 +3723,11 @@
       },
       "divergences": [
         {
-          "source": "AFA, MAN",
+          "source": "AFA, FFAB",
           "texte": "« deux poignets »"
         },
         {
-          "source": "Pinner p. 15",
+          "source": "PIN p. 15",
           "texte": "assimile « Ryote Dori » à « Ryo Katate Dori » (un seul poignet saisi à deux mains)"
         },
         {
@@ -3768,11 +3884,11 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "manuel FFAB (OCR)",
+          "source": "FFAB",
           "texte": "orthographe incertaine (« ushiro hagajime »)"
         },
         {
-          "source": "Pinner",
+          "source": "PIN",
           "texte": "« Ushiro Mune Dakishime »"
         }
       ],
@@ -4263,15 +4379,15 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "MAN",
+          "source": "FFAB",
           "texte": "étymologie : KO expire / KYU inspire"
         },
         {
-          "source": "AIS",
+          "source": "AAA",
           "texte": "« literally breath throw »"
         },
         {
-          "source": "FFFAA",
+          "source": "FFFAAA",
           "texte": "« techniques fondées sur le rythme »"
         }
       ],
@@ -4465,11 +4581,11 @@
       },
       "divergences": [
         {
-          "source": "PRH p. 24, guide FFAAA",
+          "source": "PRH p. 24, FFFAAA",
           "texte": "osae waza (immobilisation) et katame waza (contrôle articulaire) utilisés comme synonymes"
         },
         {
-          "source": "AIS",
+          "source": "AAA",
           "texte": "distingue katame-waza (pinning) et kansetsu-waza (joint locking)"
         }
       ],
@@ -4927,7 +5043,7 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "Pinner p. 5",
+          "source": "PIN p. 5",
           "texte": "le « mae ukemi » est décrit comme un roulement de côté"
         },
         {

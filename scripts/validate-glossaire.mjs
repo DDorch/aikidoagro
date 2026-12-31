@@ -18,12 +18,18 @@
  *      inventée » ;
  *   6. garde-fou français (polish du glossaire) : les mots fautifs corrigés
  *      lors de la relecture (protiger, fappe, mots anglais intrus) ne doivent
- *      pas réapparaître dans les définitions, divergences et variantes.
+ *      pas réapparaître dans les définitions, divergences et variantes ;
+ *   7. citations : registre des sources meta.sources couvrant exactement les
+ *      16 fichiers du corpus, et références de divergences normalisées —
+ *      chaque divergences[].source est une référence descriptive autorisée ou
+ *      une liste de références « CODE » / « CODE p. N » dont les codes
+ *      appartiennent au registre.
  *
  * Le script échoue (code 1) si le moindre écart est relevé. Il ne dépend pas
  * du build du site.
  *
- * Usage : node scripts/validate-glossaire.mjs
+ * Usage : node scripts/validate-glossaire.mjs [chemin/vers/glossaire.json]
+ * (argument optionnel — utile aux tests, qui valident une copie mutée)
  */
 
 import { readFileSync, existsSync } from 'node:fs';
@@ -31,7 +37,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const FICHIER = resolve(RACINE, 'data/glossaire.json');
+// Argument optionnel : chemin d'un autre fichier de glossaire à valider
+// (les tests passent une copie mutée de data/glossaire.json).
+const FICHIER = process.argv[2] ? resolve(process.cwd(), process.argv[2]) : resolve(RACINE, 'data/glossaire.json');
 // Snapshot figé de l'inventaire (extrait de origin/research/glossaire-
 // inventaire, voir data-candidat/README.md) : la validation ne dépend plus
 // de la branche research, qui peut être supprimée.
@@ -48,7 +56,7 @@ const constaterEcart = (condition, message) => {
 // --- 0. Chargement ----------------------------------------------------------
 
 if (!existsSync(FICHIER)) {
-  console.error('data/glossaire.json absent — migrer l\'inventaire d\'abord (étape 1 de la spec).');
+  console.error(FICHIER + ' absent — migrer l\'inventaire d\'abord (étape 1 de la spec).');
   process.exit(1);
 }
 let donnees;
@@ -112,6 +120,107 @@ if (!Array.isArray(termes) || termes.length === 0) {
   console.error('Validation échouée — ' + erreurs.length + ' écart(s) :');
   for (const e of erreurs) console.error('  - ' + e);
   process.exit(1);
+}
+
+// --- 0bis. Registre des sources (meta.sources) et références de divergences ---
+
+// Le registre est indexé par le NOM DE FICHIER des documents du corpus
+// (meta.corpus : 16 documents). Chaque entrée décrit le document : code court
+// (identifiant des références de divergences et de la bibliographie de la
+// page), titre, organisation (null si non identifiée), année, langue (null si
+// non applicable), url (version en ligne, absente si non vérifiée) et note.
+const FICHIERS_CORPUS = [
+  'aikido-student-manual_aikido association of America.pdf',
+  'aikido-ffaaa-guide-debutant.pdf',
+  'GuidedudebutantFFAAA_historique.pdf',
+  'livret-jeunes-ffaaa.pdf',
+  'Manuel du pratiquant web 2022.pdf',
+  'Fascicule-debutant-carnet-rouge AFA.pdf',
+  'aikido-pinner-club-aik-beginners-guide.pdf',
+  'asuhandbook.pdf',
+  '2011_kyu_requirements.pdf',
+  'Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf',
+  'PRH_dubutant_aikido-saintgilles.be.pdf',
+  'Memento Julien - aikido-et-musubi-rhone-alpes.pdf',
+  'techniquesgrades.pdf',
+  '!USAF.testing.4.twin.2010.pdf',
+  'Hombu dojo.txt',
+  'Beginners-Guide_griffithaikido.com.au.pdf',
+];
+
+// Références descriptives autorisées : elles désignent le corpus sans nommer
+// un document — conservées telles quelles dans divergences[].source.
+const REFERENCES_DESCRIPTIVES = new Set([
+  'corpus',
+  'autres sources du corpus',
+  'sources françaises du corpus',
+]);
+
+const registre = meta.sources;
+const registreValide = registre !== null && typeof registre === 'object' && !Array.isArray(registre);
+constaterEcart(registreValide, 'meta.sources : registre objet attendu (chaque clé = nom de fichier du corpus)');
+
+const codes = new Set();
+if (registreValide) {
+  for (const [fichier, entree] of Object.entries(registre)) {
+    const libelle = `meta.sources[« ${fichier} »]`;
+    constaterEcart(FICHIERS_CORPUS.includes(fichier), `${libelle} : fichier hors des 16 du corpus`);
+    const estObjet = entree !== null && typeof entree === 'object' && !Array.isArray(entree);
+    constaterEcart(estObjet, `${libelle} : entrée {code, titre, organisation, annee?, langue, url?, note?} attendue`);
+    if (!estObjet) continue;
+    constaterEcart(typeof entree.code === 'string' && entree.code.trim().length > 0,
+      `${libelle} : champ « code » non vide attendu`);
+    constaterEcart(typeof entree.titre === 'string' && entree.titre.trim().length > 0,
+      `${libelle} : champ « titre » non vide attendu`);
+    constaterEcart(typeof entree.organisation === 'string' || entree.organisation === null,
+      `${libelle} : champ « organisation » (chaîne ou null) attendu`);
+    constaterEcart(typeof entree.langue === 'string' || entree.langue === null,
+      `${libelle} : champ « langue » (chaîne ou null) attendu`);
+    if (entree.annee !== undefined && entree.annee !== null) {
+      constaterEcart(Number.isInteger(entree.annee), `${libelle} : champ « annee » entier attendu`);
+    }
+    if (entree.url !== undefined && entree.url !== null) {
+      constaterEcart(/^https?:\/\//.test(entree.url), `${libelle} : champ « url » http(s) attendu`);
+    }
+    if (typeof entree.code === 'string' && entree.code.trim().length > 0) {
+      constaterEcart(!codes.has(entree.code), `registre : code dupliqué « ${entree.code} » (${fichier})`);
+      codes.add(entree.code);
+    }
+  }
+  // Le registre couvre EXACTEMENT les 16 fichiers du corpus : tous présents.
+  for (const fichier of FICHIERS_CORPUS) {
+    constaterEcart(Object.hasOwn(registre, fichier),
+      `meta.sources : fichier du corpus absent du registre — « ${fichier} »`);
+  }
+}
+
+// Réciproquement : tout fichier cité dans un champ sources[] d'entrée doit
+// être présent dans le registre.
+for (const t of termes) {
+  for (const s of t.sources ?? []) {
+    constaterEcart(registreValide && Object.hasOwn(registre, s),
+      `« ${t.terme} » : fichier « ${s} » absent du registre meta.sources`);
+  }
+}
+
+// divergences[].source : référence descriptive autorisée (telle quelle) ou
+// liste de références séparées par « , » ou « ; », chaque référence étant
+// « CODE » ou « CODE p. N » (N entier), CODE du registre.
+const REFERENCE = /^(.+?)( p\. (\d+))?$/;
+for (const t of termes) {
+  for (const d of t.divergences ?? []) {
+    const source = typeof d?.source === 'string' ? d.source : '';
+    if (REFERENCES_DESCRIPTIVES.has(source.trim())) continue;
+    const morceaux = source.split(/[,;]/).map((m) => m.trim()).filter(Boolean);
+    constaterEcart(morceaux.length > 0,
+      `« ${t.terme} » : divergence sans référence exploitable — « ${source} »`);
+    for (const morceau of morceaux) {
+      const m = morceau.match(REFERENCE);
+      constaterEcart(m !== null && codes.has(m[1]),
+        `« ${t.terme} » : référence de divergence non conforme — « ${morceau} » `
+        + '(attendu « CODE » ou « CODE p. N », CODE du registre meta.sources)');
+    }
+  }
 }
 
 // --- 1. Modèle : chaque entrée ----------------------------------------------
