@@ -16,10 +16,10 @@
 }
 
 /*
- * PROTOTYPE P1 (branche jetable prototype/p1-palette-sombre) — thème sombre.
- * Les tokens sont redéclarés sous [data-theme="sombre"] : les utilitaires
- * Tailwind (bg-papier, text-encre, …) suivent automatiquement, sans variante
- * dark:. Accents éclaircis pour tenir le contraste AA sur fond sombre.
+ * Thème sombre : les tokens sont redéclarés sous [data-theme="sombre"] ; les
+ * utilitaires Tailwind (bg-papier, text-encre, …) suivent automatiquement,
+ * sans variante dark:. Accents éclaircis pour tenir le contraste AA sur fond
+ * sombre (palette validée par le mainteneur, issue #55).
  */
 [data-theme="sombre"] {
   --color-encre: #f5f5f4;      /* texte principal (stone-100) */
@@ -120,8 +120,8 @@
 }
 
 /*
- * PROTOTYPE P1 — contrôles du bandeau : lien GitHub (icône seule) et
- * sélecteur de thème segmenté à trois états (clair / sombre / automatique).
+ * Contrôles du bandeau : lien GitHub (icône seule) et sélecteur de thème
+ * segmenté à trois états (clair / sombre / automatique).
  */
 /* Logo : artwork noir sur fond transparent → inversé en thème sombre. */
 [data-theme="sombre"] .logo-theme { filter: invert(1); }

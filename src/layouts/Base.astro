@@ -31,7 +31,7 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    {/* PROTOTYPE P1 — anti-flash : pose data-theme avant le premier rendu. */}
+    {/* Anti-flash : pose l'attribut data-theme avant le premier rendu. */}
     <script is:inline>
       (function () {
         var KEY = 'aikidoagro-theme';
@@ -101,8 +101,8 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
           </ul>
         </nav>
 
-        {/* PROTOTYPE P1 — lien GitHub + sélecteur de thème : bandeau dès sm,
-            dans le menu déroulant en dessous (décision mainteneur, P1). */}
+        {/* Lien GitHub + sélecteur de thème : bandeau dès sm,
+            dans le menu déroulant en dessous (décision mainteneur, issue #55). */}
         <div class="hidden sm:flex sm:ml-auto items-center gap-2">
           <a
             href="https://github.com/DDorch/aikidoagro"
@@ -188,7 +188,7 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
       </div>
     </footer>
 
-    {/* PROTOTYPE P1 — synchronise le sélecteur segmenté avec le thème appliqué. */}
+    {/* Synchronise les instances du sélecteur segmenté avec le thème appliqué. */}
     <script is:inline>
       (function () {
         var radios = document.querySelectorAll('input[name="theme-mode"]');
