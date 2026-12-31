@@ -440,7 +440,7 @@ async function surImport(event) {
         role="tab"
         :aria-selected="onglet === 'reviser'"
         class="px-4 py-2 rounded-md border"
-        :class="onglet === 'reviser' ? 'bg-roi text-white border-roi' : 'bg-white border-bordure'"
+        :class="onglet === 'reviser' ? 'bg-roi text-white border-roi' : 'bg-surface border-bordure'"
         @click="onglet = 'reviser'"
       >
         À réviser ({{ totalFile }})
@@ -449,7 +449,7 @@ async function surImport(event) {
         role="tab"
         :aria-selected="onglet === 'donnees-manquantes'"
         class="px-4 py-2 rounded-md border"
-        :class="onglet === 'donnees-manquantes' ? 'bg-roi text-white border-roi' : 'bg-white border-bordure'"
+        :class="onglet === 'donnees-manquantes' ? 'bg-roi text-white border-roi' : 'bg-surface border-bordure'"
         @click="onglet = 'donnees-manquantes'"
       >
         Données manquantes ({{ mouvementsSansVideo.length }})
@@ -515,7 +515,7 @@ async function surImport(event) {
               <span
                 v-for="puce in puces"
                 :key="puce.cle + ':' + puce.valeur"
-                class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white border border-bordure text-sm"
+                class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-surface border border-bordure text-sm"
               >
                 {{ puce.label }}
                 <button
@@ -528,7 +528,7 @@ async function surImport(event) {
               </span>
               <button
                 v-if="puces.length"
-                class="px-2 py-1 rounded-full border border-bordure bg-white text-sm hover:border-roi"
+                class="px-2 py-1 rounded-full border border-bordure bg-surface text-sm hover:border-roi"
                 @click="effacerTout"
               >
                 Effacer tout
@@ -575,7 +575,7 @@ async function surImport(event) {
       <div v-if="!modeCible" class="mb-4">
         <button
           type="button"
-          class="inline-flex items-center gap-1 px-3 py-2 bg-white border border-bordure rounded-md font-medium hover:border-roi"
+          class="inline-flex items-center gap-1 px-3 py-2 bg-surface border border-bordure rounded-md font-medium hover:border-roi"
           :aria-expanded="filtresOuverts"
           @click="basculerBarre"
         >
@@ -584,7 +584,7 @@ async function surImport(event) {
         </button>
         <div
           v-show="filtresOuverts"
-          class="mt-2 p-3 bg-white border border-bordure rounded-md"
+          class="mt-2 p-3 bg-surface border border-bordure rounded-md"
         >
           <p class="text-sm text-encre-doux mb-1">
             Cochez des valeurs pour former une sélection ; le lancement de la session
@@ -635,7 +635,7 @@ async function surImport(event) {
             Retour à la révision quotidienne
           </button>
           <button
-            class="px-4 py-2 rounded-md border border-bordure bg-white hover:border-roi"
+            class="px-4 py-2 rounded-md border border-bordure bg-surface hover:border-roi"
             @click="reviserUneAutreListe"
           >
             Réviser une autre liste
@@ -657,7 +657,7 @@ async function surImport(event) {
       <section v-else-if="carteActive" aria-labelledby="titre-carte">
         <h2 id="titre-carte" class="sr-only">Carte de révision</h2>
 
-        <div class="bg-white border border-bordure rounded-lg p-6 mb-4">
+        <div class="bg-surface border border-bordure rounded-lg p-6 mb-4">
           <p class="text-sm text-encre-doux mb-2">Mouvement à se représenter</p>
           <p class="text-2xl font-bold mb-4">{{ carteActive.titre }}</p>
           <p v-if="generiqueSeuleCarte" class="text-sm mb-4">
@@ -693,7 +693,7 @@ async function surImport(event) {
                 <button
                   v-for="n in NOTES"
                   :key="n.note"
-                  class="px-3 py-2 rounded-md border border-bordure bg-white hover:border-roi hover:text-roi text-left"
+                  class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi hover:text-roi text-left"
                   :title="n.aide"
                   @click="noterEtAvancer(n.note)"
                 >
@@ -702,15 +702,15 @@ async function surImport(event) {
                 </button>
               </div>
               <div class="flex flex-wrap gap-2 mt-4">
-                <button class="px-3 py-2 rounded-md border border-bordure bg-white hover:border-roi" @click="passer">
+                <button class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi" @click="passer">
                   Passer sans noter
                 </button>
-                <button class="px-3 py-2 rounded-md border border-bordure bg-white hover:border-roi" @click="revoir">
+                <button class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi" @click="revoir">
                   Revoir dans cette session
                 </button>
                 <button
                   v-if="!signalement.ouvert"
-                  class="px-3 py-2 rounded-md border border-bordure bg-white hover:border-roi"
+                  class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi"
                   @click="signalement = { ouvert: true, message: '' }"
                 >
                   Signaler un problème
@@ -722,12 +722,12 @@ async function surImport(event) {
                   Problème de vidéo (mauvaise vidéo, vidéo manquante, donnée erronée…) — ce signalement ne modifie
                   pas la note.
                 </label>
-                <textarea id="message-signalement" v-model="signalement.message" rows="3" class="w-full px-3 py-2 border border-bordure rounded-md bg-white"></textarea>
+                <textarea id="message-signalement" v-model="signalement.message" rows="3" class="w-full px-3 py-2 border border-bordure rounded-md bg-surface"></textarea>
                 <div class="flex gap-2 mt-2">
                   <button class="px-3 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce" @click="envoyerSignalement">
                     Envoyer le signalement
                   </button>
-                  <button class="px-3 py-2 rounded-md border border-bordure bg-white" @click="signalement = { ouvert: false, message: '' }">
+                  <button class="px-3 py-2 rounded-md border border-bordure bg-surface" @click="signalement = { ouvert: false, message: '' }">
                     Annuler
                   </button>
                 </div>
@@ -749,10 +749,10 @@ async function surImport(event) {
         </p>
         <p v-if="messageImport" class="mb-3 text-sm" role="status">{{ messageImport }}</p>
         <div class="flex flex-wrap gap-2">
-          <button class="px-3 py-2 rounded-md border border-bordure bg-white hover:border-roi" @click="telechargerExport">
+          <button class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi" @click="telechargerExport">
             Exporter (JSON)
           </button>
-          <label class="px-3 py-2 rounded-md border border-bordure bg-white hover:border-roi cursor-pointer">
+          <label class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi cursor-pointer">
             Importer (JSON)
             <input type="file" accept="application/json,.json" class="sr-only" @change="surImport" />
           </label>

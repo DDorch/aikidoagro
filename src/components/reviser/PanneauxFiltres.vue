@@ -21,7 +21,7 @@ function estCoche(cle, valeur) {
   <details
     v-for="panneau in panneaux"
     :key="panneau.cle"
-    class="mt-3 bg-white border border-bordure rounded-md"
+    class="mt-3 bg-surface border border-bordure rounded-md"
     :open="ouverts[panneau.cle]"
     @toggle="emit('toggle', panneau.cle, $event.target.open)"
   >
