@@ -440,7 +440,7 @@ async function surImport(event) {
         role="tab"
         :aria-selected="onglet === 'reviser'"
         class="px-4 py-2 rounded-md border"
-        :class="onglet === 'reviser' ? 'bg-roi text-white border-roi' : 'bg-surface border-bordure'"
+        :class="onglet === 'reviser' ? 'bg-roi text-papier border-roi' : 'bg-surface border-bordure'"
         @click="onglet = 'reviser'"
       >
         À réviser ({{ totalFile }})
@@ -449,7 +449,7 @@ async function surImport(event) {
         role="tab"
         :aria-selected="onglet === 'donnees-manquantes'"
         class="px-4 py-2 rounded-md border"
-        :class="onglet === 'donnees-manquantes' ? 'bg-roi text-white border-roi' : 'bg-surface border-bordure'"
+        :class="onglet === 'donnees-manquantes' ? 'bg-roi text-papier border-roi' : 'bg-surface border-bordure'"
         @click="onglet = 'donnees-manquantes'"
       >
         Données manquantes ({{ mouvementsSansVideo.length }})
@@ -550,7 +550,7 @@ async function surImport(event) {
           <!-- Bouton de lancement : la session ne démarre qu'ici. -->
           <button
             v-if="fileCible.length > 0"
-            class="mt-3 px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce font-medium"
+            class="mt-3 px-4 py-2 bg-roi text-papier rounded-md hover:bg-roi-fonce font-medium"
             @click="lancerSession"
           >
             Réviser les {{ fileCible.length }} mouvement{{ fileCible.length > 1 ? 's' : '' }}
@@ -629,7 +629,7 @@ async function surImport(event) {
         </p>
         <div class="flex flex-wrap gap-2">
           <button
-            class="px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce"
+            class="px-4 py-2 bg-roi text-papier rounded-md hover:bg-roi-fonce"
             @click="retourQuotidien"
           >
             Retour à la révision quotidienne
@@ -649,7 +649,7 @@ async function surImport(event) {
           Toutes les cartes de la file ont été traitées. Les prochaines révision sont calculées par FSRS ;
           revenez plus tard, ou réinitialisez la file ci-dessous.
         </p>
-        <button class="px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce" @click="construireFile">
+        <button class="px-4 py-2 bg-roi text-papier rounded-md hover:bg-roi-fonce" @click="construireFile">
           Reconstruire la file
         </button>
       </section>
@@ -666,7 +666,7 @@ async function surImport(event) {
 
           <button
             v-if="!revelee"
-            class="px-4 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce font-medium"
+            class="px-4 py-2 bg-roi text-papier rounded-md hover:bg-roi-fonce font-medium"
             @click="revelee = true"
           >
             Révéler
@@ -724,7 +724,7 @@ async function surImport(event) {
                 </label>
                 <textarea id="message-signalement" v-model="signalement.message" rows="3" class="w-full px-3 py-2 border border-bordure rounded-md bg-surface"></textarea>
                 <div class="flex gap-2 mt-2">
-                  <button class="px-3 py-2 bg-roi text-white rounded-md hover:bg-roi-fonce" @click="envoyerSignalement">
+                  <button class="px-3 py-2 bg-roi text-papier rounded-md hover:bg-roi-fonce" @click="envoyerSignalement">
                     Envoyer le signalement
                   </button>
                   <button class="px-3 py-2 rounded-md border border-bordure bg-surface" @click="signalement = { ouvert: false, message: '' }">
