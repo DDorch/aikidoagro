@@ -233,6 +233,16 @@ const EXCEPTIONS_FIDELITE = new Map([
   ['koho-tento-undo', 'polish français : accord « positions assises »'],
   ['aikido', 'polish typographique : « p.1 » → « p. 1 » (convention du fichier)'],
   ['tenkan', 'polish typographique : « p.15 » → « p. 15 » (convention du fichier)'],
+  // Relecture des garbles OCR au sens vérifié sur les sources lisibles du
+  // corpus ou sur le web (guide FFAAA p.13, Pinner p.8, AFA p.34-35, ASU p.12,
+  // 2011 p.1/p.7, glossaires Cormontreuil/Issoudun) — sens conservé, défauts
+  // objectifs corrigés.
+  ['sankakutai', 'relecture OCR (guide FFAAA p.13) : « pieds de manière que » → « les pieds à angle droit de façon que » ; étymologie corrigée sur la tête (san/kaku/tai, la variante « san kaku ho » portait « ho = direction »)'],
+  ['ubi-ashi', 'relecture OCR (Pinner p.8) : fragments anglais « drives en avant » / « on posture » traduits en français'],
+  ['randori', 'relecture OCR (AFA p.34) : « tanzinke » → « taninzuke » ; « frappe-rapid … simultaneous attacks » → « attaques simultanées rapides » (citation USAF non vérifiable : source scannée sans couche texte)'],
+  ['mushin', 'relecture OCR (ASU p.12) : « attachment » → « attachement » (mot anglais intrus)'],
+  ['kamae', 'relecture OCR (ASU p.12) : « readiness » → « préparation » (mot anglais intrus)'],
+  ['tatami', 'relecture : « originalement » → « à l\'origine » (gallicisme)'],
 ]);
 
 // Table terme/variante normalisée → entrées du glossaire (même forme que le

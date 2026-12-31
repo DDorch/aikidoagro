@@ -964,7 +964,7 @@
       "divergences": [
         {
           "source": "AIS",
-          "texte": "côté droit d'assises"
+          "texte": "côté droit, assises… (OCR partiellement illisible)"
         },
         {
           "source": "FFAAA",
@@ -1339,7 +1339,7 @@
       "categories": [
         "concepts"
       ],
-      "definition": "« No mind » : état d'esprit sans attachment aux résultats, où l'esprit est libre et fluide.",
+      "definition": "« No mind » : état d'esprit sans attachement aux résultats, où l'esprit est libre et fluide.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1455,7 +1455,7 @@
       "categories": [
         "exercices"
       ],
-      "definition": "« Seizing chaos » : travail libre et continu contre plusieurs attaquants (3 attaquants au 1er kyu, randori à 2 chez AFA/tanzinke…) ; frappe-rapid « all-out » simultaneous attacks (USAF).",
+      "definition": "« Seizing chaos » : travail libre et continu contre plusieurs attaquants (3 attaquants au 1er kyu ; randori à 2 chez AFA : taninzuke, randori contre 2 partenaires) ; attaques simultanées rapides « all-out » (USAF).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1704,7 +1704,7 @@
       "categories": [
         "concepts"
       ],
-      "definition": "Nattes épaisses (originalement de paille de riz) recouvrant le sol ; le tapis d'entraînement des arts martiaux.",
+      "definition": "Nattes épaisses (à l'origine de paille de riz) recouvrant le sol ; le tapis d'entraînement des arts martiaux.",
       "ecriture_japonaise": {
         "texte": "畳",
         "origine": "web",
@@ -2437,7 +2437,7 @@
       "categories": [
         "positions"
       ],
-      "definition": "Garde, posture de readiness ; pour le manuel FFAB : « construction, garder-construire, préparer, attendre », détente et attention, contient les pouvoirs du ki.",
+      "definition": "Garde, posture de préparation ; pour le manuel FFAB : « construction, garder-construire, préparer, attendre », détente et attention, contient les pouvoirs du ki.",
       "ecriture_japonaise": {
         "texte": "構え",
         "origine": "web",
@@ -2523,7 +2523,7 @@
       "categories": [
         "positions"
       ],
-      "definition": "Position de garde « triangulaire » : pieds de manière que les lignes talon-orteils forment un triangle (san = 3, kaku = côtés, ho = direction).",
+      "definition": "Position de garde « triangulaire » : les pieds à angle droit de façon à ce que les lignes talon-orteils forment un triangle (san = trois, kaku = angle, tai = corps).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -2802,7 +2802,7 @@
       "categories": [
         "deplacements"
       ],
-      "definition": "Avancement en gardant le centre et la posture : le pied avant et la main du même côté drives en avant, le pied arrière rejoint pour rester « on posture » ; sert à entrer dans une attaque ou combler l'espace avec uke.",
+      "definition": "Avancement en gardant le centre et la posture : pour exécuter un tsuki, on part en posture, la main et le pied avant avancent en gardant le poids en avant, puis le pied arrière rejoint pour rester en posture ; sert à entrer dans une attaque ou à combler l'espace entre tori et uke.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
