@@ -1,0 +1,4920 @@
+{
+  "meta": {
+    "version": 1,
+    "maj": "2026-12-31",
+    "corpus": "16 documents (15 PDF + Hombu dojo.txt)"
+  },
+  "termes": [
+    {
+      "id": "atemi",
+      "terme": "atemi",
+      "variantes": [
+        "atemi waza"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup porté (théoriquement) à des points vitaux du corps humain ; atemi waza : techniques de frappe.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "chudan-tsuki",
+      "terme": "chudan tsuki",
+      "variantes": [
+        "chudan zuki"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de poing de niveau moyen, à hauteur du buste/ventre/plexus.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "ganmenuchi",
+      "terme": "ganmenuchi",
+      "variantes": [
+        "ganmen uchi"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de poing ou coup direct porté au visage.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "gedan-tsuki",
+      "terme": "gedan tsuki",
+      "variantes": [
+        "gedan zuki"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de poing de niveau bas (rarement employé selon l'AFA).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "geri",
+      "terme": "geri",
+      "variantes": [
+        "keri"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de pied.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "jodan-tsuki",
+      "terme": "jodan tsuki",
+      "variantes": [
+        "jodan zuki"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de poing de niveau haut, à hauteur du visage.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "kata-dori-men-uchi",
+      "terme": "kata dori men uchi",
+      "variantes": [
+        "katatori menuchi",
+        "kata dori shomen uchi"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Attaque combinée : saisie de l'épaule (katator[i]) accompagnée d'une frappe (menuchi = frappe à la tête) ; au 1er kyu AAA : « Katatori Menuchi – 5 techniques ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "kogeki",
+      "terme": "kogeki",
+      "variantes": [],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Méthodes d'attaque (vocabulaire du programme AAA).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "mae-geri",
+      "terme": "mae geri",
+      "variantes": [
+        "maegeri"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de pied rentrant/direct de face.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "techniquesgrades.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "mawashi-geri",
+      "terme": "mawashi geri",
+      "variantes": [
+        "mawashigeri"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de pied circulaire (roundhouse kick).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "men-uchi",
+      "terme": "men uchi",
+      "variantes": [
+        "menuchi"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Fappe à la tête (men = tête) ; dans les combinaisons : frappe accompagnant une saisie.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "GuidedudebutantFFAAA_historique.pdf"
+      ]
+    },
+    {
+      "id": "munetsuki",
+      "terme": "munetsuki",
+      "variantes": [
+        "mune tsuki",
+        "munetuki"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de poing / coup direct porté au torse (mune = poitrine, revers) ; « thrusting strike to the chest » (KYU2011) ; « punch or thrust to the torso » (AAA).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "shomen-uchi",
+      "terme": "shomen uchi",
+      "variantes": [
+        "shomenuchi",
+        "sho men uchi"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coupe verticale du tranchant de la main, de haut en bas, sur le sommet/front de la tête ; uchi = couper, shomen = de face, men = tête.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "2011_kyu_requirements.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "techniquesgrades.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "tsuki",
+      "terme": "tsuki",
+      "variantes": [
+        "tsuki-zuki"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup direct, de face : coup de poing au poing fermé (poing, sabre ou bâton selon les sources) ; niveaux : gedan (bas), chudan (moyen/ventre/plexus), jodan (haut/visage).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "techniquesgrades.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "yoko-geri",
+      "terme": "yoko geri",
+      "variantes": [
+        "yokoger"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Coup de pied latéral (side kick).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "yokomen-uchi",
+      "terme": "yokomen uchi",
+      "variantes": [
+        "yokomenuchi",
+        "yoko men uchi"
+      ],
+      "categories": [
+        "attaques"
+      ],
+      "definition": "Frappe diagonale/de biais du tranchant de la main vers la tempe, le côté de la tête ou le cou (yoko = côté, men = tête) ; ASU : « frappe ou coupe sur le côté de la tête ou du cou ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "2011_kyu_requirements.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "aiki",
+      "terme": "aiki",
+      "variantes": [
+        "ai"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "AI : harmonie, union, unification, rencontre (« to meet, to come together, to harmonise ») ; dans les noms de techniques (aiki otoshi, aiki nage…), notion de fusion avec l'énergie de l'adversaire.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "aikido",
+      "terme": "aikido",
+      "variantes": [
+        "aïkido"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Littéralement « voie de l'union des énergies vitales » / « way of harmonising with the spirit of the universe » ; écriture japonaise présente dans les PDF (calligraphie) : 合氣道 (student manual AAA, p.1) et 合気道 (USAF, p.1).",
+      "ecriture_japonaise": {
+        "texte": "合氣道",
+        "origine": "corpus",
+        "source": "aikido-student-manual_aikido association of America.pdf, p. 1",
+        "statut": "verifiee"
+      },
+      "divergences": [
+        {
+          "source": "AIS (aikido-student-manual, p. 1)",
+          "texte": "合氣道, forme calligraphique traditionnelle"
+        },
+        {
+          "source": "USAF (!USAF.testing, p. 1)",
+          "texte": "合気道, forme moderne ; aucune traduction japonaise inventée par ailleurs"
+        }
+      ],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "aikikai",
+      "terme": "aikikai",
+      "variantes": [
+        "aïkikaï"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Association mondiale d'aïkido (Japon), reconnue par les fédérations.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "aikitaiso",
+      "terme": "aikitaiso",
+      "variantes": [
+        "aikita iso",
+        "akita iso",
+        "aikitaïso"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "« Exercices d'aïkido » : exercices éducatifs de coordination corps-esprit, préparation à la pratique (proches du yoga) ; MAN : « exercices de préparation à la pratique de l'Aïkido ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "ashi",
+      "terme": "ashi",
+      "variantes": [
+        "ashi"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "Pied, jambe (lexique du livret jeunes).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "awase",
+      "terme": "awase",
+      "variantes": [],
+      "categories": [
+        "autre"
+      ],
+      "definition": "Rencontre, venue ensemble (synchronisation avec le partenaire).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "bo",
+      "terme": "bo",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Bâton long (1,80 m selon FFG ; « usually 72 inch » selon AIS) ; bojutsu : art du bâton.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "bokken",
+      "terme": "bokken",
+      "variantes": [
+        "bokuto"
+      ],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Sabre d'entraînement en bois, substitut du katana, sans tsuba (garde) ; différents bois (chêne, néflier…) ; AFA : « sabre de bois ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "budo",
+      "terme": "budo",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Voie du guerrier » ; terme générique désignant les arts martiaux japonais. Pour le manuel ASU : littéralement « arrêter la lance poussante », l'esprit de service et de paix plutôt que la victoire.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "ASU",
+          "texte": "lecture étymologique « arrêter la lance poussante »"
+        },
+        {
+          "source": "FFAAA, FFAB",
+          "texte": "« voie du guerrier / art martial »"
+        }
+      ],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "bushido",
+      "terme": "bushido",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "La voie / le code d'honneur du guerrier (chevalerie).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "do",
+      "terme": "do",
+      "variantes": [
+        "michi"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« La voie » : perspective, recherche ; dans « ce que le développement personnel appelle, la tradition japonaise le nomme Do » (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "dojo",
+      "terme": "dojo",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Lieu où l'on étudie la voie », salle de pratique des arts martiaux ; lieu de perfectionnement du caractère et non simple gymnase.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "domo-arigato-gozaimashita",
+      "terme": "domo arigato gozaimashita",
+      "variantes": [
+        "arigato gozaimashita",
+        "domo arigato gozaimasu"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Merci beaucoup » : dit à la fin du cours pour remercier ; pour l'ASU : « vous avez mon respect et ma gratitude ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Beginners-Guide_griffithaikido.com.au.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "dozo",
+      "terme": "dozo",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Je vous en prie, s'il vous plaît » (formule d'invitation).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "funakogi-undo",
+      "terme": "funakogi undo",
+      "variantes": [
+        "funakogi undo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "« Rowing exercise » : exercice de rame (lever et abaisser les bras comme un rameur).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "futari-gaeki",
+      "terme": "futari gaeki",
+      "variantes": [],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Défense contre 2 ou plusieurs uke en attaques libres avec attitude (Pinner).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "geiko",
+      "terme": "geiko",
+      "variantes": [
+        "keiko"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Pratique, répétition, entraînement.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "gi",
+      "terme": "gi",
+      "variantes": [
+        "keikogi",
+        "dogi",
+        "kimono",
+        "judogi",
+        "uwagi"
+      ],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Tenue d'entraînement (veste + pantalon) ; le guide FFAAA note que « gi » (tenue) est « appelé à tort kimono/judogi » ; keikogi : veste/tenue de pratique ; judogi : tenue de judo ; uwagi : veste.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AFA",
+          "texte": "distingue keikogi (veste) / judogi (tenue de judo) / kimono (vêtement traditionnel)"
+        },
+        {
+          "source": "FFG, AIS",
+          "texte": "traitent gi/keikogi/dogi comme synonymes"
+        }
+      ],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "hakama",
+      "terme": "hakama",
+      "variantes": [],
+      "categories": [
+        "grades",
+        "armes"
+      ],
+      "definition": "Pantalon large traditionnel japonais ; en aïkido, hakama porté par les pratiquants à partir d’un certain grade.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "ASU p. 11 (manuel ASU)",
+          "texte": "« obligatoire dès le 6e kyu » — règle du manuel ASU, pas FFAAA"
+        }
+      ],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "happo-undo",
+      "terme": "happo undo",
+      "variantes": [],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Shomenuchi ikkyo undo dans huit directions.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "hara",
+      "terme": "hara",
+      "variantes": [
+        "seika tanden",
+        "tanden"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "Le ventre / bas-ventre, centre vital et siège de la respiration correcte et de la puissance interne ; tanden : le « point unique », centre de gravité, à deux pouces sous le nombril (seika tanden : entre nombril et pubis).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "heiho",
+      "terme": "heihō",
+      "variantes": [
+        "heiho"
+      ],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Stratégie.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "hiji",
+      "terme": "hiji",
+      "variantes": [
+        "hiji"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "Coude.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "hiza",
+      "terme": "hiza",
+      "variantes": [
+        "hiza"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "Genoux.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "hombu-dojo",
+      "terme": "hombu dojo",
+      "variantes": [
+        "hombu"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Dojo central » / quartier général mondial de l'aïkido (Aikikaï, Tokyo) ; le texte Hombu dojo.txt liste les exigences par kyu du Hombu.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Hombu dojo.txt",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "iaido",
+      "terme": "iaido",
+      "variantes": [
+        "iaido"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Voie du sabre » : art de dégainer et couper ; forme ancienne : battōjutsu.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "iaito",
+      "terme": "iaito",
+      "variantes": [
+        "iaito"
+      ],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Sabre factice d'entraînement au iaïdo (qui ne coupe pas).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "ibuki",
+      "terme": "ibuki",
+      "variantes": [],
+      "categories": [
+        "autre"
+      ],
+      "definition": "Exercice de respiration (respiration « soupirée ») — l'un des éléments du kokyu ho.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "jiyu-waza",
+      "terme": "jiyu waza",
+      "variantes": [
+        "jiyu waza",
+        "jyu waza",
+        "ju waza",
+        "jiywaza"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Travail libre / techniques libres : attaques à intervalle où nage varie les techniques (USAF) ; défense contre n'importe quelle saisie, sans pin (KRS) ; FFFAA : « travail libre ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "jo",
+      "terme": "jo",
+      "variantes": [
+        "jo"
+      ],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Bâton court utilisé en aïkido : 1,28 m de long, 2,6 cm de diamètre (MAN) ; « short wooden staff (usually 50 inch) » (AIS) ; ASU : « short staff ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "joseki",
+      "terme": "joseki",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Siège supérieur » : côté droit du dojo face au kamiza, où s'assoient les plus gradés ; le guide FFAAA glossaire dit « mur d'honneur d'un dojo ».",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AIS",
+          "texte": "côté droit d’assises"
+        },
+        {
+          "source": "FFAAA",
+          "texte": "« mur d’honneur » (confondu avec kamiza/joseki du mur)"
+        }
+      ],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "kakari-geiko",
+      "terme": "kakari geiko",
+      "variantes": [
+        "kakari geiko"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Travail continu où le partenaire attaque sans arrêt (avec un ou plusieurs adversaires).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "kamiza",
+      "terme": "kamiza",
+      "variantes": [
+        "shomen"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Siège divin » : le devant du dojo, vers lequel on s'incline ; calligraphie AIKIDO / portrait du fondateur ; shomen : « la tête, le centre », le mur d'honneur.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AIS p. 11",
+          "texte": "kamiza (siège divin, sens shinto) vs shomen (la face/le devant) : les sources les utilisent l’un pour l’autre (« the kamiza may also be called the shomen »)"
+        }
+      ],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "kata",
+      "terme": "kata",
+      "variantes": [],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Formes imposées / ensembles de mouvements stylisés ; bokken kata I (Happo Giri) et II, jo kata I dans les programmes AAA.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "kata-epaule",
+      "terme": "kata",
+      "variantes": [],
+      "categories": [
+        "corps"
+      ],
+      "definition": "« Épaule » : seconde acception du mot kata ; le glossaire FFG liste les deux acceptions (forme codifiée / épaule).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "katana",
+      "terme": "katana",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Sabre japonais (long sabre) ; le bokken en est le substitut en bois.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "kendo",
+      "terme": "kendo",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Escrime japonaise moderne au sabre de bambou (shinai).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "ki",
+      "terme": "ki",
+      "variantes": [
+        "ki"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Énergie vitale / fluide vital, énergie cosmique ; ASU : « spirit, life force or universal creative energy » ; FFFAA : « énergie vitale ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "ki-no-nagare",
+      "terme": "ki no nagare",
+      "variantes": [
+        "ki no nagare"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Flux de l'énergie » (PRH, parmi les « bases ») : utiliser l'énergie de l'autre, aller dans le même sens, être au bout de la force, éviter l'opposition.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "kiai",
+      "terme": "kiai",
+      "variantes": [
+        "ki-ai"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Cri, souffle, impulsion : exhalation explosive (Ei ! Toh !) mobilisant tout le corps et l'esprit ; ASU : « release of spiritual and physical power, of will ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "kiri",
+      "terme": "kiri",
+      "variantes": [
+        "kiru"
+      ],
+      "categories": [
+        "autre"
+      ],
+      "definition": "Coupe (de kiri : couper) ; ushiro kiri otoshi : projection arrière par traction vers le bas.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "kokyu",
+      "terme": "kokyu",
+      "variantes": [
+        "kokyu ryoku"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Respiration, échange, rythme, coordination ; ASU : « the power of breath » ; kokyu ryoku : force développée grâce à une bonne utilisation du kokyu ; PRH : respiration souple, ample, libre et continue.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "kubi",
+      "terme": "kubi",
+      "variantes": [
+        "kubi"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "Cou.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "kuden",
+      "terme": "kuden",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Instruction orale / transmission verbale du maître.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "kumi-jo",
+      "terme": "kumi jo",
+      "variantes": [
+        "kumijo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Travail du bâton (jo) à deux.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "kumi-tachi",
+      "terme": "kumi tachi",
+      "variantes": [
+        "kumitachi"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Travail du sabre à deux ; les cinq premiers kata fondamentaux (AIS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "kuzushi",
+      "terme": "kuzushi",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Déséquilibre (du partenaire) ; au 6e kyu AAA : « proper kuzushi (unbalancing) and extension ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "ma-ai",
+      "terme": "ma-ai",
+      "variantes": [
+        "maai",
+        "mai ai",
+        "ma"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Distance entre les deux partenaires, distance spatiale et temporelle à gérer ; « the correct distance to be effective and not be hit » (Pinner) ; chika ma : distance courte ; tōma : grande distance.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "migi-hidari",
+      "terme": "migi / hidari",
+      "variantes": [
+        "migi",
+        "hidari",
+        "migi",
+        "hidari"
+      ],
+      "categories": [
+        "autre"
+      ],
+      "definition": "Droite / gauche.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "misogi",
+      "terme": "misogi",
+      "variantes": [
+        "meisoho",
+        "meiso-ho"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Purification / entraînement méditatif ; ASU : « purification of the mind and body by breathing and meditation » ; meisoho : questions relatives à l'entraînement de la méditation.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "mune",
+      "terme": "mune",
+      "variantes": [
+        "mune"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "Poitrine.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "mushin",
+      "terme": "mushin",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« No mind » : état d'esprit sans attachment aux résultats, où l'esprit est libre et fluide.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "musubi",
+      "terme": "musubi",
+      "variantes": [
+        "ki musubi"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Liaison / unité des opposés (« opposites are but different images of the same reality ») ; ki musubi : liaison entre les deux partenaires (« nœud du Ki ») ; les deux claques au début du cours symbolisent cette unité.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "naginata",
+      "terme": "naginata",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Sorte de hallebarde recourbée (fauchard) ; désigne aussi l'art martial principalement pratiqué par les femmes.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "ninnin-dori",
+      "terme": "ninnin dori",
+      "variantes": [
+        "tanzuke",
+        "sanninzuke"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Travail avec deux uke aux attaques nommées (Pinner) ; équivalent du tanzuke/sanninzuke randori.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "obi",
+      "terme": "obi",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Ceinture.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "okinaga",
+      "terme": "okinaga",
+      "variantes": [],
+      "categories": [
+        "autre"
+      ],
+      "definition": "Exercice de respiration/coordination du kokyu ho (élément listé par AIS et KRS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "onegai-shimasu",
+      "terme": "onegai shimasu",
+      "variantes": [
+        "onegaishimasu",
+        "onegai shimas"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« S'il vous plaît / je vous fais une requête » : phrase dite par les élèves au début du cours en saluant ; dit par l'enseignant : « faites ce qu'on attend de vous / recevez mon enseignement ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Beginners-Guide_griffithaikido.com.au.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "randori",
+      "terme": "randori",
+      "variantes": [],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "« Seizing chaos » : travail libre et continu contre plusieurs attaquants (3 attaquants au 1er kyu, randori à 2 chez AFA/tanzinke…) ; frappe-rapid « all-out » simultaneous attacks (USAF).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "2011_kyu_requirements.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "rei",
+      "terme": "rei",
+      "variantes": [
+        "ritsurei",
+        "ritsu rei",
+        "za rei",
+        "zarei"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Salut ; ritsurei : salut debout ; za rei / zarei : salut à genoux (plus formel).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "reishiki",
+      "terme": "reishiki",
+      "variantes": [
+        "reigi"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Étiquette, règles de comportement dans le dojo ; pour l'ASU, « rei » + « gi » : le respect manifesté.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "sayu-undo",
+      "terme": "sayu undo",
+      "variantes": [
+        "sayu choyaku undo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "« Left and right exercise » : extension des bras à gauche et à droite en descendant les hanches ; variante avec pas.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "shimoseki",
+      "terme": "shimoseki",
+      "variantes": [
+        "shimoza"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Siège inférieur » : côté gauche face au kamiza (débutants) ; shimoza : le mur bas, opposé au kamiza, où les élèves s'assoient.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "shinai",
+      "terme": "shinai",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Sabre d'entraînement composé de lamelles de bambou (kendō) ; ASU : « split bamboo practice sword ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "shomen",
+      "terme": "shomen",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "De face ; dans le dojo : le mur/côté vers lequel on s'incline (voir kamiza).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "shomenuchi-ikkyo-undo",
+      "terme": "shomenuchi ikkyo undo",
+      "variantes": [
+        "ikkyo undo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Exercice consistant à lever et abaisser les bras comme pour couper avec un sabre ; PRH : pousser, monter, pivoter ou couper en utilisant l'appui de la base et la poussée des hanches.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "shoshin",
+      "terme": "shoshin",
+      "variantes": [
+        "beginner's mind"
+      ],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Esprit de débutant » : sincérité / engagement du débutant (« beginner's mind » de Griffith ; « shoshin » du manuel AAA).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "Beginners-Guide_griffithaikido.com.au.pdf"
+      ]
+    },
+    {
+      "id": "shugyo",
+      "terme": "shugyo",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Entraînement physique/intense visant à perfectionner le caractère ; ASU : le travail quotidien pour affiner l'esprit (honing mind).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "suburi",
+      "terme": "suburi",
+      "variantes": [
+        "suburito"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Exercice individuel de frappes répétitives / « empty swing » au sabre ou au bâton ; suburito : bokken lourd utilisé pour le suburi.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "2011_kyu_requirements.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "tachi",
+      "terme": "tachi",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Grand sabre japonais (porté tranchant vers le bas) ; AFA : « sabre long, porté au côté gauche, tranchant vers le bas ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "taisabaki-toshu",
+      "terme": "taisabaki toshu",
+      "variantes": [
+        "tai sabaki toshu"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Exercices de corps à mains nues (toshu = sans arme) contre munetsuki, shomenuchi, yokomenuchi ; la variante avec bokken (« sword exercises ») complète.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "tanto",
+      "terme": "tanto",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Couteau / poignard d'entraînement : poignée ~10 cm, lame ~20 cm (MAN) ; AFA : « poignard japonais de longueur inférieure à 30 cm ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "tatami",
+      "terme": "tatami",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Nattes épaisses (originalement de paille de riz) recouvrant le sol ; le tapis d'entraînement des arts martiaux.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "tegatana",
+      "terme": "tegatana",
+      "variantes": [
+        "tegatana"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "« Sabre-main » : tranchant de la main ; la manière dont le bras et les mains sont utilisés pour se déplacer et frapper.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "tekubi-kosa-undo",
+      "terme": "tekubi kosa undo",
+      "variantes": [
+        "tekubi johko kosa undo",
+        "Tekubi Johko Kosa Undo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "« Crossing the wrists exercise » : exercice de croisement des poignets, variations haute et basse.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "tenkan-undo",
+      "terme": "tenkan undo",
+      "variantes": [],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Exercice de pivots (tenkan) : « Spinning change exercise » ; chez AAA : pivot direct et variante avec pas.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "tokonoma",
+      "terme": "tokonoma",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "Coin d'honneur du dojo (niche avec calligraphie/flowers) vers lequel on salue en entrant et en sortant ; équivalent fonctionnel du kamiza/shomen dans l'étiquette PRH.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "PRH",
+          "texte": "utilise « tokonoma » là où les autres sources disent kamiza/shomen"
+        }
+      ],
+      "sources": [
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "ude",
+      "terme": "ude",
+      "variantes": [
+        "ude"
+      ],
+      "categories": [
+        "corps"
+      ],
+      "definition": "Bras.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "udeuri-undo",
+      "terme": "udeuri undo",
+      "variantes": [
+        "udeuri choyaku undo",
+        "Udefuri Undo",
+        "Udefuri choyaku undo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "« Swinging the arms exercise » : balancement des bras à gauche et à droite ; variante avec pas et rotation.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "undo",
+      "terme": "undo",
+      "variantes": [
+        "undo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Exercice.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "ushirotori-undo",
+      "terme": "ushirotori undo",
+      "variantes": [
+        "ushiro tekubitori undo"
+      ],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "« Grasped from behind exercise » / « Wrists grasped from behind exercise » : exercices de saisie par derrière (variantes zenshin et kotai chez AAA).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "wakizashi",
+      "terme": "wakizashi",
+      "variantes": [],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Sabre court japonais (plus court que le katana).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "yame",
+      "terme": "yame",
+      "variantes": [],
+      "categories": [
+        "autre"
+      ],
+      "definition": "« Stop, fin ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "zanshin",
+      "terme": "zanshin",
+      "variantes": [],
+      "categories": [
+        "concepts"
+      ],
+      "definition": "« Remaining mind » : continuité de la concentration, de l'énergie et de la vigilance après l'exécution d'une technique ; attitude de contrôle et de vigilance qui suit la technique.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "zengo-undo",
+      "terme": "zengo undo",
+      "variantes": [],
+      "categories": [
+        "exercices"
+      ],
+      "definition": "Shomenuchi ikkyo undo avec pivot à 180°.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "zori",
+      "terme": "zori",
+      "variantes": [
+        "zoori"
+      ],
+      "categories": [
+        "armes"
+      ],
+      "definition": "Sandales (portées pour entrer dans le dojo, retirées avant le tapis).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "1er-kyu",
+      "terme": "1er kyu",
+      "variantes": [
+        "ikkyu",
+        "1st kyu"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Dernier grade kyu avant la ceinture noire ; ceinture marron conservée (règle FFAAA/AFA).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "7e-kyu",
+      "terme": "7e kyu",
+      "variantes": [
+        "7th kyu",
+        "septième kyu"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Premier grade kyu des programmes AAA/Ki-Rei-Shinkan, ancré à ce programme ; ceinture blanche à bande (AAA/Jyushinkan 2010), signalée comme telle.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AIS p. 23 (AAA/Jyushinkan)",
+          "texte": "attribue le jaune au 6e kyu et le blanc à bande au 7e"
+        },
+        {
+          "source": "AFA p. 6 ; PIN p. 3",
+          "texte": "attribuent le jaune au 5e kyu"
+        }
+      ],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "ceintures-des-kyu-couleurs",
+      "terme": "ceintures des kyu (couleurs)",
+      "variantes": [
+        "graded ceinture"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Séquence des ceintures kyu, canonique FFAAA/AFA : jaune (5e kyu) → orange (4e kyu) → verte (3e kyu) → bleue (2e kyu) → marron (1er kyu).",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AIS p. 23 (AAA/Jyushinkan)",
+          "texte": "6e kyu = jaune, 7e = blanc à bande (variante du programme)"
+        }
+      ],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "dan",
+      "terme": "dan",
+      "variantes": [],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Degré de ceinture noire, de grade en grade ; pas d’échelle maximale canonique dans le corpus.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AFA",
+          "texte": "« degré dans la ceinture noire allant de 1 à 10 » — variante AFA ; les autres sources donnent des délais entre grades sans échelle maximale explicite"
+        }
+      ],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "kyu",
+      "terme": "kyu",
+      "variantes": [
+        "kyu grade"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Grade décerné avant les grades dan (ceinture de couleur) ; dans le manuel FFAB, six degrés kyu à atteindre avant le premier dan, à ne pas prendre hiérarchiquement.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "nidan",
+      "terme": "nidan",
+      "variantes": [
+        "2e dan"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Deuxième grade dan. Délai canonique FFAAA : 2 ans après le 1er dan.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "FFH p. 20",
+          "texte": "2 ans après 1er dan"
+        },
+        {
+          "source": "guide FFAAA actuel (FFG p. 13)",
+          "texte": "2 ans de session à session"
+        },
+        {
+          "source": "ASU p. 10",
+          "texte": "30 mois et ~400 h après shodan"
+        }
+      ],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "sandan",
+      "terme": "sandan",
+      "variantes": [
+        "3e dan"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Troisième grade dan.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "shodan",
+      "terme": "shodan",
+      "variantes": [
+        "1er dan",
+        "ikkyu -> shodan"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Premier grade dan, littéralement « débutant » : la ceinture noire marque le début du vrai apprentissage, pas la maîtrise. Délai canonique FFAAA : 12 mois après le 1er kyu.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "ASU p. 10",
+          "texte": "120 h et 12 mois après ikkyu"
+        },
+        {
+          "source": "AFA p. 34",
+          "texte": "12 mois être 1er kyu + 4-5 ans de pratique"
+        }
+      ],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "yondan",
+      "terme": "yondan",
+      "variantes": [
+        "4e dan"
+      ],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Quatrième grade dan.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "yudansha",
+      "terme": "yudansha",
+      "variantes": [],
+      "categories": [
+        "grades"
+      ],
+      "definition": "Pratiquant titulaire d'un grade dan (ceinture noire).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "agura-no-shisei",
+      "terme": "agura no shisei",
+      "variantes": [
+        "agura"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Position assise jambes croisées (en tailleur), pied droit posé au sol devant le gauche.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "ai-hanmi",
+      "terme": "ai hanmi",
+      "variantes": [
+        "aihammi",
+        "ai hammi",
+        "ahanmi"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Même garde : les deux partenaires présentent le même profil, même pied devant ; saisie du poignet opposé dans ce contexte (ai hanmi katate dori).",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "corpus",
+          "texte": "orthographes : aï hammi / aihanmi / aihammi / ai hanmi"
+        }
+      ],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "ayumi-ashi",
+      "terme": "ayumi ashi",
+      "variantes": [
+        "ayumi ashI"
+      ],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Déplacement en pas de marche normale, une jambe après l'autre.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "banzai-no-kamae",
+      "terme": "banzai no kamae",
+      "variantes": [
+        "banzai no kamae"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Garde banzai : shizentai bras levés (au-dessus de la tête).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "chudan",
+      "terme": "chudan",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Niveau moyen.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "gedan",
+      "terme": "gedan",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Niveau bas.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "gyaku-hanmi",
+      "terme": "gyaku hanmi",
+      "variantes": [
+        "gyaku hammi"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Garde inverse / opposée : les partenaires présentent des profils opposés (pieds contraires) ; katate dori en gyaku hanmi = saisie du poignet correspondant.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "hanmi",
+      "terme": "hanmi",
+      "variantes": [
+        "hanmi no kamae"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Garde du « demi-corps », position asymétrique de base : un côté (pied/épaule) en avant ; stable mais souple, elle contient le ki et structure toute la technique. Pour l'ASU : « posture triangulaire détendue, stable et souple ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "hanmi-handachi-waza",
+      "terme": "hanmi handachi waza",
+      "variantes": [
+        "hammi handachi waza",
+        "hanmi hantachi waza"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Techniques exécutées à genoux (tori) contre un attaquant debout (uke) ; han = moitié, mi = corps, dachi = debout.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "hanza",
+      "terme": "hanza",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Position assise en tailleur, admise quand les genoux sont blessés.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "henka",
+      "terme": "henka",
+      "variantes": [
+        "tai no henka"
+      ],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Changement : changement de direction sans bouger les jambes mais en faisant pivoter les pieds (livret) ; changement de posture sans bouger les pieds (guide FFAAA) ; rotation du corps (manuel FFAB). Henka waza : enchaînements/variations, passage libre d'une technique à une autre.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "irimi",
+      "terme": "irimi",
+      "variantes": [
+        "iri"
+      ],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Entrée : action d'entrer droit sur / à travers le centre de l'adversaire en esquivant, sans pensée de fuite ; pour le manuel FFAB : avancer, entrer, attaquer sans peur ; point essentiel de l'aïkido.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "jodan",
+      "terme": "jodan",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Niveau haut.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "kamae",
+      "terme": "kamae",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Garde, posture de readiness ; pour le manuel FFAB : « construction, garder-construire, préparer, attendre », détente et attention, contient les pouvoirs du ki.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "mae",
+      "terme": "mae",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Devant.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "naname",
+      "terme": "naname",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "En biais.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "omote",
+      "terme": "omote",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Positif, devant, endroit, direct ; « Omote : devant / Ura : derrière » (AFA) ; recto (omote prend l'attaque sans la laisser se développer) vs verso (ura prolonge, détourne et guide l'action à l'extérieur) (FFFAA guide).",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "guide FFFAA",
+          "texte": "omote/ura plutôt « recto/verso, pile/face » que « positif/négatif »"
+        },
+        {
+          "source": "AAA",
+          "texte": "omote = « to the front », ura = « to the rear »"
+        }
+      ],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "sankakutai",
+      "terme": "sankakutai",
+      "variantes": [
+        "san kaku ho"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Position de garde « triangulaire » : pieds de manière que les lignes talon-orteils forment un triangle (san = 3, kaku = côtés, ho = direction).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "seiza",
+      "terme": "seiza",
+      "variantes": [
+        "seisa",
+        "saeza",
+        "kissa"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Position à genoux, assis sur les talons, jambes pliées sous les cuisses ; position formelle de méditation et de départ de nombreuses techniques. Le livret jeunes ajoute « orteils en culture » (orteils à plat). Le terme seiza est accepté sous « suwari waza », avec la nuance « pieds non armés » (décision du mainteneur).",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "corpus",
+          "texte": "variantes orthographiques : seiza / seisa (Memento) / saeza (glossaire AFA) / kissa (livret jeunes, « à genoux sur les orteils »)"
+        }
+      ],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "shikko",
+      "terme": "shikko",
+      "variantes": [],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Déplacement à genoux (marche à genoux), avec pivots ; manière de se déplacer sur le tapis à genoux.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf"
+      ]
+    },
+    {
+      "id": "shisei",
+      "terme": "shisei",
+      "variantes": [
+        "seisi"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Attitude, posture correcte du corps ; pour le manuel FFAB, attitude à respecter : tête dans l'axe de la colonne, épaules détendues, dos droit, genoux orientés vers l'extérieur.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "shizentai",
+      "terme": "shizentai",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Position naturelle debout, pieds à la largeur des épaules ; posture de base sans garde marquée.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "sokumen",
+      "terme": "sokumen",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "De biais.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "soto",
+      "terme": "soto",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Extérieur.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "suwari-waza",
+      "terme": "suwari waza",
+      "variantes": [
+        "suwariwaza",
+        "suwarawaza"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Techniques exécutées à genoux, les deux partenaires à genoux (seiza) ; pour l'ASU : techniques débutant en seiza exécutées depuis les genoux.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "tachi-waza",
+      "terme": "tachi waza",
+      "variantes": [
+        "tachiwaza",
+        "tachiwaza"
+      ],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Techniques exécutées debout, les deux partenaires debout.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "tai-sabaki",
+      "terme": "tai sabaki",
+      "variantes": [
+        "taisabaki",
+        "taisabaki ho",
+        "tai sabaki ho"
+      ],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Déplacement / mouvement du corps (tai = corps) pour se mettre en position favorable : mouvement circulaire de fusion fondamentale, combinaison d'irimi et de tenkan ; Pinner le décrit comme l'art de « ne pas être là » (tai sabaki positif et négatif).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "tenkan",
+      "terme": "tenkan",
+      "variantes": [],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Rotation / pivot : déplacement en pivotant autour du pied avant, le corps tourne à 180° ; pour le Memento : « to convert, divert » — sortir de la ligne d'attaque, le centre traverse l'espace. Écriture japonaise présente dans le PDF : 転換 (Memento, p.15).",
+      "ecriture_japonaise": {
+        "texte": "転換",
+        "origine": "corpus",
+        "source": "Memento Julien - aikido-et-musubi-rhone-alpes.pdf, p. 15",
+        "statut": "verifiee"
+      },
+      "divergences": [
+        {
+          "source": "AIS p. 16",
+          "texte": "tenkan/irimi désignent les variations de projection, omote/ura celles d’immobilisation"
+        },
+        {
+          "source": "autres sources du corpus",
+          "texte": "les traitent comme déplacements indifférenciés"
+        }
+      ],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "tsugi-ashi",
+      "terme": "tsugi ashi",
+      "variantes": [
+        "tsugiashi",
+        "suriashi"
+      ],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Pas glissé : déplacement en glissant les pieds sans passer une jambe devant l'autre ; pour Pinner, mouvement de retrait (opposé de ubi ashi) terminé souvent par un tsuki.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "ubi-ashi",
+      "terme": "ubi ashi",
+      "variantes": [],
+      "categories": [
+        "deplacements"
+      ],
+      "definition": "Avancement en gardant le centre et la posture : le pied avant et la main du même côté drives en avant, le pied arrière rejoint pour rester « on posture » ; sert à entrer dans une attaque ou combler l'espace avec uke.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "uchi",
+      "terme": "uchi",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Intérieur ; uchi : frapper/couper (dans shomen uchi, yokomen uchi).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "ura",
+      "terme": "ura",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Négatif, derrière, revers, face cachée ; techniques exécutées en entrant derrière l'adversaire (ura waza).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "ushiro",
+      "terme": "ushiro",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Arrière, derrière, par l'arrière.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "yoko",
+      "terme": "yoko",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Côté.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "zagi",
+      "terme": "zagi",
+      "variantes": [],
+      "categories": [
+        "positions"
+      ],
+      "definition": "Posture assise « active » (assis en seiza prêt au travail) ; dans le texte Hombu, le zagi kokyuho est un exercice assis.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "Hombu dojo.txt"
+      ]
+    },
+    {
+      "id": "aikidoka",
+      "terme": "aikidoka",
+      "variantes": [
+        "aikido-ka"
+      ],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Personne qui pratique l'aïkido.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "budoka",
+      "terme": "budoka",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Praticien de budo.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "bushi",
+      "terme": "bushi",
+      "variantes": [
+        "samurai"
+      ],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Guerrier, membre de la classe militaire (samouraï) ; samurai : étymologiquement « celui qui a le devoir de servir/protiger la société ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "asuhandbook.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "deshi",
+      "terme": "deshi",
+      "variantes": [
+        "uchideshi"
+      ],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Élève, disciple ; uchideshi : disciple résident, entraîné à plein temps au dojo.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "doshu",
+      "terme": "doshu",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "« Maître de la voie », grand maître d'une école ; titre actuellement porté par le fils du fondateur.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "kaiso",
+      "terme": "kaiso",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Fondateur.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "kohai",
+      "terme": "kohai",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Élève plus jeune, celui qui a commencé après vous ; deserving de votre aide.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "o-sensei",
+      "terme": "o-sensei",
+      "variantes": [
+        "O Sensei"
+      ],
+      "categories": [
+        "roles"
+      ],
+      "definition": "« Vénérable maître » : titre désignant le fondateur de l'aïkido, Morihei Ueshiba.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "sempai",
+      "terme": "sempai",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Élève plus ancien, celui qui a commencé l'aïkido avant vous ; mérite respect et soutien.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "sensei",
+      "terme": "sensei",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Professeur, enseignant ; littéralement « celui né avant » (entrant sur la voie avant l'élève).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "shihan",
+      "terme": "shihan",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Professeur de très haut grade, « enseignant d'enseignants » ; grand maître.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "tori",
+      "terme": "tori",
+      "variantes": [
+        "nage",
+        "shite"
+      ],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Celui qui exécute la technique, le défenseur ; appelé aussi nage (celui qui projette) ou shite.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "uke",
+      "terme": "uke",
+      "variantes": [
+        "aite"
+      ],
+      "categories": [
+        "roles"
+      ],
+      "definition": "Celui qui attaque puis reçoit la technique et chute ; le partenaire. Le manuel FFAB appelle « aïte » ce partenaire (« la main en face »).",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "FFAB (MAN p. 8)",
+          "texte": "définit « aïte » comme le partenaire ; les autres sources ne retiennent que uke"
+        }
+      ],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "waka-sensei",
+      "terme": "waka sensei",
+      "variantes": [],
+      "categories": [
+        "roles"
+      ],
+      "definition": "« Jeune maître » : fils du maître, tandis que celui-ci est encore vivant.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "ai-hanmi-katate-dori",
+      "terme": "ai hanmi katate dori",
+      "variantes": [
+        "aihammi katate dori",
+        "ai hammi katate dori",
+        "ai hanmi katatedori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie d'un poignet en même garde (ai hanmi) : prise d'un poignet opposé à une main.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "ashi-barai",
+      "terme": "ashi barai",
+      "variantes": [
+        "ashibarai"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Balayage (des jambes).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "bokken-dori-tachi-tori",
+      "terme": "bokken dori / tachi tori",
+      "variantes": [
+        "tachi dori",
+        "tachi tori",
+        "bokken dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Désarmement de l'attaquant armé de bokken / sabre : travail à mains nues contre sabre.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "dori",
+      "terme": "dori",
+      "variantes": [
+        "tori",
+        "dori-a"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisir, attraper ; saisie.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "eri-dori",
+      "terme": "eri dori",
+      "variantes": [
+        "eridori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie du col (eri = col).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "gyaku-hanmi-katate-dori",
+      "terme": "gyaku hanmi katate dori",
+      "variantes": [
+        "gyaku hammi katate dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie d'un poignet en garde inverse (gyaku hanmi) : prise du poignet correspondant (main droite / main gauche).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "hiji-dori",
+      "terme": "hiji dori",
+      "variantes": [
+        "hijidori",
+        "ryohijitori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie du coude ; ryo hiji dori : saisie des deux coudes.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "jo-dori-jo-tori",
+      "terme": "jo dori / jo tori",
+      "variantes": [
+        "jo tori",
+        "jo dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Désarmement de l'attaquant armé de jo : travail à mains nues contre bâton.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "kata-dori",
+      "terme": "kata dori",
+      "variantes": [
+        "katatori",
+        "katadori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie de l'épaule (kata = épaule ; mais AAA : katatori = grasp the shoulder OR lapel) ; AFA : prise d'une manche à hauteur de l'épaule.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "Memento, MAN",
+          "texte": "kata = épaule"
+        },
+        {
+          "source": "AIS p. 29",
+          "texte": "glossaire AAA : katatori = « shoulder or lapel » — recouvrement avec mune dori"
+        }
+      ],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "katate-dori",
+      "terme": "katate dori",
+      "variantes": [
+        "katatedori",
+        "katator[i] dori",
+        "kakatedori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie d'un poignet (katate = poignet / avant-bras) d'une seule main ; « one-handed wrist grab » (ASU) ; dans le manuel FFAB, katate = poignet.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "KYU2011, USAF",
+          "texte": "distinguent katate dori (poignet) de katatedori ; l’OCR du texte Hombu lit « Kakatedori shihonage » (variante orthographique)"
+        }
+      ],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "2011_kyu_requirements.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "katate-kosatori",
+      "terme": "katate kosatori",
+      "variantes": [
+        "katatekosatori",
+        "katate kosadori",
+        "katatekosadori",
+        "kosa dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie croisée des deux poignets / « cross-hand wrist grab » : une main saisit le poignet, l'autre prend le coude ou le revers ; ASU : kosa dori = cross hand grab.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf",
+        "Beginners-Guide_griffithaikido.com.au.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "katate-ryote-dori",
+      "terme": "katate ryote dori",
+      "variantes": [
+        "morote dori",
+        "katateryotetori",
+        "katatedori ryote mochi"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie d'un seul poignet par les deux mains de l'attaquant (prise d'un poignet à deux mains) ; ASU : katate dori ryote mochi.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "PRH p. 20",
+          "texte": "définit « katate ryote dori » comme « saisie de l’avant-bras à deux mains »"
+        }
+      ],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "kote",
+      "terme": "kote",
+      "variantes": [],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Poignet (articulation) ; PRH : « kote : poignet (articulation) ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "kubishime",
+      "terme": "kubishime",
+      "variantes": [
+        "kubi shime",
+        "kubi-jime"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Étranglement / saisie du cou ; ASU : « a choke hold ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "mune-dori",
+      "terme": "mune dori",
+      "variantes": [
+        "muna dori",
+        "munadori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie du revers / de la poitrine du keikogi à une main (mune = poitrine) ; AFA : « saisie du revers à une main » ; PRH : « saisie du Keikogi au niveau de la poitrine ».",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AIS",
+          "texte": "mune = poitrine"
+        },
+        {
+          "source": "sources françaises du corpus",
+          "texte": "traduisent par « revers » (partie haute du keikogi) ; Memento glose « muna : revers »"
+        }
+      ],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "ryo-sode-dori",
+      "terme": "ryo sode dori",
+      "variantes": [
+        "ryo sodedori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux coudes / des deux manches.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf"
+      ]
+    },
+    {
+      "id": "ryokata-dori",
+      "terme": "ryokata dori",
+      "variantes": [
+        "ryo kata dori",
+        "ryokatatori",
+        "ushiro ryokatotori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux épaules ; ushiro ryokatotori : saisie des deux épaules par derrière ; USAF : « Both shoulders held from behind ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "techniquesgrades.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "ryomune-dori",
+      "terme": "ryomune dori",
+      "variantes": [
+        "ryo mune dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux revers / de la poitrine à deux mains.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "ryote-dori",
+      "terme": "ryote dori",
+      "variantes": [
+        "ryotedori",
+        "ryotetori",
+        "ryo te dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux poignets / des deux mains d'une seule personne ; pour le PRH : « RYO indique que les deux côtés sont saisis à la fois ».",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "AFA, MAN",
+          "texte": "« deux poignets »"
+        },
+        {
+          "source": "Pinner p. 15",
+          "texte": "assimile « Ryote Dori » à « Ryo Katate Dori » (un seul poignet saisi à deux mains)"
+        },
+        {
+          "source": "PRH",
+          "texte": "ryote = les deux côtés saisis"
+        }
+      ],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "Hombu dojo.txt",
+        "GuidedudebutantFFAAA_historique.pdf"
+      ]
+    },
+    {
+      "id": "shime",
+      "terme": "shime",
+      "variantes": [
+        "jime"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Étrangler / serrage (kubishime) ; « shime - choking or strangling » (AIS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "sode-dori",
+      "terme": "sode dori",
+      "variantes": [
+        "sodedori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie de la manche au niveau du coude / du bras (sode = manche) ; Memento : « saisie du coude (sode : coude) ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "tanto-dori-tanto-tori",
+      "terme": "tanto dori / tanto tori",
+      "variantes": [
+        "tanto tori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Techniques contre couteau / désarmement de l'attaquant armé de tanto.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "tekubi",
+      "terme": "tekubi",
+      "variantes": [
+        "kote",
+        "tekubi-dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Poignet / avant-bras ; AAA : « wrist (lit. throat of the hand) » ; le livret jeunes glose kote = poignet ; ASU : kote = back of hand.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "ASU",
+          "texte": "kote vs tekubi tous deux traduits « poignet » ; ASU restreint kote au dos de la main"
+        }
+      ],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "asuhandbook.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-hijitori",
+      "terme": "ushiro hijitori",
+      "variantes": [
+        "ushiro hijidori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux coudes par derrière (AAA : « both elbows grabbed from behind »).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-katate-dori-kubi-shime",
+      "terme": "ushiro katate dori kubi shime",
+      "variantes": [
+        "ushiro katatedori kubishime",
+        "ushiro katadori kubi shime"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Étranglement par l'arrière : d'une main saisie d'un poignet par derrière, de l'autre étranglement par la saisie du revers du keikogi (kubi = cou, shime = étrangler) ; Pinner : « From Behind, one arm around the neck, the other hand gripping a wrist ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-mune-dakishime",
+      "terme": "ushiro mune dakishime",
+      "variantes": [
+        "ushiro hadakajime",
+        "ushiro hagajime"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Étreinte / enlacement de la poitrine par derrière (bear hug) ; MAN (OCR) : « USHIRO HAGA JIME : enlacement de la poitrine par l'arrière ».",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "manuel FFAB (OCR)",
+          "texte": "orthographe incertaine (« ushiro hagajime »)"
+        },
+        {
+          "source": "Pinner",
+          "texte": "« Ushiro Mune Dakishime »"
+        }
+      ],
+      "sources": [
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-ryohiji-dori",
+      "terme": "ushiro ryohiji dori",
+      "variantes": [
+        "ushiro ryohijitori",
+        "ushiro ryo hiji dori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux coudes par derrière ; MAN : « saisie des coudes par l'arrière (manches) ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-ryote-dori",
+      "terme": "ushiro ryote dori",
+      "variantes": [
+        "ushiro ryotedori"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux poignets par derrière.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-tekubitori",
+      "terme": "ushiro tekubitori",
+      "variantes": [
+        "ushiro tekubidori",
+        "ushirote"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Saisie des deux poignets par derrière ; « Wrists grasped from behind » (KYU2011) ; AAA : « both wrists grabbed from behind ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-waza",
+      "terme": "ushiro waza",
+      "variantes": [
+        "ushiro wasa"
+      ],
+      "categories": [
+        "saisies"
+      ],
+      "definition": "Techniques sur attaques par derrière ; désigne aussi bien les saisies arrière que les techniques exécutées face à une attaque arrière ; MAN : « technique sur attaque arrière ».",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "aiki-otoshi",
+      "terme": "aiki otoshi",
+      "variantes": [
+        "aikidoshi",
+        "aiki otoshi"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection vers l'arrière : sur saisie des épaules par derrière, saisie des genoux d'aïte puis projection (MAN) ; apparentée au kokyu nage mais avec saisie des jambes (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "bokuto-waza-jo-waza",
+      "terme": "bokuto waza / jo waza",
+      "variantes": [
+        "jo waza",
+        "bokuto waza"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques exécutées avec le bokken / le jo (USAF nomenclature).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "buki-waza",
+      "terme": "buki waza",
+      "variantes": [
+        "buki-waza"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques d'armes.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "gaeshi",
+      "terme": "gaeshi",
+      "variantes": [
+        "kaeshi"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Torsion, retournement, enroulement ; PRH : « GAESHI : enrouler » ; kaeshi waza : techniques de contre-prise / contre-attaque.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "ganseki-otoshi",
+      "terme": "ganseki otoshi",
+      "variantes": [
+        "ganseki otoshi"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Boulder-drop » : projection nommée dans le glossaire AAA (aucune définition détaillée dans le corpus).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "gokyo",
+      "terme": "gokyo",
+      "variantes": [
+        "gokyo",
+        "5e enseignement"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Cinquième enseignement » : technique particulière sur attaque au couteau, même principe que ikkyo ura mais contrôle du poignet différent (MAN) ; variante de ikkyo ura sur attaque couteau (PRH) ; « fifth teaching » (KYU2011).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "henka-waza",
+      "terme": "henka waza",
+      "variantes": [
+        "henka-waza"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Variations / enchaînements : passage libre d'une technique à une autre (l'examinateur nomme la première).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "hiji-kime-osae",
+      "terme": "hiji kime osae",
+      "variantes": [
+        "hijikimeosae",
+        "hiji kime osame",
+        "blocage du coude"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Immobilisation par blocage du coude en action inverse (MAN) ; variante de nikkyo avec « armlock » sur le coude tendu (PRH) ; HIJI = coude, OSAE = immobilisation.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "ikkyo",
+      "terme": "ikkyo",
+      "variantes": [
+        "ichiyo",
+        "ikkyo omote",
+        "ikkyo ura",
+        "1er enseignement"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Premier enseignement » : contrôle du coude en cercle (MAN) ; torsion simultanée du poignet et du coude pour faire chuter aïte à plat ventre, immobilisation bras au sol et épaule étendue vers la tête (PRH) ; « first teaching » avec pin (KYU2011).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "asuhandbook.pdf",
+        "Hombu dojo.txt",
+        "GuidedudebutantFFAAA_historique.pdf"
+      ]
+    },
+    {
+      "id": "irimi-nage",
+      "terme": "irimi nage",
+      "variantes": [
+        "iriminage",
+        "iri-mi-nage",
+        "projection en entrant"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Projection en entrant » : projection en entrant dans le centre (IRI = centre/entrer, MI = corps) (MAN) ; vrille de tout le corps autour de l'axe de la colonne pour chute arrière (PRH) ; « entering throw » (KYU2011, AIS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "Hombu dojo.txt"
+      ]
+    },
+    {
+      "id": "irimi-tenkan",
+      "terme": "irimi tenkan",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Combinaison irimi + tenkan : nom d'une forme de projection dans les listes de techniques (TEC, MEM) et du mouvement de pivot associé.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "techniquesgrades.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "juji-garami",
+      "terme": "juji garami",
+      "variantes": [
+        "juji-garami",
+        "juji garami nage"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection sur bras liés en croix : JUJI = croix, GARAMI = lier/nouer/maintenir ; projection en avant (MAN) ; projection en chute avant par contrôle des bras croisés (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "jujinage",
+      "terme": "jujinage",
+      "variantes": [
+        "juujinage",
+        "jiujinage"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection par bras croisés en forme du chiffre 10 japonais (croix) : « Entwining the arms in the shape of the Japanese number 10 and throwing » (KYU2011) ; « crossed-arms throw » (AIS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "kaeshi-waza",
+      "terme": "kaeshi waza",
+      "variantes": [
+        "kaeshi-waza"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques de contre-prise : uke applique la technique à nage (ex. sankyo contre nikyo).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "kaiten-nage",
+      "terme": "kaiten nage",
+      "variantes": [
+        "kaitennage",
+        "kaiten age",
+        "rotary throw",
+        "projection par une rotation"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection rotatoire / « rotary throw » ; déstabilisation par poussée du poignet, remontée du bras à la verticale, pivot du corps autour de la tête (PRH) ; « Rotary throw. Tenkan variation required » (KYU2011).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "kansetsu-waza",
+      "terme": "kansetsu waza",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques de clavicule / de blocage des articulations (joint locking).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "kihon-waza",
+      "terme": "kihon waza",
+      "variantes": [
+        "kihon"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques fondamentales / de base ; ASU : les kihon waza et les principes fondamentaux sont les mêmes pour tous les styles d'aïkido.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf"
+      ]
+    },
+    {
+      "id": "kokyu-ho",
+      "terme": "kokyu ho",
+      "variantes": [
+        "kokyuho",
+        "kokyu-ho",
+        "kokyuho"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Exercice de respiration / d'expansion de l'énergie interne » (HO = méthode, loi) (MAN) ; comprend kiai, ibuki, okinaga, misogi (KRS, AIS) ; exercice assis au poignet (Zagi kokyuho, texte Hombu).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "Hombu dojo.txt",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "kokyu-nage",
+      "terme": "kokyu nage",
+      "variantes": [
+        "kokyunage",
+        "kokyu-nage",
+        "projection par le souffle"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Projection par le souffle / l'expansion de l'énergie interne » (MAN : KO = expire, KYU = inspire) ; « timing throw » (KYU2011, AIS) ; ensemble de projections fondées sur le rythme de l'exécution sans contrainte articulaire (FFAAA) ; deux formes chez PRH (idem irimi nage ; déséquilibre avant par allongement de l'attaque).",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "MAN",
+          "texte": "étymologie : KO expire / KYU inspire"
+        },
+        {
+          "source": "AIS",
+          "texte": "« literally breath throw »"
+        },
+        {
+          "source": "FFFAA",
+          "texte": "« techniques fondées sur le rythme »"
+        }
+      ],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "Beginners-Guide_griffithaikido.com.au.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "koshinage",
+      "terme": "koshinage",
+      "variantes": [
+        "koshi nage",
+        "projection de hanches",
+        "over hip throw"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection de hanches (MAN : KOSHI = hanches) ; barrage du bas du corps en interposant les hanches pour basculer aïte (PRH) ; « hip throw » (KYU2011, AIS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf"
+      ]
+    },
+    {
+      "id": "kote-gaeshi",
+      "terme": "kote gaeshi",
+      "variantes": [
+        "kotegaeshi",
+        "kote-gaeshi",
+        "torsion du poignet"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Torsion / retournement du poignet » : enroulement du poignet sur lui-même pour provoquer une chute arrière (PRH) ; « wrist-turning throw and pin » (KYU2011) ; « back of hand out-turn, throwing technique » (AAA).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "Hombu dojo.txt"
+      ]
+    },
+    {
+      "id": "kubinage",
+      "terme": "kubinage",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Neck throw » : projection nommée dans le glossaire AAA (aucune définition détaillée dans le corpus).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "maegeri-kokyunage",
+      "terme": "maegeri kokyunage",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Kokyu nage sur mae geri (front snapping kick / timing throw, KYU2011).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "nage",
+      "terme": "nage",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection ; ASU : « a throw. One who throws » (le nom comme le rôle).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "nage-waza",
+      "terme": "nage waza",
+      "variantes": [
+        "nage-waza"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques de projection.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "asuhandbook.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "2011_kyu_requirements.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "nikkyo",
+      "terme": "nikkyo",
+      "variantes": [
+        "nikyo",
+        "niho",
+        "2e enseignement"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Deuxième enseignement » : même mouvement que ikkyo avec sollicitation des articulations du poignet, du coude et de l'épaule (MAN) ; pliure du poignet en « bec de cane » (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf",
+        "Hombu dojo.txt"
+      ]
+    },
+    {
+      "id": "osae-waza",
+      "terme": "osae waza",
+      "variantes": [
+        "katame waza",
+        "osae-waza"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques de contrôle / immobilisation sollicitant généralement les articulations ; PRH : « techniques se terminant par une immobilisation : katame waza ».",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "PRH p. 24, guide FFAAA",
+          "texte": "osae waza (immobilisation) et katame waza (contrôle articulaire) utilisés comme synonymes"
+        },
+        {
+          "source": "AIS",
+          "texte": "distingue katame-waza (pinning) et kansetsu-waza (joint locking)"
+        }
+      ],
+      "sources": [
+        "livret-jeunes-ffaaa.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf"
+      ]
+    },
+    {
+      "id": "otoshi",
+      "terme": "otoshi",
+      "variantes": [
+        "ochiru"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Faire tomber / projection (dans sumi otoshi, aiki otoshi, ushiro kiri otoshi).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "oyo-waza",
+      "terme": "oyo waza",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques avancées ou d'application (au-delà des kihon waza).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "renzoku-waza",
+      "terme": "renzoku waza",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Méthodes consistant à enchaîner une technique avec une autre variante.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf"
+      ]
+    },
+    {
+      "id": "sankyo",
+      "terme": "sankyo",
+      "variantes": [
+        "sankyo",
+        "3e enseignement"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Troisième enseignement » : ikkyo avec contrôle du tranchant de la main et mouvement de vrille (MAN) ; vrille du bras créant un déséquilibre avant (PRH) ; « third teaching » ; variations nage waza et katame waza requises (KYU2011).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "shiho-nage",
+      "terme": "shiho nage",
+      "variantes": [
+        "shihonage",
+        "shihoo nage",
+        "shi ho nage",
+        "four directions throw"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Projection dans les quatre directions » (SHI HO = 4 directions, PRH) ; « four-direction throw » (KYU2011, AIS) ; enroulement du bras sur lui-même en le faisant passer au-dessus de la tête (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "asuhandbook.pdf",
+        "Hombu dojo.txt",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "sokumen-irimi-nage",
+      "terme": "sokumen irimi nage",
+      "variantes": [
+        "sokumen iriminage",
+        "naname kokyu nage",
+        "side entering throw"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Irimi nage sur frappe de biais (sokumen = de biais) ; « side of the head entering throw » (AIS) ; FFFAA : aussi nommé naname kokyu nage.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "GuidedudebutantFFAAA_historique.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-ffaaa-guide-debutant.pdf",
+        "techniquesgrades.pdf"
+      ]
+    },
+    {
+      "id": "soto-kaiten-nage",
+      "terme": "soto kaiten nage",
+      "variantes": [
+        "soto kaiten nage"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Variante de kaiten nage par l'extérieur (mawari soto) (MAN).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf"
+      ]
+    },
+    {
+      "id": "sudori",
+      "terme": "sudori",
+      "variantes": [
+        "suudori",
+        "disappearing"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Disappearing » : glisser/disparaître sous l'attaque (KRS : « sliding under »).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "sumi-otoshi",
+      "terme": "sumi otoshi",
+      "variantes": [
+        "sumiotoshi",
+        "corner drop"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Projection par action sur le côté et contrôle des jambes » (SUMI = coin/angle, OTOSHI = tomber) (MAN) ; variante de tenchi nage avec la main du bas et blocage du talon (PRH) ; « corner-drop » (AIS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "tai-no-henko",
+      "terme": "tai no henko",
+      "variantes": [
+        "tai no henka"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Rotation du corps : travail à deux sur le changement de direction (au 6e kyu AAA : « Tai no henko as both uke and nage »).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "!USAF.testing.4.twin.2010.pdf",
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "taijutsu",
+      "terme": "taijutsu",
+      "variantes": [
+        "taijitsu",
+        "tai jutsu"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Techniques de combat à mains nues.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "tenchi-nage",
+      "terme": "tenchi nage",
+      "variantes": [
+        "tenchinage",
+        "projection ciel-terre"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Projection ciel-terre » : projection bras en extension, l'un vers le ciel (TEN), l'autre vers la terre (CHI), entrée sur le côté (MAN) ; « heaven-and-earth throw » (AIS) ; on aspire l'adversaire une main en haut, l'autre en bas (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "livret-jeunes-ffaaa.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Hombu dojo.txt"
+      ]
+    },
+    {
+      "id": "uchi-kaiten-nage",
+      "terme": "uchi kaiten nage",
+      "variantes": [
+        "uchi kaiten nage",
+        "kaiten nage uchi"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Variante de kaiten nage par l'intérieur (mawari uchi) ; projection rotatoire par le 1er principe (MAN).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "techniquesgrades.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "uchi-kaiten-sankyo",
+      "terme": "uchi kaiten sankyo",
+      "variantes": [],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Immobilisation par l'intérieur combinant uchi kaiten et sankyo (MAN).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf"
+      ]
+    },
+    {
+      "id": "ude-garami",
+      "terme": "ude garami",
+      "variantes": [
+        "ude garami"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Technique d'entrelacement du bras (arm-entwining) (AIS).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "aikido-student-manual_aikido association of America.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "ude-kime-nage",
+      "terme": "ude kime nage",
+      "variantes": [
+        "udekime nage",
+        "ude kime nage"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection en avant par blocage du coude (UDE = bras, KIME NAGE = projection) (MAN) ; « armlock » sur le coude et poussée de tout le corps (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "techniquesgrades.pdf",
+        "livret-jeunes-ffaaa.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-kiri-otoshi",
+      "terme": "ushiro kiri otoshi",
+      "variantes": [
+        "ushiro kiri otoshi"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Projection arrière par traction vers le bas (USHIRO = arrière, KIRI = couper, OTOSHI = tomber) (MAN).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "GuidedudebutantFFAAA_historique.pdf",
+        "techniquesgrades.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "waza",
+      "terme": "waza",
+      "variantes": [
+        "waza"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "Technique.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "!USAF.testing.4.twin.2010.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "yonkyo",
+      "terme": "yonkyo",
+      "variantes": [
+        "yonkio",
+        "4e enseignement"
+      ],
+      "categories": [
+        "techniques"
+      ],
+      "definition": "« Quatrième enseignement » : ikkyo avec pression de la première phalange de l'index sur la face interne de l'avant-bras, mouvement de sabre (MAN) ; levier des deux mains sur l'avant-bras avec appui sur des points sensibles (PRH).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Manuel du pratiquant web 2022.pdf",
+        "PRH_dubutant_aikido-saintgilles.be.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "techniquesgrades.pdf",
+        "Hombu dojo.txt"
+      ]
+    },
+    {
+      "id": "koho-tento-undo",
+      "terme": "koho tento undo",
+      "variantes": [],
+      "categories": [
+        "ukemi"
+      ],
+      "definition": "Exercice de roulements en avant et en arrière depuis les positions assise, à genoux et debout.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    },
+    {
+      "id": "kokyu-dosa",
+      "terme": "kokyu dosa",
+      "variantes": [
+        "renzoku kokyu dosa"
+      ],
+      "categories": [
+        "ukemi"
+      ],
+      "definition": "Exercice en seiza face au partenaire : on tend les bras, le partenaire saisit et résiste ; développe l'usage du hara, de la respiration et le « timing » (rythme) ; version continue : renzoku kokyu-dosa. Au 7e kyu AAA : kokydosa « avec pin ».",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "corpus",
+          "texte": "classé « ukemi » par proximité (exercice de réception/résistance en seiza), mais c’est avant tout un exercice de ki/rythme — voir « kokyu »"
+        }
+      ],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "!USAF.testing.4.twin.2010.pdf"
+      ]
+    },
+    {
+      "id": "mae-ukemi",
+      "terme": "mae ukemi",
+      "variantes": [
+        "mae ukemi breakfall",
+        "mae ukemi rolling",
+        "mai ukemi"
+      ],
+      "categories": [
+        "ukemi"
+      ],
+      "definition": "Chute avant : chute avant avec claque (breakfall) et roulement avant complet, depuis la position debout et à genoux ; chez Pinner « forward roll » qui est en réalité un roulement latéral.",
+      "ecriture_japonaise": null,
+      "divergences": [
+        {
+          "source": "Pinner p. 5",
+          "texte": "le « mae ukemi » est décrit comme un roulement de côté"
+        },
+        {
+          "source": "autres sources du corpus",
+          "texte": "chute avant + roulement"
+        }
+      ],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "soft-breakfall",
+      "terme": "soft breakfall",
+      "variantes": [],
+      "categories": [
+        "ukemi"
+      ],
+      "definition": "Chute « douce » : exercice de chute souple depuis un roulement avant (3e kyu), depuis kotegaeshi (2e kyu) et shihonage (1er kyu).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf"
+      ]
+    },
+    {
+      "id": "ukemi",
+      "terme": "ukemi",
+      "variantes": [
+        "ukemi waza"
+      ],
+      "categories": [
+        "ukemi"
+      ],
+      "definition": "Littéralement « recevoir le corps » : l'art de tomber et de recevoir la technique sans blessure (chutes, roulements, claques) ; premier et plus important pas du développement technique — l'aïkido « meurt » sans bon ukemi.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "asuhandbook.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "Fascicule-debutant-carnet-rouge AFA.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf",
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-ffaaa-guide-debutant.pdf"
+      ]
+    },
+    {
+      "id": "ushiro-ukemi",
+      "terme": "ushiro ukemi",
+      "variantes": [
+        "ushiro ukemi breakfall",
+        "ushiro ukemi rolling"
+      ],
+      "categories": [
+        "ukemi"
+      ],
+      "definition": "Chute arrière : chute arrière avec claque (double claque au 6e kyu AAA) et roulement arrière complet, depuis debout et à genoux ; le menton plié, on frappe le tapis avec les bras avant que les épaules touchent.",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf",
+        "aikido-pinner-club-aik-beginners-guide.pdf"
+      ]
+    },
+    {
+      "id": "yoko-ukemi",
+      "terme": "yoko ukemi",
+      "variantes": [
+        "yoko ukemi side fall"
+      ],
+      "categories": [
+        "ukemi"
+      ],
+      "definition": "Chute latérale : « side fall » depuis la position accroupie et debout, et depuis un roulement avant ; aussi depuis koshinage (2e kyu) et kotegaeshi (soft breakfall).",
+      "ecriture_japonaise": null,
+      "divergences": [],
+      "sources": [
+        "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
+        "aikido-student-manual_aikido association of America.pdf",
+        "2011_kyu_requirements.pdf"
+      ]
+    }
+  ]
+}
