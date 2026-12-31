@@ -272,6 +272,13 @@ if (gradeParNom('shodan')) {
 if (gradeParNom('nidan')) {
   const n = gradeParNom('nidan');
   contient(n.definition, ['2 ans'], 'nidan (délai canonique FFAAA)');
+  // Le canonique FFAAA s'arrête à « 2 ans » (issue #51 §4) : les formulations
+  // FFH « 2 ans après 1er dan » et guide actuel « 2 ans session à session »
+  // sont des nuances, signalées en divergences — pas absorbées par la
+  // définition canonique.
+  const defNidan = normaliser(n.definition ?? '');
+  verifier(!defNidan.includes('1er dan') && !defNidan.includes('session a session'),
+    'nidan : la définition canonique ne doit pas reprendre les formulations FFH/guide (nuances en divergences)');
   const div = normaliser(n.divergences.map((d) => d.source + ' ' + d.texte).join(' '));
   verifier(div.includes('asu'), 'nidan : divergence ASU (30 mois + ~400 h) à signaler');
 }
