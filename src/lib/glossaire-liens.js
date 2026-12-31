@@ -231,3 +231,25 @@ export function fusionnerLiens({ termes, referentiel, liensManuels = [] }) {
   }
   return { liens };
 }
+
+// Index A–Z de la page : groupes de lettres (chiffres d'abord, puis lettres)
+// triés, chaque groupe trié sur la forme normalisée du terme (insensible aux
+// accents et à la casse). Les entrées sont les objets termes d'origine.
+// Renvoie [{ lettre, entrees }].
+export function indexAtoZ(termes) {
+  const groupes = new Map();
+  for (const t of termes) {
+    const n = normaliser(t.terme);
+    const lettre = n ? n[0] : '#';
+    if (!groupes.has(lettre)) groupes.set(lettre, []);
+    groupes.get(lettre).push(t);
+  }
+  const parFormeNormalisee = (a, b) => {
+    const na = normaliser(a.terme);
+    const nb = normaliser(b.terme);
+    return na < nb ? -1 : na > nb ? 1 : a.terme.localeCompare(b.terme, 'fr');
+  };
+  return [...groupes.entries()]
+    .sort(([la], [lb]) => (la < lb ? -1 : la > lb ? 1 : 0))
+    .map(([lettre, entrees]) => ({ lettre, entrees: [...entrees].sort(parFormeNormalisee) }));
+}
