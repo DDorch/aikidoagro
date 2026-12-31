@@ -183,13 +183,14 @@ verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)
 const nbConsignes = donnees.mouvements.reduce((n, m) => n + m.videos.filter((v) => v.consigne).length, 0);
 verifier(nbConsignes === 4, 'consignes de repérage sur les vidéos : attendu 4, trouvé ' + nbConsignes);
 
-// Descriptions de mots-clés : 35 dans le JSON (les 2 attaques ajoutées depuis la
-// page Paul Muller, mae geri et niningake, portent une description) ; la source
+// Descriptions de mots-clés : 47 dans le JSON ; les 6 progressions Strasbourg
+// Université Club y ajoutées référencent la page de grade d'où vient leur liste
+// (site Paul Muller) et l'origine de la section d'aïkido du club ; la source
 // Aïkido Clubs Cheminots est réduite à son URL (fusion silencieuse de Patrice
 // Reuschlé, ticket #27) ; la note « Aucune référence » reste hors du modèle
 // (rapport de migration).
 const avecDescription = familles.reduce((n, f) => n + donnees[f].filter((e) => e.description).length, 0);
-verifier(avecDescription === 41, 'descriptions de mots-clés dans le JSON : attendu 41, trouvé ' + avecDescription);
+verifier(avecDescription === 47, 'descriptions de mots-clés dans le JSON : attendu 47, trouvé ' + avecDescription);
 for (const id of ['aikido-club-cheminots']) {
   const s = parId.get(id)?.entite;
   verifier(Boolean(s?.url) && !s?.description, 'source ' + id + ' : URL attendue, description omise');
