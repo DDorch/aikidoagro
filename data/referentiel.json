@@ -125,8 +125,8 @@
    ]
   },
   {
-   "id": "tenshi-nage",
-   "nom": "Tenshi nage",
+   "id": "tenchi-nage",
+   "nom": "Tenchi nage",
    "legacyIds": [
     "48"
    ]
@@ -2411,11 +2411,11 @@
   },
   {
    "id": "68",
-   "slug": "tachi-waza-katate-dori-gyaku-hanmi-tenshi-nage",
+   "slug": "tachi-waza-katate-dori-gyaku-hanmi-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "katate-dori-gyaku-hanmi",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=f9RESfMi-Jk",
@@ -2444,7 +2444,7 @@
    "legacyIds": [
     "68"
    ],
-   "legacyTitle": "Tachi waza, Katate dori, Tenshi nage",
+   "legacyTitle": "Tachi waza, Katate dori, Tenchi nage",
    "mediaApprouvee": false
   },
   {
@@ -3450,11 +3450,11 @@
   },
   {
    "id": "89",
-   "slug": "tachi-waza-ryote-dori-tenshi-nage",
+   "slug": "tachi-waza-ryote-dori-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "ryote-dori",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=shSIhWoPm6c",
@@ -3510,7 +3510,7 @@
    "legacyIds": [
     "89"
    ],
-   "legacyTitle": "Tachi waza, Ryote dori, Tenshi nage",
+   "legacyTitle": "Tachi waza, Ryote dori, Tenchi nage",
    "mediaApprouvee": false
   },
   {
@@ -6952,11 +6952,11 @@
   },
   {
    "id": "219",
-   "slug": "tachi-waza-yokomen-uchi-tenshi-nage",
+   "slug": "tachi-waza-yokomen-uchi-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "yokomen-uchi",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=ecauwJXKzUI",
@@ -7666,11 +7666,11 @@
   },
   {
    "id": "245",
-   "slug": "tachi-waza-ushiro-eri-dori-tenshi-nage",
+   "slug": "tachi-waza-ushiro-eri-dori-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "ushiro-eri-dori",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=x7qq55de0YE",
@@ -7987,11 +7987,11 @@
   },
   {
    "id": "260",
-   "slug": "tachi-waza-jodan-tsuki-tenshi-nage",
+   "slug": "tachi-waza-jodan-tsuki-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "jodan-tsuki",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=OcoAhlxbbsE",
@@ -8107,11 +8107,11 @@
   },
   {
    "id": "266",
-   "slug": "tachi-waza-chudan-tsuki-tenshi-nage",
+   "slug": "tachi-waza-chudan-tsuki-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "chudan-tsuki",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=85QjylNzyns",
@@ -8427,11 +8427,11 @@
   },
   {
    "id": "282",
-   "slug": "tachi-waza-kata-dori-men-uchi-tenshi-nage",
+   "slug": "tachi-waza-kata-dori-men-uchi-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "kata-dori-men-uchi",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=baYNQFTvhww",
@@ -8667,11 +8667,11 @@
   },
   {
    "id": "294",
-   "slug": "tachi-waza-shomen-uchi-tenshi-nage",
+   "slug": "tachi-waza-shomen-uchi-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "shomen-uchi",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=Vygdetb6CjQ",
@@ -8907,11 +8907,11 @@
   },
   {
    "id": "306",
-   "slug": "tachi-waza-ai-hanmi-katate-dori-tenshi-nage",
+   "slug": "tachi-waza-ai-hanmi-katate-dori-tenchi-nage",
    "nature": "combinaison",
    "situationId": "tachi-waza",
    "attaqueId": "ai-hanmi-katate-dori",
-   "techniqueId": "tenshi-nage",
+   "techniqueId": "tenchi-nage",
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=7mj4ZFKzKHg",
