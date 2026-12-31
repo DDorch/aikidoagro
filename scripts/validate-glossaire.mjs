@@ -35,7 +35,10 @@ const FICHIER = resolve(RACINE, 'data/glossaire.json');
 const FICHIER_INVENTAIRE = resolve(RACINE, 'data-candidat/inventaire-glossaire.json');
 
 const erreurs = [];
-const verifier = (condition, message) => {
+// Accumule les écarts relevés dans `erreurs` (n'interrompt pas, ne retourne
+// rien — le bilan est tiré en fin de script) ; le nom d'origine « verifier »
+// promettait une vérification booléenne ou une levée d'erreur.
+const constaterEcart = (condition, message) => {
   if (!condition) erreurs.push(message);
 };
 
@@ -87,12 +90,12 @@ const normaliser = (s) => String(s)
   .trim();
 
 const meta = donnees.meta ?? {};
-verifier(meta.version === 1, 'meta.version : attendu 1, trouvé ' + JSON.stringify(meta.version));
-verifier(/^\d{4}-\d{2}-\d{2}$/.test(meta.maj ?? ''), 'meta.maj : format AAAA-MM-JJ attendu');
-verifier(typeof meta.corpus === 'string' && meta.corpus.length > 0, 'meta.corpus : chaîne non vide attendue');
+constaterEcart(meta.version === 1, 'meta.version : attendu 1, trouvé ' + JSON.stringify(meta.version));
+constaterEcart(/^\d{4}-\d{2}-\d{2}$/.test(meta.maj ?? ''), 'meta.maj : format AAAA-MM-JJ attendu');
+constaterEcart(typeof meta.corpus === 'string' && meta.corpus.length > 0, 'meta.corpus : chaîne non vide attendue');
 
 const termes = donnees.termes;
-verifier(Array.isArray(termes) && termes.length > 0, 'termes : tableau non vide attendu');
+constaterEcart(Array.isArray(termes) && termes.length > 0, 'termes : tableau non vide attendu');
 if (!Array.isArray(termes) || termes.length === 0) {
   console.error('Validation échouée — ' + erreurs.length + ' écart(s) :');
   for (const e of erreurs) console.error('  - ' + e);
@@ -106,52 +109,52 @@ for (const t of termes) {
   const libelle = t?.terme ?? '(sans terme)';
   const cles = Object.keys(t ?? {});
   for (const cle of cles) {
-    verifier(CLES_AUTORISEES.has(cle), `« ${libelle} » : clé hors modèle « ${cle} » (pas de champ lien dans cette étape)`);
+    constaterEcart(CLES_AUTORISEES.has(cle), `« ${libelle} » : clé hors modèle « ${cle} » (pas de champ lien dans cette étape)`);
   }
   for (const cle of ['id', 'terme', 'definition']) {
-    verifier(typeof t[cle] === 'string' && t[cle].trim().length > 0, `« ${libelle} » : champ « ${cle} » non vide attendu`);
+    constaterEcart(typeof t[cle] === 'string' && t[cle].trim().length > 0, `« ${libelle} » : champ « ${cle} » non vide attendu`);
   }
   // id : slug ascii, unique
   if (typeof t.id === 'string') {
-    verifier(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id), `« ${libelle} » : id « ${t.id} » pas un slug ascii (a-z, 0-9, tirets)`);
-    verifier(!ids.has(t.id), `id dupliqué : ${t.id}`);
+    constaterEcart(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id), `« ${libelle} » : id « ${t.id} » pas un slug ascii (a-z, 0-9, tirets)`);
+    constaterEcart(!ids.has(t.id), `id dupliqué : ${t.id}`);
     ids.set(t.id, t);
   }
   // variantes : tableau de chaînes non vides
-  verifier(Array.isArray(t.variantes), `« ${libelle} » : variantes doit être un tableau`);
+  constaterEcart(Array.isArray(t.variantes), `« ${libelle} » : variantes doit être un tableau`);
   for (const v of t.variantes ?? []) {
-    verifier(typeof v === 'string' && v.trim().length > 0, `« ${libelle} » : variante vide`);
+    constaterEcart(typeof v === 'string' && v.trim().length > 0, `« ${libelle} » : variante vide`);
   }
   // catégories : au moins une, toutes dans l'enum
-  verifier(Array.isArray(t.categories) && t.categories.length >= 1, `« ${libelle} » : au moins une catégorie attendue`);
+  constaterEcart(Array.isArray(t.categories) && t.categories.length >= 1, `« ${libelle} » : au moins une catégorie attendue`);
   for (const c of t.categories ?? []) {
-    verifier(CATEGORIES.has(c), `« ${libelle} » : catégorie hors enum « ${c} »`);
+    constaterEcart(CATEGORIES.has(c), `« ${libelle} » : catégorie hors enum « ${c} »`);
   }
   // sources : tableau de chaînes non vides
-  verifier(Array.isArray(t.sources) && t.sources.length >= 1, `« ${libelle} » : sources doit être un tableau non vide`);
+  constaterEcart(Array.isArray(t.sources) && t.sources.length >= 1, `« ${libelle} » : sources doit être un tableau non vide`);
   for (const s of t.sources ?? []) {
-    verifier(typeof s === 'string' && s.trim().length > 0, `« ${libelle} » : source vide`);
+    constaterEcart(typeof s === 'string' && s.trim().length > 0, `« ${libelle} » : source vide`);
   }
   // divergences : tableau d'objets {source, texte} non vides
-  verifier(Array.isArray(t.divergences), `« ${libelle} » : divergences doit être un tableau`);
+  constaterEcart(Array.isArray(t.divergences), `« ${libelle} » : divergences doit être un tableau`);
   for (const d of t.divergences ?? []) {
-    verifier(d && typeof d.source === 'string' && d.source.trim().length > 0
+    constaterEcart(d && typeof d.source === 'string' && d.source.trim().length > 0
       && typeof d.texte === 'string' && d.texte.trim().length > 0,
     `« ${libelle} » : divergence sans source ni texte`);
   }
   // écriture japonaise : null ou {texte, origine, source, statut}
   const ej = t.ecriture_japonaise;
   if (ej !== null && ej !== undefined) {
-    verifier(typeof ej === 'object' && !Array.isArray(ej), `« ${libelle} » : ecriture_japonaise doit être un objet ou null`);
-    verifier(typeof ej?.texte === 'string' && ej.texte.trim().length > 0, `« ${libelle} » : écriture sans texte`);
-    verifier(ORIGINES.has(ej?.origine), `« ${libelle} » : origine « ${ej?.origine} » hors {corpus, web}`);
-    verifier(STATUTS.has(ej?.statut), `« ${libelle} » : statut « ${ej?.statut} » hors {verifiee, a_valider}`);
-    verifier(typeof ej?.source === 'string' && ej.source.trim().length > 0, `« ${libelle} » : écriture sans source`);
+    constaterEcart(typeof ej === 'object' && !Array.isArray(ej), `« ${libelle} » : ecriture_japonaise doit être un objet ou null`);
+    constaterEcart(typeof ej?.texte === 'string' && ej.texte.trim().length > 0, `« ${libelle} » : écriture sans texte`);
+    constaterEcart(ORIGINES.has(ej?.origine), `« ${libelle} » : origine « ${ej?.origine} » hors {corpus, web}`);
+    constaterEcart(STATUTS.has(ej?.statut), `« ${libelle} » : statut « ${ej?.statut} » hors {verifiee, a_valider}`);
+    constaterEcart(typeof ej?.source === 'string' && ej.source.trim().length > 0, `« ${libelle} » : écriture sans source`);
     if (ej?.statut === 'verifiee') {
-      verifier(ej?.origine && ej?.source, `« ${libelle} » : statut verifiee exige origine + source`);
+      constaterEcart(ej?.origine && ej?.source, `« ${libelle} » : statut verifiee exige origine + source`);
     }
     if (ej?.origine === 'web') {
-      verifier(/^https?:\/\//.test(ej?.source ?? ''), `« ${libelle} » : écriture web exige une URL de source`);
+      constaterEcart(/^https?:\/\//.test(ej?.source ?? ''), `« ${libelle} » : écriture web exige une URL de source`);
     }
     // Étapes 1 et 4 : origine « corpus » limitée aux écritures attestées dans
     // le corpus (aikido 合氣道/合気道, tenkan 転換) — aucune écriture inventée.
@@ -159,7 +162,7 @@ for (const t of termes) {
     // « verifiee » et URL de source obligatoire (contrôlés ci-dessus) ; la page
     // n'affiche que les verifiee, les a_valider ne sont ni affichés ni purgés.
     if (ej?.origine === 'corpus') {
-      verifier(['aikido', 'tenkan'].includes(normaliser(t.terme)),
+      constaterEcart(['aikido', 'tenkan'].includes(normaliser(t.terme)),
         `« ${libelle} » : écriture japonaise hors du corpus attesté (aikido 合氣道/合気道, tenkan 転換) — aucune écriture inventée`);
     }
   }
@@ -175,8 +178,8 @@ for (const t of termes) {
 const absents = inventaire.termes
   .map((t) => t.terme)
   .filter((terme) => !present.has(normaliser(terme)));
-verifier(inventaire.termes.length === 244, `inventaire : attendu 244 termes, trouvé ${inventaire.termes.length}`);
-verifier(absents.length === 0, 'termes de l\'inventaire absents du glossaire : ' + absents.join(', '));
+constaterEcart(inventaire.termes.length === 244, `inventaire : attendu 244 termes, trouvé ${inventaire.termes.length}`);
+constaterEcart(absents.length === 0, 'termes de l\'inventaire absents du glossaire : ' + absents.join(', '));
 
 // 2bis. Fidélité des définitions : chaque terme migré porte une définition
 // STRICTEMENT identique au `definition_fr` de l'inventaire, SAUF les
@@ -217,11 +220,11 @@ for (const it of inventaire.termes) {
     nonFideles.push(`« ${it.terme} » (id ${entree.id})`);
   }
 }
-verifier(nonFideles.length === 0,
+constaterEcart(nonFideles.length === 0,
   'fidélité de migration : définitions différentes du definition_fr de l\'inventaire sans exception documentée : '
   + nonFideles.join(', '));
 const exceptionsPerimees = [...EXCEPTIONS_FIDELITE.keys()].filter((id) => !derivees.has(id));
-verifier(exceptionsPerimees.length === 0,
+constaterEcart(exceptionsPerimees.length === 0,
   'exceptions de fidélité périmées (aucune dérive réelle — mettre à jour le valideur) : ' + exceptionsPerimees.join(', '));
 
 // --- 3. Recatégorisations actées (issue #44) ---------------------------------
@@ -235,8 +238,8 @@ for (const t of termes) {
 
 // 3a. kata scindé en deux entrées distinctes (forme codifiée / épaule)
 const kata = parTerme.get('kata') ?? [];
-verifier(kata.length === 2, `kata : attendu 2 entrées (forme codifiée / épaule), trouvé ${kata.length}`);
-verifier(kata.some((t) => t.id === 'kata') && kata.some((t) => t.id === 'kata-epaule'),
+constaterEcart(kata.length === 2, `kata : attendu 2 entrées (forme codifiée / épaule), trouvé ${kata.length}`);
+constaterEcart(kata.some((t) => t.id === 'kata') && kata.some((t) => t.id === 'kata-epaule'),
   'kata : ids attendus « kata » et « kata-epaule »');
 
 // 3b. positions / deplacements : 8 déplacements attendus (issue #44)
@@ -246,20 +249,20 @@ const DEPLACEMENTS = [
 ];
 const deplacements = termes.filter((t) => t.categories.includes('deplacements'));
 const deplacementsAttendus = deplacements.map((t) => normaliser(t.terme)).sort();
-verifier(
+constaterEcart(
   JSON.stringify(deplacementsAttendus) === JSON.stringify([...DEPLACEMENTS].sort()),
   'deplacements : attendu ' + DEPLACEMENTS.join(', ') + ', trouvé ' + deplacementsAttendus.join(', '),
 );
 const positions = termes.filter((t) => t.categories.includes('positions'));
-verifier(positions.length === 27, `positions : attendu 27 termes, trouvé ${positions.length}`);
+constaterEcart(positions.length === 27, `positions : attendu 27 termes, trouvé ${positions.length}`);
 
 // 3c. seiza accepté sous « suwari waza », nuance « pieds non armés »
 const seiza = (parTerme.get('seiza') ?? [])[0];
-verifier(Boolean(seiza), 'seiza : entrée absente');
+constaterEcart(Boolean(seiza), 'seiza : entrée absente');
 if (seiza) {
   const def = normaliser(seiza.definition ?? '');
-  verifier(def.includes('suwari waza'), 'seiza : la définition doit viser « suwari waza »');
-  verifier(def.includes('pieds non arm'), 'seiza : la nuance « pieds non armés » doit être relevée dans la définition');
+  constaterEcart(def.includes('suwari waza'), 'seiza : la définition doit viser « suwari waza »');
+  constaterEcart(def.includes('pieds non arm'), 'seiza : la nuance « pieds non armés » doit être relevée dans la définition');
 }
 
 // 3d. scission de « autre » : échantillons contrôlés (issue #44)
@@ -273,7 +276,7 @@ const ECHANTILLONS = {
 for (const [categorie, liste] of Object.entries(ECHANTILLONS)) {
   for (const terme of liste) {
     const entrees = parTerme.get(normaliser(terme)) ?? [];
-    verifier(
+    constaterEcart(
       entrees.some((t) => t.categories.includes(categorie)),
       `recatégorisation : « ${terme} » devrait porter la catégorie « ${categorie} »`,
     );
@@ -281,9 +284,9 @@ for (const [categorie, liste] of Object.entries(ECHANTILLONS)) {
 }
 // hakama : terme de grades ET équipement — fusion des deux entrées inventaire
 const hakama = parTerme.get('hakama') ?? [];
-verifier(hakama.length === 1, `hakama : les deux entrées inventaire doivent fusionner en une (trouvé ${hakama.length})`);
+constaterEcart(hakama.length === 1, `hakama : les deux entrées inventaire doivent fusionner en une (trouvé ${hakama.length})`);
 if (hakama.length === 1) {
-  verifier(hakama[0].categories.includes('grades'), 'hakama : catégorie « grades » attendue (terme de grades, spec)');
+  constaterEcart(hakama[0].categories.includes('grades'), 'hakama : catégorie « grades » attendue (terme de grades, spec)');
 }
 
 // --- 4. Termes de grades (issue #51, canonique FFAAA) -------------------------
@@ -291,15 +294,15 @@ if (hakama.length === 1) {
 const GRADES = ['kyu', '1er kyu', '7e kyu', 'dan', 'shodan', 'nidan', 'sandan', 'yondan', 'yudansha', 'hakama'];
 for (const grade of GRADES) {
   const entrees = (parTerme.get(normaliser(grade)) ?? []).filter((t) => t.categories.includes('grades'));
-  verifier(entrees.length === 1, `grade « ${grade} » : attendu une entrée « grades », trouvé ${entrees.length}`);
+  constaterEcart(entrees.length === 1, `grade « ${grade} » : attendu une entrée « grades », trouvé ${entrees.length}`);
 }
 const ceintures = termes.filter((t) => normaliser(t.terme).startsWith('ceintures des kyu') && t.categories.includes('grades'));
-verifier(ceintures.length === 1, 'grade « ceintures des kyu » : attendu une entrée « grades », trouvé ' + ceintures.length);
+constaterEcart(ceintures.length === 1, 'grade « ceintures des kyu » : attendu une entrée « grades », trouvé ' + ceintures.length);
 
 const contient = (texte, motifs, libelle) => {
   const def = normaliser(texte ?? '');
   for (const motif of motifs) {
-    verifier(def.includes(motif), `${libelle} : mention attendue « ${motif} »`);
+    constaterEcart(def.includes(motif), `${libelle} : mention attendue « ${motif} »`);
   }
 };
 
@@ -312,7 +315,7 @@ if (ceintures.length === 1) {
   const tout = normaliser(c.definition) + ' ' + texteDivergences(c);
   contient(tout, ['jaune', 'orange', 'verte', 'bleue', 'marron', '5e kyu', '1er kyu'],
     'ceintures des kyu (table canonique FFAAA/AFA)');
-  verifier(tout.includes('aaa') && tout.includes('jyushinkan') && tout.includes('blanc'),
+  constaterEcart(tout.includes('aaa') && tout.includes('jyushinkan') && tout.includes('blanc'),
     'ceintures des kyu : divergence AAA/Jyushinkan (6e jaune, 7e blanc à bande) à signaler');
 }
 
@@ -365,14 +368,14 @@ for (const controle of CONTROLES_GRADES) {
   if (controle.definitionDoitExclure) {
     const def = normaliser(t.definition ?? '');
     for (const motif of controle.definitionDoitExclure) {
-      verifier(!def.includes(motif),
+      constaterEcart(!def.includes(motif),
         `${libelle} : la définition canonique ne doit pas reprendre « ${motif} » (nuance à signaler en divergences)`);
     }
   }
   if (controle.divergencesDoiventContenir) {
     const div = texteDivergences(t);
     for (const motif of controle.divergencesDoiventContenir) {
-      verifier(div.includes(motif),
+      constaterEcart(div.includes(motif),
         `${libelle} : ${controle.messageDivergences ?? 'divergence à signaler'} — mention attendue « ${motif} »`);
     }
   }
@@ -382,11 +385,11 @@ for (const controle of CONTROLES_GRADES) {
 
 for (const nom of ['aikido', 'tenkan']) {
   const t = gradeParNom(nom);
-  verifier(Boolean(t), `terme corpus « ${nom} » absent`);
+  constaterEcart(Boolean(t), `terme corpus « ${nom} » absent`);
   if (t) {
-    verifier(t.ecriture_japonaise?.origine === 'corpus' && t.ecriture_japonaise?.statut === 'verifiee',
+    constaterEcart(t.ecriture_japonaise?.origine === 'corpus' && t.ecriture_japonaise?.statut === 'verifiee',
       `« ${nom} » : écriture du corpus attendue (origine corpus, statut verifiee)`);
-    verifier(typeof t.ecriture_japonaise?.source === 'string' && t.ecriture_japonaise.source.length > 0,
+    constaterEcart(typeof t.ecriture_japonaise?.source === 'string' && t.ecriture_japonaise.source.length > 0,
       `« ${nom} » : écriture du corpus sans source`);
   }
 }
