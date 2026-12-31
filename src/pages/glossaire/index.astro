@@ -1,0 +1,203 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { data as referentiel } from '../../lib/ref';
+import glossaire from '../../../data/glossaire.json';
+import liensManuels from '../../../data/glossaire-liens-manuels.json';
+import { fusionnerLiens, indexAtoZ } from '../../lib/glossaire-liens';
+
+// Fusion des liens AU BUILD (spec « Liens croisés ») : automatiques
+// (correspondances exactes terme ↔ entité du référentiel) + manuels
+// (« voir aussi » validés humainement, data/glossaire-liens-manuels.json).
+// Cibles uniquement /techniques/, /attaques/, /situations/ — jamais
+// /progressions/ ni mouvement. Lève une erreur — le build échoue — si un
+// lien est cassé, interdit ou malformé.
+const { liens } = fusionnerLiens({
+  termes: glossaire.termes,
+  referentiel,
+  liensManuels: liensManuels.liens ?? [],
+});
+
+// Index A–Z : tri normalisé insensible aux accents et à la casse.
+const groupes = indexAtoZ(glossaire.termes);
+
+const base = import.meta.env.BASE_URL; // toujours avec / final
+
+// Enum des catégories (spec « Catégories ») : valeur de schéma → libellé
+// d'affichage français, dans l'ordre d'affichage des badges.
+const CATEGORIES = [
+  ['roles', 'Rôles'],
+  ['attaques', 'Attaques'],
+  ['ukemi', 'Ukemi'],
+  ['saisies', 'Saisies'],
+  ['techniques', 'Techniques'],
+  ['positions', 'Positions'],
+  ['deplacements', 'Déplacements'],
+  ['grades', 'Grades'],
+  ['armes', 'Armes'],
+  ['exercices', 'Exercices'],
+  ['concepts', 'Concepts'],
+  ['corps', 'Corps'],
+  ['autre', 'Autre (repli)'],
+] as const;
+
+const libellesCategories = (categories) => [
+  ...CATEGORIES.filter(([valeur]) => categories.includes(valeur)).map(([, libelle]) => libelle),
+  // Repli : catégorie hors enum (normale interdite par le valideur), affichée telle quelle.
+  ...categories.filter((valeur) => !CATEGORIES.some(([v]) => v === valeur)).sort(),
+];
+
+// Écriture japonaise affichée UNIQUEMENT si statut « verifiee » (spec
+// « Écritures japonaises ») ; les écritures « a_valider » restent non
+// affichées (non purgées : elles redeviendraient affichables validées).
+const ecritureAffichee = (terme) => {
+  const e = terme.ecriture_japonaise;
+  return e && e.statut === 'verifiee' ? e : null;
+};
+
+const liensDe = (terme) => liens[terme.id] ?? [];
+---
+
+<Base
+  titre="Glossaire"
+  description={`Glossaire du vocabulaire de l'aïkido de l'Aïkido Agro : ${glossaire.termes.length} termes (rôles, attaques, saisies, ukemi, grades…) définis à partir du corpus documentaire, avec liens vers le référentiel des techniques.`}
+  pageType=""
+>
+  <Breadcrumb items={[{ label: 'Accueil', href: base }, { label: 'Glossaire' }]} />
+
+  <h1 class="text-3xl font-bold mb-4">Glossaire</h1>
+  <p class="mb-2 text-encre-doux">
+    Le vocabulaire de l'aïkido du club : {glossaire.termes.length} termes définis à partir du corpus
+    documentaire (15 documents PDF + Hombu dojo.txt), avec les variantes rencontrées, les désaccords
+    entre sources signalés quand il y en a, et les liens vers les pages du référentiel
+    (<a href={base + 'techniques/'} class="underline hover:text-roi">techniques, attaques, situations</a>)
+    qui portent leur nom. Dernière mise à jour des données : {glossaire.meta.maj}.
+  </p>
+  <p class="mb-8 text-sm text-encre-doux">
+    Index alphabétique — pas de filtres ni de moteur de recherche sur cette page.
+  </p>
+
+  <nav aria-label="Index alphabétique" class="flex flex-wrap gap-1 mb-10">
+    {groupes.map((groupe, index) => (
+      <>
+        {index > 0 && ' '}
+        <a
+          href={`#lettre-${groupe.lettre}`}
+          class="px-2.5 py-1 bg-white border border-bordure rounded-md text-sm font-medium hover:border-roi hover:text-roi"
+        >
+          {groupe.lettre.toUpperCase()}
+        </a>
+      </>
+    ))}
+  </nav>
+
+  {groupes.map((groupe) => (
+    <section id={`lettre-${groupe.lettre}`} aria-labelledby={`titre-lettre-${groupe.lettre}`} class="mb-12">
+      <h2 id={`titre-lettre-${groupe.lettre}`} class="text-2xl font-bold border-b border-bordure pb-1 mb-5">
+        {groupe.lettre.toUpperCase()}
+        <span class="text-encre-doux font-normal text-lg"> ({groupe.entrees.length})</span>
+      </h2>
+
+      <div class="space-y-4">
+        {groupe.entrees.map((terme) => {
+          const ecriture = ecritureAffichee(terme);
+          const liensDuTerme = liensDe(terme);
+          const durs = liensDuTerme.filter((l) => l.type === 'dur');
+          const voirAussi = liensDuTerme.filter((l) => l.type === 'voir-aussi');
+          return (
+            <article
+              id={terme.id}
+              aria-labelledby={`terme-${terme.id}`}
+              class="bg-white border border-bordure rounded-lg p-4 sm:p-5"
+            >
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                <h3 id={`terme-${terme.id}`} class="text-lg font-bold">
+                  {terme.terme}
+                </h3>
+                {ecriture && (
+                  <span class="text-2xl" lang="ja">
+                    {ecriture.texte}
+                    {ecriture.origine === 'web' && /^https?:/.test(ecriture.source ?? '') && (
+                      <a
+                        href={ecriture.source}
+                        class="align-super text-xs text-encre-doux underline hover:text-roi"
+                        rel="noopener"
+                      >
+                        {' '}source
+                      </a>
+                    )}
+                  </span>
+                )}
+                {terme.variantes?.length > 0 && (
+                  <span class="text-sm text-encre-doux">
+                    variantes : {terme.variantes.join(', ')}
+                  </span>
+                )}
+              </div>
+
+              <ul class="flex flex-wrap gap-1.5 mb-2">
+                {libellesCategories(terme.categories).map((libelle) => (
+                  <li class="inline-block px-2 py-0.5 rounded-full bg-papier border border-bordure text-xs text-encre-doux">
+                    {libelle}
+                  </li>
+                ))}
+              </ul>
+
+              <p class="mb-2">{terme.definition}</p>
+
+              {terme.divergences?.length > 0 && (
+                <div class="mb-2 text-sm text-encre-doux border-l-2 border-bordure pl-3">
+                  <p class="font-medium">Selon les sources :</p>
+                  <ul class="list-disc pl-4">
+                    {terme.divergences.map((divergence) => (
+                      <li>
+                        {divergence.source} — « {divergence.texte} »
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {(durs.length > 0 || voirAussi.length > 0) && (
+                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+                  {durs.length > 0 && (
+                    <span class="contents">
+                      <span class="text-encre-doux">Dans le référentiel :</span>
+                      {durs.map((lien, index) => (
+                        <>
+                          {index > 0 && ' '}
+                          <a
+                            href={base + lien.url.replace(/^\//, '')}
+                            class="font-medium underline hover:text-roi"
+                          >
+                            {lien.label}
+                          </a>
+                        </>
+                      ))}
+                    </span>
+                  )}
+                  {voirAussi.length > 0 && (
+                    <span class="contents">
+                      <span class="text-encre-doux">Voir aussi :</span>
+                      {voirAussi.map((lien, index) => (
+                        <>
+                          {index > 0 && ' '}
+                          <a
+                            href={base + lien.url.replace(/^\//, '')}
+                            class="underline hover:text-roi"
+                          >
+                            {lien.label}
+                          </a>
+                        </>
+                      ))}
+                    </span>
+                  )}
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</Base>
