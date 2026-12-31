@@ -19,6 +19,7 @@ import {
   jetons,
   calculerLiensAutomatiques,
   fusionnerLiens,
+  indexAtoZ,
 } from '../src/lib/glossaire-liens.js';
 
 // Référentiel miniature : deux familles liées + un piège « progressions »
@@ -226,4 +227,27 @@ test('URL malformée (slash final manquant, sous-chemin) : le build échoue', ()
       `URL acceptée à tort : ${url}`,
     );
   }
+});
+
+// --- index A–Z : tri normalisé insensible aux accents et à la casse ---
+
+test('index A–Z : groupes de lettres triés, entrées triées sur la forme normalisée', () => {
+  const termes = [
+    { id: 'ukemi', terme: 'Ukemi', variantes: [] },
+    { id: 'atemi', terme: 'atemi', variantes: [] },
+    { id: 'ikkyo', terme: 'ikkyo', variantes: [] },
+    { id: 'irimi-nage', terme: 'Irimi nage', variantes: [] }, // casse : « ikkyo » doit passer avant
+    { id: 'shomen-uchi', terme: 'shōmen uchi', variantes: [] }, // accents : « ō » retiré
+    { id: 'sokumen', terme: 'sokumen irimi nage', variantes: [] },
+    { id: '1er-kyu', terme: '1er kyu', variantes: [] }, // groupe numérique
+  ];
+  const groupes = indexAtoZ(termes);
+  assert.deepEqual(
+    groupes.map((g) => g.lettre),
+    ['1', 'a', 'i', 's', 'u'],
+  );
+  assert.deepEqual(groupes.find((g) => g.lettre === 'i').entrees.map((t) => t.id), ['ikkyo', 'irimi-nage']);
+  assert.deepEqual(groupes.find((g) => g.lettre === 's').entrees.map((t) => t.id), ['shomen-uchi', 'sokumen']);
+  // Les entrées sont les objets termes d'origine (l'index ne les déforme pas).
+  assert.equal(groupes[0].entrees[0], termes.find((t) => t.id === '1er-kyu'));
 });
