@@ -162,3 +162,68 @@ test('lien manuel sur une URL déjà linkée automatiquement : le lien dur prime
   assert.equal(liens['ikkyo'][0].type, 'dur');
   assert.equal(liens['ikkyo'][0].label, 'Ikkyo');
 });
+
+// --- liens cassés / interdits : le build échoue ---
+
+test('lien manuel vers une entité inexistante : le build échoue', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const liensManuels = [{ terme_id: 'ikkyo', url: '/techniques/inexistante/', label: 'Inexistante' }];
+  assert.throws(
+    () => fusionnerLiens({ termes, referentiel: refFusion, liensManuels }),
+    /lien cassé.*\/techniques\/inexistante\//s,
+  );
+});
+
+test('lien manuel vers /progressions/ : interdit, le build échoue', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const ref = {
+    techniques: [],
+    attaques: [],
+    situations: [],
+    progressions: [{ id: 'prog-1', nom: 'Programme 1', alias: [] }],
+  };
+  const liensManuels = [{ terme_id: 'ikkyo', url: '/progressions/prog-1/', label: 'Programme 1' }];
+  assert.throws(
+    () => fusionnerLiens({ termes, referentiel: ref, liensManuels }),
+    /interdit.*\/progressions\/prog-1\//s,
+  );
+});
+
+test('lien manuel vers un mouvement : interdit (aucun lien terme → mouvement), le build échoue', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const liensManuels = [{ terme_id: 'ikkyo', url: '/mouvements/12-ikkyo/', label: 'Mouvement' }];
+  assert.throws(
+    () => fusionnerLiens({ termes, referentiel: refFusion, liensManuels }),
+    /interdit.*\/mouvements\/12-ikkyo\//s,
+  );
+});
+
+test('lien manuel sur un terme_id inconnu : le build échoue', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const liensManuels = [{ terme_id: 'inconnu', url: '/techniques/ikkyo/', label: 'Ikkyo' }];
+  assert.throws(
+    () => fusionnerLiens({ termes, referentiel: refFusion, liensManuels }),
+    /terme inconnu.*inconnu/s,
+  );
+});
+
+test('lien manuel sans label : le build échoue', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const liensManuels = [{ terme_id: 'ikkyo', url: '/techniques/nikyo/', label: '' }];
+  assert.throws(
+    () => fusionnerLiens({ termes, referentiel: refFusion, liensManuels }),
+    /label manquant/s,
+  );
+});
+
+test('URL malformée (slash final manquant, sous-chemin) : le build échoue', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  for (const url of ['/techniques/nikyo', '/techniques/ikkyo/vidéos/', 'https://ex.fr/techniques/ikkyo/']) {
+    const liensManuels = [{ terme_id: 'ikkyo', url, label: 'X' }];
+    assert.throws(
+      () => fusionnerLiens({ termes, referentiel: refFusion, liensManuels }),
+      new RegExp('interdit|cassé', 's'),
+      `URL acceptée à tort : ${url}`,
+    );
+  }
+});
