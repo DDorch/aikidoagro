@@ -747,6 +747,11 @@
      "url": "https://www.youtube.com/watch?v=_OG5P0F_p6Q",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=umE7GipKWU8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -758,7 +763,8 @@
    ],
    "sources": [
     "paul-muller",
-    "aikido-club-cheminots"
+    "aikido-club-cheminots",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "20"
@@ -796,6 +802,11 @@
      "variantes": [
       "ura"
      ]
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=bwAnDWppCXk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -806,7 +817,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "21"
@@ -831,12 +843,19 @@
      "url": "https://www.youtube.com/watch?v=oIZtN3p0NxA",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fvyCy-IT_zc",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "22"
    ],
@@ -925,6 +944,11 @@
      "url": "https://www.youtube.com/watch?v=oRZWQHdi9Ic",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-8Fikgbdnxc",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -932,7 +956,8 @@
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "25"
@@ -1020,13 +1045,19 @@
      "url": "https://www.youtube.com/watch?v=WJCFNnR5yCk",
      "generique": false,
      "sourceId": "bodo-rodel-shihan"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=DLRq1Y-MVrE",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "28"
@@ -1131,6 +1162,11 @@
      "url": "https://www.youtube.com/watch?v=i1ohpjAZYt0",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YmfjwgbEG40",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -1138,7 +1174,8 @@
     "strasbourg-universite-club-3eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "32"
@@ -1259,12 +1296,19 @@
       "omote"
      ],
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JQhZczX-mFU",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "36"
    ],
@@ -1311,12 +1355,19 @@
      "url": "https://www.youtube.com/watch?v=IGqHSZ0Rkyo",
      "generique": false,
      "sourceId": "bloganimatech"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lwK2P2Qb0m4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "38"
    ],
@@ -1340,6 +1391,11 @@
      "url": "https://www.youtube.com/watch?v=0F4EZvc96I8",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8bcHCMOuU-E",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -1347,7 +1403,8 @@
     "strasbourg-universite-club-3eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "39"
@@ -1407,13 +1464,19 @@
      "url": "https://www.youtube.com/watch?v=ZN0xDA6iwig",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IkG0ue8bXTo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "41"
@@ -1433,6 +1496,11 @@
      "url": "https://www.youtube.com/watch?v=DP3JX5kxXlU",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=pR8oaFCPXXI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -1441,7 +1509,8 @@
     "ffaaa-csdge-fondamentaux"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "42"
@@ -1466,6 +1535,11 @@
      "url": "https://www.youtube.com/watch?v=x28RBYW8Mt0",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NZaHRJ0ij4E",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -1474,7 +1548,8 @@
     "ffaaa-csdge-fondamentaux"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "43"
@@ -1495,12 +1570,19 @@
      "generique": false,
      "consigne": "La forme de base est la deuxième forme montrée dans la vidéo.",
      "sourceId": "ondrej-malina"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YdPfdG3z3h4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "44"
    ],
@@ -1524,6 +1606,11 @@
      "url": "https://www.youtube.com/watch?v=UcLR386LpCs",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IvjkTl_Iy48",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -1531,7 +1618,8 @@
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "45"
@@ -1606,12 +1694,19 @@
      "url": "https://www.youtube.com/watch?v=eujBtLK8ZX4",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=D9ZAEbZCdCE",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "47"
    ],
@@ -1635,12 +1730,19 @@
      "url": "https://www.youtube.com/watch?v=06JwDjxdQCQ",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hT8DVcJCeGM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "48"
    ],
@@ -1659,12 +1761,19 @@
      "url": "https://www.youtube.com/watch?v=WAVmjeOpkuI",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MCFig0BhqCQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "49"
    ],
@@ -1738,6 +1847,11 @@
      "url": "https://www.youtube.com/watch?v=60Nuv5AhONc",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qtMIMFFdAa8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -1749,7 +1863,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "52"
@@ -1923,6 +2038,11 @@
      "url": "https://www.youtube.com/watch?v=Q2-Y--uddrE",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8vAi8Md_u4s",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -1930,7 +2050,8 @@
     "strasbourg-universite-club-3eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "58"
@@ -1998,13 +2119,19 @@
      "url": "https://www.youtube.com/watch?v=nLsIrMSNIp4",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hTZbsGDiVJ4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-2eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "61"
@@ -2028,6 +2155,11 @@
     {
      "url": "https://www.youtube.com/watch?v=sqk0t3-Ln_U",
      "generique": false
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JdAFs8xrRHU",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2038,7 +2170,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "62"
@@ -2092,6 +2225,11 @@
      "url": "https://www.youtube.com/watch?v=sRprJWkXwFE",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kyoz5YAaNXM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2100,7 +2238,8 @@
     "ffaaa-csdge-fondamentaux"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "64"
@@ -2131,6 +2270,11 @@
       "omote"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hmhUozNZoYo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2139,7 +2283,8 @@
     "strasbourg-universite-club-5eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "65"
@@ -2167,6 +2312,11 @@
       "omote"
      ],
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=STMpGLm-m1Q",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2174,7 +2324,8 @@
     "strasbourg-universite-club-6eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "66"
@@ -2205,6 +2356,11 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=jOCU-sgBVWo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2219,7 +2375,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "67"
@@ -2244,6 +2401,11 @@
      "url": "https://www.youtube.com/watch?v=d9EdYRlV5ZA",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HYz1EbR99l4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2251,7 +2413,8 @@
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "68"
@@ -2314,6 +2477,11 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=pWyQEmcbRYQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2331,7 +2499,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "69"
@@ -2356,6 +2525,11 @@
      "url": "https://www.youtube.com/watch?v=4QoSY7W34A8",
      "generique": false,
      "sourceId": "la-vaudoise-aikido-budo"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Km_UCCs5nl0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2371,7 +2545,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "70"
@@ -2391,6 +2566,11 @@
      "url": "https://www.youtube.com/watch?v=5TKpIHSpohM",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Y8LghE6Og5A",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2399,7 +2579,8 @@
     "hombu-dojo-5eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "71"
@@ -2451,6 +2632,11 @@
      "url": "https://www.youtube.com/watch?v=OgnJciEwMCk",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5DR2ATA_X9Y",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2459,7 +2645,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "72"
@@ -2506,6 +2693,11 @@
       "ura"
      ],
      "sourceId": "la-vaudoise-aikido-budo"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UpkQJjEhHhc",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2518,7 +2710,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "73"
@@ -2574,6 +2767,11 @@
       "ura"
      ],
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ESeQSfg1o3Q",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2582,7 +2780,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "74"
@@ -2607,6 +2806,11 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=999",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hRIccRuhbSA",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2615,7 +2819,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "75"
@@ -2640,6 +2845,11 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1042",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=p9a-Iu_q90I",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2649,7 +2859,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "76"
@@ -2696,6 +2907,11 @@
       "ura"
      ],
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fDgG4J-UA0k",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2705,7 +2921,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "77"
@@ -2725,6 +2942,11 @@
      "url": "https://www.youtube.com/watch?v=n0p0FJeu5U4",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rPiRb-2qUDQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2732,7 +2954,8 @@
     "strasbourg-universite-club-5eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "78"
@@ -2775,6 +2998,11 @@
      "url": "https://www.youtube.com/watch?v=Nh_8QCAZwwI",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BymVlxGd6BM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2783,7 +3011,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "79"
@@ -2807,13 +3036,19 @@
      "url": "https://www.youtube.com/watch?v=_aeT-Bd8jwg",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=OHAi98r0yf8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-4eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "80"
@@ -2849,6 +3084,11 @@
       "ura"
      ],
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=TNKal-1HahE",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2863,7 +3103,8 @@
    ],
    "sources": [
     "christian-tissier",
-    "aikido-club-cheminots"
+    "aikido-club-cheminots",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "81"
@@ -2959,6 +3200,11 @@
      "variantes": [
       "ura"
      ]
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JNucTtFGZGw",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -2967,7 +3213,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "83"
@@ -3026,13 +3273,19 @@
     {
      "url": "https://www.youtube.com/watch?v=nS95DZghM4w",
      "generique": false
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kg5F_aN5_Ts",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-4eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "85"
@@ -3070,6 +3323,11 @@
      "url": "https://www.youtube.com/watch?v=CVrtBW1v3LQ",
      "generique": false,
      "sourceId": "la-vaudoise-aikido-budo"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=4ZP4PpJVjK4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3078,7 +3336,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "86"
@@ -3103,6 +3362,11 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=1020",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8_zv1Uk4uXM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3113,7 +3377,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "87"
@@ -3138,13 +3403,19 @@
      "url": "https://www.youtube.com/watch?v=Kgz-P72jPYQ",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=av3cy-785U0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-4eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "88"
@@ -3238,6 +3509,11 @@
      "url": "https://www.youtube.com/watch?v=OSNeZzkakTY",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Ov7c2t1MCG4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3245,7 +3521,8 @@
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "90"
@@ -3298,13 +3575,19 @@
     {
      "url": "https://www.youtube.com/watch?v=jY270B9YV2g",
      "generique": false
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uBhd-RhZ66Y",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-1er-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "103"
@@ -3400,6 +3683,11 @@
      "url": "https://www.youtube.com/watch?v=eZc0M_1r2s4",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BLiJ7bLLqFk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3408,7 +3696,8 @@
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "107"
@@ -3428,13 +3717,19 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3940",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UMYOuNIubKM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-1er-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "109"
@@ -3459,6 +3754,11 @@
      "url": "https://www.youtube.com/watch?v=oQJkaM3K6eg",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=icXLgsg5row",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3467,7 +3767,8 @@
     "strasbourg-universite-club-3eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "110"
@@ -3502,6 +3803,11 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YQv4dbSnSYI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3509,7 +3815,8 @@
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "111"
@@ -3528,13 +3835,19 @@
     {
      "url": "https://www.youtube.com/watch?v=cy3I3nSX2fM",
      "generique": false
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FqGzgmjccac",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-1er-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "112"
@@ -3559,6 +3872,11 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3920",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=B_2KDjB8O44",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3567,7 +3885,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "113"
@@ -3587,6 +3906,11 @@
      "url": "https://www.youtube.com/watch?v=6vxkzcB1ujY",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=suYhRUdg3gQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3594,7 +3918,8 @@
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "118"
@@ -3619,6 +3944,11 @@
      "url": "https://www.youtube.com/watch?v=NPzE3aSrkp0",
      "generique": false,
      "sourceId": "aikido-club-de-londres"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Uw4HXlsUIr8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3628,7 +3958,8 @@
    ],
    "sources": [
     "paul-muller",
-    "aikido-club-de-londres"
+    "aikido-club-de-londres",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "119"
@@ -3653,12 +3984,19 @@
      "url": "https://www.youtube.com/watch?v=c1nXVr7_990",
      "generique": false,
      "sourceId": "aikido-cantabria"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NbNbueFTsw4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-1er-kyu"
    ],
-   "sources": [],
+   "sources": [
+    "francois-pichereau"
+   ],
    "legacyIds": [
     "120"
    ],
@@ -3687,6 +4025,11 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3772",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=44lXrmJg_E4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3695,7 +4038,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "121"
@@ -3761,6 +4105,11 @@
      "url": "https://www.youtube.com/watch?v=Q2H_MCJQ2X0",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=vBahWH3pqTo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3773,7 +4122,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "123"
@@ -3793,6 +4143,11 @@
      "url": "https://www.youtube.com/watch?v=1EwkZtNvO4w",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cWTrTEv0FgQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3805,7 +4160,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "124"
@@ -3830,6 +4186,11 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3825",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nR0irbbgHyw",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3838,7 +4199,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "125"
@@ -3863,6 +4225,11 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3896",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=RZnxmCDsKTk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3872,7 +4239,8 @@
    ],
    "sources": [
     "paul-muller",
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "126"
@@ -3908,6 +4276,11 @@
      "url": "https://www.youtube.com/watch?v=ZsLsRI3KukQ",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5puINJeVO_g",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -3916,7 +4289,8 @@
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "132"
@@ -4101,6 +4475,11 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Ork8roqH68A",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -4108,7 +4487,8 @@
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "136"
@@ -4152,6 +4532,11 @@
      "url": "https://www.youtube.com/watch?v=f04MMf4Qvu8",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5l5aM_Li1oo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -4165,7 +4550,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "137"
@@ -4185,13 +4571,19 @@
      "url": "https://www.youtube.com/watch?v=Kg0qELpCIGA&t=3864",
      "generique": true,
      "sourceId": "intelligent-combat-applications"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gp3ZwrZ-q_g",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-1er-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "138"
@@ -4219,6 +4611,11 @@
       "omote"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Zc6-_WX7RRY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -4227,7 +4624,8 @@
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "christian-tissier"
+    "christian-tissier",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "139"
@@ -4463,6 +4861,11 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=eXTgZMILWZw",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -4474,7 +4877,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "aikido-club-cheminots"
+    "aikido-club-cheminots",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "150"
@@ -4988,6 +5392,11 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=_yNkMDQ9QOo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -5316,13 +5725,19 @@
      "url": "https://www.youtube.com/watch?v=tbCBnAAfDvA",
      "generique": false,
      "sourceId": "la-vaudoise-aikido-budo"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=9PQrTfgLKmo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "ffaaa-csdge-fondamentaux"
    ],
    "sources": [
-    "la-vaudoise-aikido-budo"
+    "la-vaudoise-aikido-budo",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "178"
@@ -6038,6 +6453,11 @@
      "url": "https://www.youtube.com/watch?v=7Vj485enEm8",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=K6vZ7ok8AKg",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6048,7 +6468,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "aikido-club-cheminots"
+    "aikido-club-cheminots",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6064,6 +6485,11 @@
      "url": "https://www.youtube.com/watch?v=DgKy9g71eOw",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YbCHLQt7F9c",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6071,7 +6497,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "aikido-club-cheminots"
+    "aikido-club-cheminots",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6096,6 +6523,11 @@
      "url": "https://www.youtube.com/watch?v=lGyxV2pgO7Y",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uiaopY89OPY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6105,7 +6537,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "aikido-club-cheminots"
+    "aikido-club-cheminots",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6121,11 +6554,22 @@
      "url": "https://www.youtube.com/watch?v=0vOxybyieAU",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=w9X7laxFMUI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=V1ZTDYl1fgI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [],
    "sources": [
-    "aikido-club-cheminots"
+    "aikido-club-cheminots",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6141,11 +6585,17 @@
      "url": "https://www.youtube.com/watch?v=GwuvgoYZePU",
      "generique": false,
      "sourceId": "la-vaudoise-aikido-budo"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=7MTcQ1Si3cs",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [],
    "sources": [
-    "la-vaudoise-aikido-budo"
+    "la-vaudoise-aikido-budo",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6161,6 +6611,11 @@
      "url": "https://www.youtube.com/watch?v=TPhw7TjY8AM",
      "generique": false,
      "sourceId": "la-vaudoise-aikido-budo"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Dmnxxf49cgE",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6168,7 +6623,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "la-vaudoise-aikido-budo"
+    "la-vaudoise-aikido-budo",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6189,13 +6645,19 @@
      "url": "https://www.youtube.com/watch?v=7y-9FwpCqmw",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=19X3GZo2GgY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "la-vaudoise-aikido-budo"
+    "la-vaudoise-aikido-budo",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6211,13 +6673,19 @@
      "url": "https://www.youtube.com/watch?v=dof6ksEXoz4",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nC_EA5Uj1YU",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6233,13 +6701,19 @@
      "url": "https://www.youtube.com/watch?v=3YXmQR9DRxs",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HLDUSYgEFO4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6255,11 +6729,17 @@
      "url": "https://www.youtube.com/watch?v=xy9t1mrCkZc",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=N-mdkNG6rRI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6275,13 +6755,19 @@
      "url": "https://www.youtube.com/watch?v=C03UA01N7Cs",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=DopLyAv1sxk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6297,13 +6783,19 @@
      "url": "https://www.youtube.com/watch?v=FP705PeJe8w",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BRSJf81_gek",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6319,6 +6811,11 @@
      "url": "https://www.youtube.com/watch?v=hj1rcQXwuWA",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Sqx6kDmkq0A",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6328,7 +6825,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6344,13 +6842,19 @@
      "url": "https://www.youtube.com/watch?v=UW6y0F06qOA",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Dg7DVt6Z3Tw",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-3eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6366,6 +6870,11 @@
      "url": "https://www.youtube.com/watch?v=2WlBjgZJJ7g",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0Y1tMGTY-Vc",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6375,7 +6884,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6394,6 +6904,11 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gZvhR_ntxLs",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6405,7 +6920,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6421,13 +6937,19 @@
      "url": "https://www.youtube.com/watch?v=ecauwJXKzUI",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=thW2iE7-kI8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6443,6 +6965,11 @@
      "url": "https://www.youtube.com/watch?v=VwpUtmTS5Lo",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HElGR2k5uxI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6451,7 +6978,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6467,13 +6995,19 @@
      "url": "https://www.youtube.com/watch?v=dagJZ0kf0y4",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MCBJDQHcjDk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6511,13 +7045,19 @@
      "url": "https://www.youtube.com/watch?v=IT52cQMPn5c",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HzXOW6R2d5U",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6536,13 +7076,19 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uEhHgK3RnyY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-3eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6561,13 +7107,19 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Ec5R8nyYWOg",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6586,13 +7138,19 @@
       "omote"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=jsAifjOPCZI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-3eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6608,11 +7166,17 @@
      "url": "https://www.youtube.com/watch?v=7hAhNVbQrUk",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YDRSZGBHUq0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6686,13 +7250,19 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=_NJZ4dGA0I8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6708,13 +7278,19 @@
      "url": "https://www.youtube.com/watch?v=5tdqXPWGUOc",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KfM3kIRfNkY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6730,13 +7306,19 @@
      "url": "https://www.youtube.com/watch?v=fLkEsQ1fSHY",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=izJbCcp2PfM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6838,13 +7420,19 @@
      "url": "https://www.youtube.com/watch?v=otDCcCgiV0g",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Hrx8EYUgV7w",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6860,13 +7448,19 @@
      "url": "https://www.youtube.com/watch?v=pIhLw62QnE8",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=tx7XCx60Cj0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6882,13 +7476,19 @@
      "url": "https://www.youtube.com/watch?v=RKnUo_X2bXE",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nC95NB0L1Zs",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6929,6 +7529,11 @@
       "omote"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gV5mMz73WCI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
@@ -6939,7 +7544,8 @@
     "asu-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6958,13 +7564,19 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=walvZ8PxIPo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -6980,13 +7592,19 @@
      "url": "https://www.youtube.com/watch?v=QUdGrOwvn1E",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UXpVDqKI8d0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -7005,13 +7623,19 @@
       "ura"
      ],
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=s_uU3JMAgY0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-1er-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -7027,13 +7651,19 @@
      "url": "https://www.youtube.com/watch?v=x7qq55de0YE",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BQLLFkPz2g4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },
@@ -7049,13 +7679,19 @@
      "url": "https://www.youtube.com/watch?v=bzXeXoVHd3o",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rYO5w663uik",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
     "strasbourg-universite-club-2eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "mediaApprouvee": false
   },

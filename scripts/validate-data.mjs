@@ -165,9 +165,11 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
 // Shomen uchi, Uchi kaiten nage) → 354, 312, 351.
 // Vidéo dédiée d'Aikido Dojo Darmstadt (MQgDSlsfNlQ) ajoutée au mv 60 (Suwari
 // waza, Katate dori gyaku hanmi, Irimi nage) → 355, 313, 352.
-verifier(enregistrements === 355, 'enregistrements vidéo : attendu 355, trouvé ' + enregistrements);
-verifier(ids.size === 313, 'identifiants YouTube : attendu 313, trouvé ' + ids.size);
-verifier(urls.size === 352, 'URL vidéo distinctes : attendu 352, trouvé ' + urls.size);
+// Audit chaîne Pichereau, lot 1 : 105 vidéos dédiées rattachées à 104 mouvements
+// existants (dont le mv 71 pour la vidéo « Seiza ») → 460, 418, 457.
+verifier(enregistrements === 460, 'enregistrements vidéo : attendu 460, trouvé ' + enregistrements);
+verifier(ids.size === 418, 'identifiants YouTube : attendu 418, trouvé ' + ids.size);
+verifier(urls.size === 457, 'URL vidéo distinctes : attendu 457, trouvé ' + urls.size);
 // D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
 // 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
 // Paul Muller « techniques par attaques » : 46 vidéos dédiées ajoutées ; le mv 51
@@ -181,8 +183,10 @@ verifier(urls.size === 352, 'URL vidéo distinctes : attendu 352, trouvé ' + ur
 // qui ne portait que celle-là, devient sans vidéo → 7 et 2.
 // Vidéo dédiée de François Pichereau (tIvmcUfdhYY) ajoutée au mv 37 → 6 sans vidéo.
 // Vidéo dédiée d'Aikido Dojo Darmstadt (MQgDSlsfNlQ) ajoutée au mv 60 → 5 sans vidéo.
+// Audit chaîne Pichereau, lot 1 : les mv 109 et 138 (vidéo générale seule)
+// reçoivent une vidéo dédiée → 5 et 0.
 verifier(compte((m) => m.videos.length === 0) === 5, 'mouvements sans vidéo : attendu 5, trouvé ' + compte((m) => m.videos.length === 0));
-verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 2, 'mouvements à vidéo générale seule : attendu 2, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
+verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 0, 'mouvements à vidéo générale seule : attendu 0, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
 // Les mouvements n'ont plus de champ description ; les consignes de repérage
 // vivent sur les vidéos (mv 41, 44, 56 et 57 — le mv 36 a perdu sa vidéo
 // 6Xib9Igafyc, retirée de YouTube).

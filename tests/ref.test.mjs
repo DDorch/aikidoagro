@@ -106,15 +106,17 @@ test('exemple du mainteneur : tech=kote-gaeshi&prog=ffaaa-3eme-kyu → 4 cartes'
   );
 });
 
-test('exemple du mainteneur (2026-12-29) : src=francois-pichereau&prog=ffaaa-5eme-kyu → 1 carte', () => {
+test('exemple du mainteneur (2026-12-29) : src=francois-pichereau&prog=ffaaa-5eme-kyu → 8 cartes', () => {
   // mv 84 (aï hanmi katate dori, kote gaeshi) avait été passé 5ème kyu d'après
   // le PDF des grades ; le guide du débutant FFAAA (source plus fiable) le
-  // place 4ème kyu — il quitte cette sélection, mv 146 reste la seule carte.
+  // place 4ème kyu — il quitte cette sélection. L'audit chaîne Pichereau
+  // (lot 1) ajoute les vidéos dédiées des mv 64, 66, 67, 68, 69, 70 et 71,
+  // également FFAAA 5e kyu — avec le mv 146 historique : 8 cartes.
   const { cibles } = selectionRevision(data, {
     src: ['francois-pichereau'],
     prog: ['ffaaa-5eme-kyu'],
   });
-  assert.equal(cibles.length, 1);
+  assert.equal(cibles.length, 8);
   assert.ok(cibles[0].videos.some((v) => v.sourceId === 'francois-pichereau'));
 });
 
@@ -125,10 +127,11 @@ test('sémantique vidéo stricte : le champ `sources` citant ne joue aucun rôle
   assert.equal(citesTissier.length, 42);
   assert.equal(mouvementsAvecVideoDeSource(data, 'christian-tissier').length, 0);
   assert.equal(sourceRevisionnable(data, 'christian-tissier'), false);
-  // François Pichereau : 77 cités, 78 retenus en vidéo stricte — la sélection
+  // François Pichereau : 180 cités, 181 retenus en vidéo stricte — la sélection
   // diffère d'un cheveu de la liste citée (spécification, arbitrage 6).
-  assert.equal(mouvementsDe('sources', 'francois-pichereau').length, 77);
-  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 78);
+  // L'audit chaîne Pichereau (lot 1) ajoute 103 mouvements citants.
+  assert.equal(mouvementsDe('sources', 'francois-pichereau').length, 180);
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 181);
 });
 
 test('OU intra-dimension, ET inter-dimension', () => {
@@ -305,8 +308,8 @@ test('panneau Sources : 20 entrées (celles portant au moins une vidéo)', () =>
   assert.equal(selectionnables.length, 20);
   assert.ok(!selectionnables.some((s) => s.id === 'christian-tissier'));
   // Effectif en vidéo stricte : mouvements portant au moins une vidéo de la
-  // source — Pichereau 78 (contre 77 cités).
-  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 78);
+  // source — Pichereau 181 (contre 180 cités, audit lot 1 inclus).
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 181);
 });
 
 test('videosAffichees : filtrage par source actif, union et repli', () => {
