@@ -80,3 +80,35 @@ test('variantes « X / Y » scindées : chaque partie peut produire un lien exac
     { url: '/techniques/kote-gaeshi/', label: 'Kote gaeshi', famille: 'techniques', id: 'kote-gaeshi', via: 'nom' },
   ]);
 });
+
+test('aucun lien vers /progressions/ ni vers les mouvements', () => {
+  // La progression « prog-ikkyo » porte le même nom que la technique « Ikkyo » :
+  // le matcher ne doit scanner que les trois familles liées.
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const liens = calculerLiensAutomatiques(termes, referentielFixture);
+  const urls = liens['ikkyo'].map((l) => l.url);
+  assert.deepEqual(urls, ['/techniques/ikkyo/']);
+  for (const liste of Object.values(liens)) {
+    for (const l of liste) {
+      assert.ok(!l.url.startsWith('/progressions/'), `interdit : ${l.url}`);
+      assert.ok(!l.url.startsWith('/mouvements/'), `interdit : ${l.url}`);
+      assert.ok(['techniques', 'attaques', 'situations'].includes(l.famille));
+    }
+  }
+});
+
+test('mot générique seul (waza, nage…) : aucun lien même si une entité porte ce nom', () => {
+  const ref = {
+    techniques: [{ id: 'waza', nom: 'Waza', alias: [] }],
+    attaques: [],
+    situations: [],
+    progressions: [],
+  };
+  const termes = [
+    { id: 'waza', terme: 'waza', variantes: [] },
+    { id: 'atemi-waza', terme: 'atemi', variantes: ['waza'] },
+  ];
+  const liens = calculerLiensAutomatiques(termes, ref);
+  assert.equal(liens['waza'], undefined);
+  assert.equal(liens['atemi-waza'], undefined);
+});
