@@ -1,0 +1,3473 @@
+{
+  "meta": {
+    "ticket": "https://github.com/DDorch/aikidoagro/issues/45",
+    "carte_wayfinder": "https://github.com/DDorch/aikidoagro/issues/43",
+    "date": "2026-12-31",
+    "entree": "data-candidat/inventaire-glossaire.json (branche research/glossaire-inventaire, 244 termes)",
+    "sources_site": [
+      "data/referentiel.json",
+      "src/pages/",
+      "src/lib/ref.js"
+    ],
+    "base_url_deployment": "https://ddorch.github.io/aikidoagro",
+    "note_urls": "Urls relatives a la base de deploiement Astro (BASE_URL).",
+    "method": "Voir la note data-candidat/correspondances-glossaire-note.md (méthode, seuils, stoplist, cas curés) et le script reproductible data-candidat/correspondances-glossaire-match.py."
+  },
+  "denombrement": {
+    "termes_inventaire": 244,
+    "apparies_exact": 48,
+    "apparies_plausible": 28,
+    "sans_equivalent": 168,
+    "entites_referentiel": 74,
+    "entites_referentiel_sans_terme": 17,
+    "par_categorie": {
+      "attaques": {
+        "aucun": 9,
+        "exact": 6,
+        "plausible": 1
+      },
+      "autre": {
+        "aucun": 76,
+        "plausible": 9
+      },
+      "grades": {
+        "plausible": 3,
+        "aucun": 8
+      },
+      "positions": {
+        "aucun": 24,
+        "plausible": 7,
+        "exact": 4
+      },
+      "rôles": {
+        "aucun": 14
+      },
+      "saisies_dori": {
+        "exact": 15,
+        "aucun": 11,
+        "plausible": 4
+      },
+      "techniques": {
+        "exact": 23,
+        "plausible": 4,
+        "aucun": 19
+      },
+      "ukemi": {
+        "aucun": 7
+      }
+    }
+  },
+  "correspondances": [
+    {
+      "terme": "atemi",
+      "categorie": "attaques",
+      "variantes": [
+        "atemi waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "chudan tsuki",
+      "categorie": "attaques",
+      "variantes": [
+        "chudan zuki"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "chudan-tsuki",
+          "url": "/aikidoagro/attaques/chudan-tsuki/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "chudan tsuki"
+        }
+      ]
+    },
+    {
+      "terme": "ganmenuchi",
+      "categorie": "attaques",
+      "variantes": [
+        "ganmen uchi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "gedan tsuki",
+      "categorie": "attaques",
+      "variantes": [
+        "gedan zuki"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "geri",
+      "categorie": "attaques",
+      "variantes": [
+        "keri"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "jodan tsuki",
+      "categorie": "attaques",
+      "variantes": [
+        "jodan zuki"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "jodan-tsuki",
+          "url": "/aikidoagro/attaques/jodan-tsuki/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "jodan tsuki"
+        }
+      ]
+    },
+    {
+      "terme": "kata dori men uchi",
+      "categorie": "attaques",
+      "variantes": [
+        "katatori menuchi",
+        "kata dori shomen uchi"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "kata-dori-men-uchi",
+          "url": "/aikidoagro/attaques/kata-dori-men-uchi/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "kata dori men uchi"
+        },
+        {
+          "famille": "attaques",
+          "id": "kata-dori",
+          "url": "/aikidoagro/attaques/kata-dori/",
+          "confiance": "plausible",
+          "via": "terme composé / plus large que la page",
+          "terme_matche": "kata dori men uchi"
+        },
+        {
+          "famille": "attaques",
+          "id": "shomen-uchi",
+          "url": "/aikidoagro/attaques/shomen-uchi/",
+          "confiance": "plausible",
+          "via": "terme composé / plus large que la page",
+          "terme_matche": "kata dori shomen uchi"
+        },
+        {
+          "famille": "mouvements",
+          "id": "20",
+          "url": "/aikidoagro/mouvements/20-tachi-waza-kata-dori-men-uchi-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "kata dori men uchi"
+        },
+        {
+          "famille": "mouvements",
+          "id": "21",
+          "url": "/aikidoagro/mouvements/21-tachi-waza-kata-dori-men-uchi-nikyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "kata dori men uchi"
+        },
+        {
+          "famille": "mouvements",
+          "id": "22",
+          "url": "/aikidoagro/mouvements/22-tachi-waza-kata-dori-men-uchi-sankyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "kata dori men uchi"
+        },
+        {
+          "famille": "mouvements",
+          "id": "280",
+          "url": "/aikidoagro/mouvements/280-tachi-waza-kata-dori-men-uchi-yonkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "kata dori men uchi"
+        }
+      ]
+    },
+    {
+      "terme": "kogeki",
+      "categorie": "attaques",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "mae geri",
+      "categorie": "attaques",
+      "variantes": [
+        "maegeri"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "mae-geri",
+          "url": "/aikidoagro/attaques/mae-geri/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "mae geri"
+        }
+      ]
+    },
+    {
+      "terme": "mawashi geri",
+      "categorie": "attaques",
+      "variantes": [
+        "mawashigeri"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "men uchi",
+      "categorie": "attaques",
+      "variantes": [
+        "menuchi"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "kata-dori-men-uchi",
+          "url": "/aikidoagro/attaques/kata-dori-men-uchi/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "men uchi"
+        }
+      ]
+    },
+    {
+      "terme": "munetsuki",
+      "categorie": "attaques",
+      "variantes": [
+        "mune tsuki",
+        "munetuki"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shomen uchi",
+      "categorie": "attaques",
+      "variantes": [
+        "shomenuchi",
+        "sho men uchi"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "shomen-uchi",
+          "url": "/aikidoagro/attaques/shomen-uchi/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "shomen uchi"
+        }
+      ]
+    },
+    {
+      "terme": "tsuki",
+      "categorie": "attaques",
+      "variantes": [
+        "tsuki-zuki"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "yoko geri",
+      "categorie": "attaques",
+      "variantes": [
+        "yokoger"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "yokomen uchi",
+      "categorie": "attaques",
+      "variantes": [
+        "yokomenuchi",
+        "yoko men uchi"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "yokomen-uchi",
+          "url": "/aikidoagro/attaques/yokomen-uchi/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "yokomen uchi"
+        }
+      ]
+    },
+    {
+      "terme": "aiki",
+      "categorie": "autre",
+      "variantes": [
+        "ai"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "aikido",
+      "categorie": "autre",
+      "variantes": [
+        "aïkido"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "aikikai",
+      "categorie": "autre",
+      "variantes": [
+        "aïkikaï"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "aikitaiso",
+      "categorie": "autre",
+      "variantes": [
+        "aikita iso",
+        "akita iso",
+        "aikitaïso"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ashi",
+      "categorie": "autre",
+      "variantes": [
+        "ashi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "awase",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "bo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "bokken",
+      "categorie": "autre",
+      "variantes": [
+        "bokuto"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "budo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "bushido",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "do",
+      "categorie": "autre",
+      "variantes": [
+        "michi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "dojo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "domo arigato gozaimashita",
+      "categorie": "autre",
+      "variantes": [
+        "arigato gozaimashita",
+        "domo arigato gozaimasu"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "dozo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "funakogi undo",
+      "categorie": "autre",
+      "variantes": [
+        "funakogi undo"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "futari gaeki",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "geiko",
+      "categorie": "autre",
+      "variantes": [
+        "keiko"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "gi",
+      "categorie": "autre",
+      "variantes": [
+        "keikogi",
+        "dogi",
+        "kimono",
+        "judogi",
+        "uwagi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "hakama",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "happo undo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "hara",
+      "categorie": "autre",
+      "variantes": [
+        "seika tanden",
+        "tanden"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "heihō",
+      "categorie": "autre",
+      "variantes": [
+        "heiho"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "hiji",
+      "categorie": "autre",
+      "variantes": [
+        "hiji"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "hiza",
+      "categorie": "autre",
+      "variantes": [
+        "hiza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "hombu dojo",
+      "categorie": "autre",
+      "variantes": [
+        "hombu"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "progressions",
+          "id": "hombu-dojo-5eme-kyu",
+          "url": "/aikidoagro/progressions/hombu-dojo-5eme-kyu/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "hombu dojo"
+        }
+      ]
+    },
+    {
+      "terme": "iaido",
+      "categorie": "autre",
+      "variantes": [
+        "iaido"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "iaito",
+      "categorie": "autre",
+      "variantes": [
+        "iaito"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ibuki",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "jiyu waza",
+      "categorie": "autre",
+      "variantes": [
+        "jiyu waza",
+        "jyu waza",
+        "ju waza",
+        "jiywaza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "jo",
+      "categorie": "autre",
+      "variantes": [
+        "jo"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "jo-dori",
+          "url": "/aikidoagro/situations/jo-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "jo"
+        },
+        {
+          "famille": "situations",
+          "id": "jo-nage-waza",
+          "url": "/aikidoagro/situations/jo-nage-waza/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "jo"
+        }
+      ]
+    },
+    {
+      "terme": "joseki",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kakari geiko",
+      "categorie": "autre",
+      "variantes": [
+        "kakari geiko"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kamiza",
+      "categorie": "autre",
+      "variantes": [
+        "shomen"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "shomen-uchi",
+          "url": "/aikidoagro/attaques/shomen-uchi/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "shomen"
+        }
+      ]
+    },
+    {
+      "terme": "kata",
+      "categorie": "autre",
+      "variantes": [
+        "katana? non"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "katana",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kendo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ki",
+      "categorie": "autre",
+      "variantes": [
+        "ki"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ki no nagare",
+      "categorie": "autre",
+      "variantes": [
+        "ki no nagare"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kiai",
+      "categorie": "autre",
+      "variantes": [
+        "ki-ai"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kiri",
+      "categorie": "autre",
+      "variantes": [
+        "kiru"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kokyu",
+      "categorie": "autre",
+      "variantes": [
+        "kokyu ryoku"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "kokyu-hoo",
+          "url": "/aikidoagro/techniques/kokyu-hoo/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "kokyu"
+        },
+        {
+          "famille": "techniques",
+          "id": "kokyu-nage",
+          "url": "/aikidoagro/techniques/kokyu-nage/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "kokyu"
+        }
+      ]
+    },
+    {
+      "terme": "kubi",
+      "categorie": "autre",
+      "variantes": [
+        "kubi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kuden",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kumi jo",
+      "categorie": "autre",
+      "variantes": [
+        "kumijo"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kumi tachi",
+      "categorie": "autre",
+      "variantes": [
+        "kumitachi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kuzushi",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ma-ai",
+      "categorie": "autre",
+      "variantes": [
+        "maai",
+        "mai ai",
+        "ma"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "migi / hidari",
+      "categorie": "autre",
+      "variantes": [
+        "migi",
+        "hidari",
+        "migi",
+        "hidari"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "misogi",
+      "categorie": "autre",
+      "variantes": [
+        "meisoho",
+        "meiso-ho"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "mune",
+      "categorie": "autre",
+      "variantes": [
+        "mune"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "mushin",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "musubi",
+      "categorie": "autre",
+      "variantes": [
+        "ki musubi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "naginata",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ninnin dori",
+      "categorie": "autre",
+      "variantes": [
+        "tanzuke",
+        "sanninzuke"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "niningake",
+          "url": "/aikidoagro/attaques/niningake/",
+          "confiance": "plausible",
+          "via": "curé : travail avec deux uke (inventaire) ≈ randori contre deux adversaires (référentiel)",
+          "terme_matche": "ninnin dori"
+        }
+      ]
+    },
+    {
+      "terme": "obi",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "okinaga",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "onegai shimasu",
+      "categorie": "autre",
+      "variantes": [
+        "onegaishimasu",
+        "onegai shimas"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "randori",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "rei",
+      "categorie": "autre",
+      "variantes": [
+        "ritsurei",
+        "ritsu rei",
+        "za rei",
+        "zarei"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "reishiki",
+      "categorie": "autre",
+      "variantes": [
+        "reigi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sayu undo",
+      "categorie": "autre",
+      "variantes": [
+        "sayu choyaku undo"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shimoseki",
+      "categorie": "autre",
+      "variantes": [
+        "shimoza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shinai",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shomen",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "shomen-uchi",
+          "url": "/aikidoagro/attaques/shomen-uchi/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "shomen"
+        }
+      ]
+    },
+    {
+      "terme": "shomenuchi ikkyo undo",
+      "categorie": "autre",
+      "variantes": [
+        "ikkyo undo"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "shomen-uchi",
+          "url": "/aikidoagro/attaques/shomen-uchi/",
+          "confiance": "plausible",
+          "via": "terme composé (« shomenuchi »)",
+          "terme_matche": "shomenuchi ikkyo (undo retiré)"
+        },
+        {
+          "famille": "mouvements",
+          "id": "150",
+          "url": "/aikidoagro/mouvements/150-suwari-waza-shomen-uchi-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "shomenuchi ikkyo"
+        },
+        {
+          "famille": "mouvements",
+          "id": "69",
+          "url": "/aikidoagro/mouvements/69-tachi-waza-shomen-uchi-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "shomenuchi ikkyo"
+        },
+        {
+          "famille": "techniques",
+          "id": "ikkyo",
+          "url": "/aikidoagro/techniques/ikkyo/",
+          "confiance": "plausible",
+          "via": "nom (undoka, variante ramenée)",
+          "terme_matche": "ikkyo (undo retiré)"
+        }
+      ]
+    },
+    {
+      "terme": "shoshin",
+      "categorie": "autre",
+      "variantes": [
+        "beginner's mind"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shugyo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "suburi",
+      "categorie": "autre",
+      "variantes": [
+        "suburito"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tachi",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "tachi-waza",
+          "url": "/aikidoagro/situations/tachi-waza/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "tachi"
+        }
+      ]
+    },
+    {
+      "terme": "taisabaki toshu",
+      "categorie": "autre",
+      "variantes": [
+        "tai sabaki toshu"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tanto",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "tanto-dori",
+          "url": "/aikidoagro/situations/tanto-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "tanto"
+        }
+      ]
+    },
+    {
+      "terme": "tatami",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tegatana",
+      "categorie": "autre",
+      "variantes": [
+        "tegatana"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tekubi kosa undo",
+      "categorie": "autre",
+      "variantes": [
+        "tekubi johko kosa undo",
+        "Tekubi Johko Kosa Undo"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tenkan undo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tokonoma",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ude",
+      "categorie": "autre",
+      "variantes": [
+        "ude"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "udeuri undo",
+      "categorie": "autre",
+      "variantes": [
+        "udeuri choyaku undo",
+        "Udefuri Undo",
+        "Udefuri choyaku undo"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "undo",
+      "categorie": "autre",
+      "variantes": [
+        "undo"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ushirotori undo",
+      "categorie": "autre",
+      "variantes": [
+        "ushiro tekubitori undo"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "wakizashi",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "yame",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "zanshin",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "zengo undo",
+      "categorie": "autre",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "zori",
+      "categorie": "autre",
+      "variantes": [
+        "zoori"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "1er kyu",
+      "categorie": "grades",
+      "variantes": [
+        "ikkyu",
+        "1st kyu"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "progressions",
+          "id": "asu-1er-kyu",
+          "url": "/aikidoagro/progressions/asu-1er-kyu/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "1er kyu"
+        },
+        {
+          "famille": "progressions",
+          "id": "ffaaa-1er-kyu",
+          "url": "/aikidoagro/progressions/ffaaa-1er-kyu/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "1er kyu"
+        },
+        {
+          "famille": "progressions",
+          "id": "strasbourg-universite-club-1er-kyu",
+          "url": "/aikidoagro/progressions/strasbourg-universite-club-1er-kyu/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "1er kyu"
+        }
+      ]
+    },
+    {
+      "terme": "7e kyu",
+      "categorie": "grades",
+      "variantes": [
+        "7th kyu",
+        "septième kyu"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ceintures des kyu (couleurs)",
+      "categorie": "grades",
+      "variantes": [
+        "graded ceinture"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "dan",
+      "categorie": "grades",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "hakama",
+      "categorie": "grades",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kyu",
+      "categorie": "grades",
+      "variantes": [
+        "kyu grade"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "nidan",
+      "categorie": "grades",
+      "variantes": [
+        "2e dan"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "progressions",
+          "id": "ffaaa-csdge-exemple-examen-nidan",
+          "url": "/aikidoagro/progressions/ffaaa-csdge-exemple-examen-nidan/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "nidan"
+        }
+      ]
+    },
+    {
+      "terme": "sandan",
+      "categorie": "grades",
+      "variantes": [
+        "3e dan"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shodan",
+      "categorie": "grades",
+      "variantes": [
+        "1er dan",
+        "ikkyu -> shodan"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "progressions",
+          "id": "ffaaa-csdge-exemple-examen-shodan",
+          "url": "/aikidoagro/progressions/ffaaa-csdge-exemple-examen-shodan/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "shodan"
+        }
+      ]
+    },
+    {
+      "terme": "yondan",
+      "categorie": "grades",
+      "variantes": [
+        "4e dan"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "yudansha",
+      "categorie": "grades",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "agura no shisei",
+      "categorie": "positions",
+      "variantes": [
+        "agura"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ai hanmi",
+      "categorie": "positions",
+      "variantes": [
+        "aihammi",
+        "ai hammi",
+        "ahanmi"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ai-hanmi-katate-dori",
+          "url": "/aikidoagro/attaques/ai-hanmi-katate-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "ai hanmi"
+        }
+      ]
+    },
+    {
+      "terme": "ayumi ashi",
+      "categorie": "positions",
+      "variantes": [
+        "ayumi ashI"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "banzai no kamae",
+      "categorie": "positions",
+      "variantes": [
+        "banzai no kamae"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "chudan",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "chudan-tsuki",
+          "url": "/aikidoagro/attaques/chudan-tsuki/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "chudan"
+        }
+      ]
+    },
+    {
+      "terme": "gedan",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "gyaku hanmi",
+      "categorie": "positions",
+      "variantes": [
+        "gyaku hammi"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "katate-dori-gyaku-hanmi",
+          "url": "/aikidoagro/attaques/katate-dori-gyaku-hanmi/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "gyaku hanmi"
+        }
+      ]
+    },
+    {
+      "terme": "hanmi",
+      "categorie": "positions",
+      "variantes": [
+        "hanmi no kamae"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ai-hanmi-katate-dori",
+          "url": "/aikidoagro/attaques/ai-hanmi-katate-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "hanmi"
+        },
+        {
+          "famille": "attaques",
+          "id": "katate-dori-gyaku-hanmi",
+          "url": "/aikidoagro/attaques/katate-dori-gyaku-hanmi/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "hanmi"
+        },
+        {
+          "famille": "situations",
+          "id": "hanmi-handachi-waza",
+          "url": "/aikidoagro/situations/hanmi-handachi-waza/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "hanmi"
+        }
+      ]
+    },
+    {
+      "terme": "hanmi handachi waza",
+      "categorie": "positions",
+      "variantes": [
+        "hammi handachi waza",
+        "hanmi hantachi waza"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "hanmi-handachi-waza",
+          "url": "/aikidoagro/situations/hanmi-handachi-waza/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "hanmi handachi waza"
+        },
+        {
+          "famille": "mouvements",
+          "id": "103",
+          "url": "/aikidoagro/mouvements/103-hanmi-handachi-waza-shomen-uchi-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "hanmi handachi waza"
+        },
+        {
+          "famille": "mouvements",
+          "id": "104",
+          "url": "/aikidoagro/mouvements/104-hanmi-handachi-waza-shomen-uchi-nikyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "hanmi handachi waza"
+        },
+        {
+          "famille": "mouvements",
+          "id": "105",
+          "url": "/aikidoagro/mouvements/105-hanmi-handachi-waza-shomen-uchi-gokyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "hanmi handachi waza"
+        }
+      ]
+    },
+    {
+      "terme": "hanza",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "henka",
+      "categorie": "positions",
+      "variantes": [
+        "tai no henka"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "irimi",
+      "categorie": "positions",
+      "variantes": [
+        "iri"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "irimi-nage",
+          "url": "/aikidoagro/techniques/irimi-nage/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "irimi"
+        },
+        {
+          "famille": "techniques",
+          "id": "sokumen-irimi-nage",
+          "url": "/aikidoagro/techniques/sokumen-irimi-nage/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "irimi"
+        }
+      ]
+    },
+    {
+      "terme": "jodan",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "jodan-tsuki",
+          "url": "/aikidoagro/attaques/jodan-tsuki/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "jodan"
+        }
+      ]
+    },
+    {
+      "terme": "kamae",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "mae",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "naname",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "omote",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sankakutai",
+      "categorie": "positions",
+      "variantes": [
+        "san kaku ho"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "seiza",
+      "categorie": "positions",
+      "variantes": [
+        "seisa",
+        "saeza",
+        "kissa"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "suwari-waza",
+          "url": "/aikidoagro/situations/suwari-waza/",
+          "confiance": "exact",
+          "via": "alias",
+          "terme_matche": "seiza"
+        }
+      ]
+    },
+    {
+      "terme": "shikko",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shisei",
+      "categorie": "positions",
+      "variantes": [
+        "seisi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shizentai",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sokumen",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "sokumen-irimi-nage",
+          "url": "/aikidoagro/techniques/sokumen-irimi-nage/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "sokumen"
+        }
+      ]
+    },
+    {
+      "terme": "soto",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "suwari waza",
+      "categorie": "positions",
+      "variantes": [
+        "suwariwaza",
+        "suwarawaza"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "suwari-waza",
+          "url": "/aikidoagro/situations/suwari-waza/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "suwari waza"
+        },
+        {
+          "famille": "mouvements",
+          "id": "145",
+          "url": "/aikidoagro/mouvements/145-shikko/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "suwari waza"
+        }
+      ]
+    },
+    {
+      "terme": "tachi waza",
+      "categorie": "positions",
+      "variantes": [
+        "tachiwaza",
+        "tachiwaza"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "tachi-waza",
+          "url": "/aikidoagro/situations/tachi-waza/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "tachi waza"
+        }
+      ]
+    },
+    {
+      "terme": "tai sabaki",
+      "categorie": "positions",
+      "variantes": [
+        "taisabaki",
+        "taisabaki ho",
+        "tai sabaki ho"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tenkan",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tsugi ashi",
+      "categorie": "positions",
+      "variantes": [
+        "tsugiashi",
+        "suriashi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ubi ashi",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "uchi",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ura",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ushiro",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "yoko",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "zagi",
+      "categorie": "positions",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "aikidoka",
+      "categorie": "rôles",
+      "variantes": [
+        "aikido-ka"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "budoka",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "bushi",
+      "categorie": "rôles",
+      "variantes": [
+        "samurai"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "deshi",
+      "categorie": "rôles",
+      "variantes": [
+        "uchideshi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "doshu",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kaiso",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kohai",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "o-sensei",
+      "categorie": "rôles",
+      "variantes": [
+        "O Sensei"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sempai",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sensei",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "shihan",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tori",
+      "categorie": "rôles",
+      "variantes": [
+        "nage",
+        "shite"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "uke",
+      "categorie": "rôles",
+      "variantes": [
+        "aite"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "waka sensei",
+      "categorie": "rôles",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ai hanmi katate dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "aihammi katate dori",
+        "ai hammi katate dori",
+        "ai hanmi katatedori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ai-hanmi-katate-dori",
+          "url": "/aikidoagro/attaques/ai-hanmi-katate-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ai hanmi katate dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "147",
+          "url": "/aikidoagro/mouvements/147-suwari-waza-ai-hanmi-katate-dori-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ai hanmi katate dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "64",
+          "url": "/aikidoagro/mouvements/64-tachi-waza-ai-hanmi-katate-dori-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ai hanmi katate dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "65",
+          "url": "/aikidoagro/mouvements/65-tachi-waza-ai-hanmi-katate-dori-nikyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ai hanmi katate dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "83",
+          "url": "/aikidoagro/mouvements/83-tachi-waza-ai-hanmi-katate-dori-sankyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ai hanmi katate dori"
+        }
+      ]
+    },
+    {
+      "terme": "ashi barai",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ashibarai"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "ashi-barai",
+          "url": "/aikidoagro/techniques/ashi-barai/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ashi barai"
+        }
+      ]
+    },
+    {
+      "terme": "bokken dori / tachi tori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "tachi dori",
+        "tachi tori",
+        "bokken dori"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "tori",
+        "dori-a"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "eri dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "eridori"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ushiro-eri-dori",
+          "url": "/aikidoagro/attaques/ushiro-eri-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "eri dori"
+        }
+      ]
+    },
+    {
+      "terme": "gyaku hanmi katate dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "gyaku hammi katate dori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "katate-dori-gyaku-hanmi",
+          "url": "/aikidoagro/attaques/katate-dori-gyaku-hanmi/",
+          "confiance": "exact",
+          "via": "tokens (ordre libre)",
+          "terme_matche": "gyaku hanmi katate dori"
+        }
+      ]
+    },
+    {
+      "terme": "hiji dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "hijidori",
+        "ryohijitori"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ushiro-ryo-hiji-dori",
+          "url": "/aikidoagro/attaques/ushiro-ryo-hiji-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "hiji dori"
+        }
+      ]
+    },
+    {
+      "terme": "jo dori / jo tori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "jo tori",
+        "jo dori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "jo-dori",
+          "url": "/aikidoagro/situations/jo-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "jo dori"
+        }
+      ]
+    },
+    {
+      "terme": "kata dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "katatori",
+        "katadori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "kata-dori",
+          "url": "/aikidoagro/attaques/kata-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "kata dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "kata-dori-men-uchi",
+          "url": "/aikidoagro/attaques/kata-dori-men-uchi/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "kata dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "mae-ryo-kata-dori",
+          "url": "/aikidoagro/attaques/mae-ryo-kata-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "kata dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "ushiro-ryo-kata-dori",
+          "url": "/aikidoagro/attaques/ushiro-ryo-kata-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "kata dori"
+        }
+      ]
+    },
+    {
+      "terme": "katate dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "katatedori",
+        "katator[i] dori",
+        "kakatedori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "katate-dori-gyaku-hanmi",
+          "url": "/aikidoagro/attaques/katate-dori-gyaku-hanmi/",
+          "confiance": "exact",
+          "via": "alias",
+          "terme_matche": "katate dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "ai-hanmi-katate-dori",
+          "url": "/aikidoagro/attaques/ai-hanmi-katate-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "katate dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "katate-ryote-dori",
+          "url": "/aikidoagro/attaques/katate-ryote-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "katate dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "ushiro-katate-dori-kubi-shime",
+          "url": "/aikidoagro/attaques/ushiro-katate-dori-kubi-shime/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "katate dori"
+        }
+      ]
+    },
+    {
+      "terme": "katate kosatori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "katatekosatori",
+        "katate kosadori",
+        "katatekosadori",
+        "kosa dori"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "katate ryote dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "morote dori",
+        "katateryotetori",
+        "katatedori ryote mochi"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "katate-ryote-dori",
+          "url": "/aikidoagro/attaques/katate-ryote-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "katate ryote dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "ryote-dori",
+          "url": "/aikidoagro/attaques/ryote-dori/",
+          "confiance": "plausible",
+          "via": "terme composé / plus large que la page",
+          "terme_matche": "katate ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "132",
+          "url": "/aikidoagro/mouvements/132-tachi-waza-katate-ryote-dori-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "katate ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "136",
+          "url": "/aikidoagro/mouvements/136-tachi-waza-katate-ryote-dori-nikyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "katate ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "284",
+          "url": "/aikidoagro/mouvements/284-tachi-waza-katate-ryote-dori-yonkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "katate ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "297",
+          "url": "/aikidoagro/mouvements/297-tachi-waza-katate-ryote-dori-sankyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "katate ryote dori"
+        }
+      ]
+    },
+    {
+      "terme": "kote",
+      "categorie": "saisies_dori",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kubishime",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "kubi shime",
+        "kubi-jime"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "mune dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "muna dori",
+        "munadori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "muna-dori",
+          "url": "/aikidoagro/attaques/muna-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "muna dori"
+        }
+      ]
+    },
+    {
+      "terme": "ryo sode dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ryo sodedori"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "sode-dori",
+          "url": "/aikidoagro/attaques/sode-dori/",
+          "confiance": "plausible",
+          "via": "terme composé / plus large que la page",
+          "terme_matche": "ryo sode dori"
+        }
+      ]
+    },
+    {
+      "terme": "ryokata dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ryo kata dori",
+        "ryokatatori",
+        "ushiro ryokatotori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "mae-ryo-kata-dori",
+          "url": "/aikidoagro/attaques/mae-ryo-kata-dori/",
+          "confiance": "exact",
+          "via": "alias",
+          "terme_matche": "ryokata dori"
+        }
+      ]
+    },
+    {
+      "terme": "ryomune dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ryo mune dori"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ryote dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ryotedori",
+        "ryotetori",
+        "ryo te dori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ryote-dori",
+          "url": "/aikidoagro/attaques/ryote-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ryote dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "katate-ryote-dori",
+          "url": "/aikidoagro/attaques/katate-ryote-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "ryote dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "ushiro-ryote-dori",
+          "url": "/aikidoagro/attaques/ushiro-ryote-dori/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "ryote dori"
+        }
+      ]
+    },
+    {
+      "terme": "shime",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "jime"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sode dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "sodedori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "sode-dori",
+          "url": "/aikidoagro/attaques/sode-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "sode dori"
+        }
+      ]
+    },
+    {
+      "terme": "tanto dori / tanto tori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "tanto tori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "tanto-dori",
+          "url": "/aikidoagro/situations/tanto-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "tanto dori"
+        }
+      ]
+    },
+    {
+      "terme": "tekubi",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "kote",
+        "tekubi-dori"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ushiro hijitori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ushiro hijidori"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ushiro-ryo-hiji-dori",
+          "url": "/aikidoagro/attaques/ushiro-ryo-hiji-dori/",
+          "confiance": "plausible",
+          "via": "curé : définition identique côté inventaire et côté référentiel (saisie des deux coudes par derrière)",
+          "terme_matche": "ushiro hijitori"
+        }
+      ]
+    },
+    {
+      "terme": "ushiro katate dori kubi shime",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ushiro katatedori kubishime",
+        "ushiro katadori kubi shime"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ushiro-katate-dori-kubi-shime",
+          "url": "/aikidoagro/attaques/ushiro-katate-dori-kubi-shime/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "139",
+          "url": "/aikidoagro/mouvements/139-tachi-waza-ushiro-katate-dori-kubi-shime-shihoo-nage/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "186",
+          "url": "/aikidoagro/mouvements/186-tachi-waza-ushiro-katate-dori-kubi-shime-sankyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "187",
+          "url": "/aikidoagro/mouvements/187-tachi-waza-ushiro-katate-dori-kubi-shime-koshi-nage/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "238",
+          "url": "/aikidoagro/mouvements/238-tachi-waza-ushiro-katate-dori-kubi-shime-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "239",
+          "url": "/aikidoagro/mouvements/239-tachi-waza-ushiro-katate-dori-kubi-shime-nikyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "240",
+          "url": "/aikidoagro/mouvements/240-tachi-waza-ushiro-katate-dori-kubi-shime-uchi-kaiten-sankyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "241",
+          "url": "/aikidoagro/mouvements/241-tachi-waza-ushiro-katate-dori-kubi-shime-kote-gaeshi/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "242",
+          "url": "/aikidoagro/mouvements/242-tachi-waza-ushiro-katate-dori-kubi-shime-irimi-nage/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        },
+        {
+          "famille": "mouvements",
+          "id": "256",
+          "url": "/aikidoagro/mouvements/256-tachi-waza-ushiro-katate-dori-kubi-shime-kokyu-nage/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro katate dori kubi shime"
+        }
+      ]
+    },
+    {
+      "terme": "ushiro mune dakishime",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ushiro hadakajime",
+        "ushiro hagajime"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ushiro ryohiji dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ushiro ryohijitori",
+        "ushiro ryo hiji dori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ushiro-ryo-hiji-dori",
+          "url": "/aikidoagro/attaques/ushiro-ryo-hiji-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ushiro ryohiji dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "48",
+          "url": "/aikidoagro/mouvements/48-tachi-waza-ushiro-ryo-hiji-dori-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro ryohiji dori"
+        }
+      ]
+    },
+    {
+      "terme": "ushiro ryote dori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ushiro ryotedori"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "ushiro-ryote-dori",
+          "url": "/aikidoagro/attaques/ushiro-ryote-dori/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ushiro ryote dori"
+        },
+        {
+          "famille": "attaques",
+          "id": "ryote-dori",
+          "url": "/aikidoagro/attaques/ryote-dori/",
+          "confiance": "plausible",
+          "via": "terme composé / plus large que la page",
+          "terme_matche": "ushiro ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "135",
+          "url": "/aikidoagro/mouvements/135-tachi-waza-ushiro-ryote-dori-ikkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "194",
+          "url": "/aikidoagro/mouvements/194-tachi-waza-ushiro-ryote-dori-nikyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "235",
+          "url": "/aikidoagro/mouvements/235-tachi-waza-ushiro-ryote-dori-yonkyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro ryote dori"
+        },
+        {
+          "famille": "mouvements",
+          "id": "90",
+          "url": "/aikidoagro/mouvements/90-tachi-waza-ushiro-ryote-dori-sankyo/",
+          "confiance": "plausible",
+          "via": "titre de mouvement",
+          "terme_matche": "ushiro ryote dori"
+        }
+      ]
+    },
+    {
+      "terme": "ushiro tekubitori",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ushiro tekubidori",
+        "ushirote"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ushiro waza",
+      "categorie": "saisies_dori",
+      "variantes": [
+        "ushiro wasa"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "aiki otoshi",
+      "categorie": "techniques",
+      "variantes": [
+        "aikidoshi",
+        "aiki otoshi"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "aiki-otoshi",
+          "url": "/aikidoagro/techniques/aiki-otoshi/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "aiki otoshi"
+        }
+      ]
+    },
+    {
+      "terme": "bokuto waza / jo waza",
+      "categorie": "techniques",
+      "variantes": [
+        "jo waza",
+        "bokuto waza"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "situations",
+          "id": "jo-nage-waza",
+          "url": "/aikidoagro/situations/jo-nage-waza/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "jo waza"
+        }
+      ]
+    },
+    {
+      "terme": "buki waza",
+      "categorie": "techniques",
+      "variantes": [
+        "buki-waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "gaeshi",
+      "categorie": "techniques",
+      "variantes": [
+        "kaeshi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ganseki otoshi",
+      "categorie": "techniques",
+      "variantes": [
+        "ganseki otoshi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "gokyo",
+      "categorie": "techniques",
+      "variantes": [
+        "gokyo",
+        "5e enseignement"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "gokyo",
+          "url": "/aikidoagro/techniques/gokyo/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "gokyo"
+        }
+      ]
+    },
+    {
+      "terme": "henka waza",
+      "categorie": "techniques",
+      "variantes": [
+        "henka-waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "hiji kime osae",
+      "categorie": "techniques",
+      "variantes": [
+        "hijikimeosae",
+        "hiji kime osame",
+        "blocage du coude"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "hiji-kime-osae",
+          "url": "/aikidoagro/techniques/hiji-kime-osae/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "hiji kime osae"
+        }
+      ]
+    },
+    {
+      "terme": "ikkyo",
+      "categorie": "techniques",
+      "variantes": [
+        "ichiyo",
+        "ikkyo omote",
+        "ikkyo ura",
+        "1er enseignement"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "ikkyo",
+          "url": "/aikidoagro/techniques/ikkyo/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ikkyo"
+        }
+      ]
+    },
+    {
+      "terme": "irimi nage",
+      "categorie": "techniques",
+      "variantes": [
+        "iriminage",
+        "iri-mi-nage",
+        "projection en entrant"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "irimi-nage",
+          "url": "/aikidoagro/techniques/irimi-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "irimi nage"
+        },
+        {
+          "famille": "techniques",
+          "id": "sokumen-irimi-nage",
+          "url": "/aikidoagro/techniques/sokumen-irimi-nage/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "irimi nage"
+        }
+      ]
+    },
+    {
+      "terme": "irimi tenkan",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "juji garami",
+      "categorie": "techniques",
+      "variantes": [
+        "juji-garami",
+        "juji garami nage"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "juji-garami",
+          "url": "/aikidoagro/techniques/juji-garami/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "juji garami"
+        }
+      ]
+    },
+    {
+      "terme": "jujinage",
+      "categorie": "techniques",
+      "variantes": [
+        "juujinage",
+        "jiujinage"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kaeshi waza",
+      "categorie": "techniques",
+      "variantes": [
+        "kaeshi-waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kaiten nage",
+      "categorie": "techniques",
+      "variantes": [
+        "kaitennage",
+        "kaiten age",
+        "rotary throw",
+        "projection par une rotation"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "soto-kaiten-nage",
+          "url": "/aikidoagro/techniques/soto-kaiten-nage/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "kaiten nage"
+        },
+        {
+          "famille": "techniques",
+          "id": "uchi-kaiten-nage",
+          "url": "/aikidoagro/techniques/uchi-kaiten-nage/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "kaiten nage"
+        }
+      ]
+    },
+    {
+      "terme": "kansetsu waza",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kihon waza",
+      "categorie": "techniques",
+      "variantes": [
+        "kihon"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kokyu ho",
+      "categorie": "techniques",
+      "variantes": [
+        "kokyuho",
+        "kokyu-ho",
+        "kokyuho"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "kokyu-hoo",
+          "url": "/aikidoagro/techniques/kokyu-hoo/",
+          "confiance": "exact",
+          "via": "alias",
+          "terme_matche": "kokyu ho"
+        }
+      ]
+    },
+    {
+      "terme": "kokyu nage",
+      "categorie": "techniques",
+      "variantes": [
+        "kokyunage",
+        "kokyu-nage",
+        "projection par le souffle"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "kokyu-nage",
+          "url": "/aikidoagro/techniques/kokyu-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "kokyu nage"
+        }
+      ]
+    },
+    {
+      "terme": "koshinage",
+      "categorie": "techniques",
+      "variantes": [
+        "koshi nage",
+        "projection de hanches",
+        "over hip throw"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "koshi-nage",
+          "url": "/aikidoagro/techniques/koshi-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "koshinage"
+        }
+      ]
+    },
+    {
+      "terme": "kote gaeshi",
+      "categorie": "techniques",
+      "variantes": [
+        "kotegaeshi",
+        "kote-gaeshi",
+        "torsion du poignet"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "kote-gaeshi",
+          "url": "/aikidoagro/techniques/kote-gaeshi/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "kote gaeshi"
+        }
+      ]
+    },
+    {
+      "terme": "kubinage",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "kubi-nage",
+          "url": "/aikidoagro/techniques/kubi-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "kubinage"
+        }
+      ]
+    },
+    {
+      "terme": "maegeri kokyunage",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "attaques",
+          "id": "mae-geri",
+          "url": "/aikidoagro/attaques/mae-geri/",
+          "confiance": "plausible",
+          "via": "terme composé (« maegeri »)",
+          "terme_matche": "maegeri kokyunage"
+        },
+        {
+          "famille": "techniques",
+          "id": "kokyu-nage",
+          "url": "/aikidoagro/techniques/kokyu-nage/",
+          "confiance": "plausible",
+          "via": "terme composé (« kokyunage »)",
+          "terme_matche": "maegeri kokyunage"
+        }
+      ]
+    },
+    {
+      "terme": "nage",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "nage waza",
+      "categorie": "techniques",
+      "variantes": [
+        "nage-waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "nikkyo",
+      "categorie": "techniques",
+      "variantes": [
+        "nikyo",
+        "niho",
+        "2e enseignement"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "nikyo",
+          "url": "/aikidoagro/techniques/nikyo/",
+          "confiance": "exact",
+          "via": "alias",
+          "terme_matche": "nikkyo"
+        }
+      ]
+    },
+    {
+      "terme": "osae waza",
+      "categorie": "techniques",
+      "variantes": [
+        "katame waza",
+        "osae-waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "otoshi",
+      "categorie": "techniques",
+      "variantes": [
+        "ochiru"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "oyo waza",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "renzoku waza",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sankyo",
+      "categorie": "techniques",
+      "variantes": [
+        "sankyo",
+        "3e enseignement"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "sankyo",
+          "url": "/aikidoagro/techniques/sankyo/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "sankyo"
+        },
+        {
+          "famille": "techniques",
+          "id": "uchi-kaiten-sankyo",
+          "url": "/aikidoagro/techniques/uchi-kaiten-sankyo/",
+          "confiance": "plausible",
+          "via": "terme plus spécifique que la page",
+          "terme_matche": "sankyo"
+        }
+      ]
+    },
+    {
+      "terme": "shiho nage",
+      "categorie": "techniques",
+      "variantes": [
+        "shihonage",
+        "shihoo nage",
+        "shi ho nage",
+        "four directions throw"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "shihoo-nage",
+          "url": "/aikidoagro/techniques/shihoo-nage/",
+          "confiance": "exact",
+          "via": "alias",
+          "terme_matche": "shiho nage"
+        }
+      ]
+    },
+    {
+      "terme": "sokumen irimi nage",
+      "categorie": "techniques",
+      "variantes": [
+        "sokumen iriminage",
+        "naname kokyu nage",
+        "side entering throw"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "sokumen-irimi-nage",
+          "url": "/aikidoagro/techniques/sokumen-irimi-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "sokumen irimi nage"
+        },
+        {
+          "famille": "techniques",
+          "id": "irimi-nage",
+          "url": "/aikidoagro/techniques/irimi-nage/",
+          "confiance": "plausible",
+          "via": "terme composé / plus large que la page",
+          "terme_matche": "sokumen irimi nage"
+        },
+        {
+          "famille": "techniques",
+          "id": "kokyu-nage",
+          "url": "/aikidoagro/techniques/kokyu-nage/",
+          "confiance": "plausible",
+          "via": "terme composé / plus large que la page",
+          "terme_matche": "naname kokyu nage"
+        }
+      ]
+    },
+    {
+      "terme": "soto kaiten nage",
+      "categorie": "techniques",
+      "variantes": [
+        "soto kaiten nage"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "soto-kaiten-nage",
+          "url": "/aikidoagro/techniques/soto-kaiten-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "soto kaiten nage"
+        }
+      ]
+    },
+    {
+      "terme": "sudori",
+      "categorie": "techniques",
+      "variantes": [
+        "suudori",
+        "disappearing"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "sumi otoshi",
+      "categorie": "techniques",
+      "variantes": [
+        "sumiotoshi",
+        "corner drop"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "sumi-otoshi",
+          "url": "/aikidoagro/techniques/sumi-otoshi/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "sumi otoshi"
+        }
+      ]
+    },
+    {
+      "terme": "tai no henko",
+      "categorie": "techniques",
+      "variantes": [
+        "tai no henka"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "taijutsu",
+      "categorie": "techniques",
+      "variantes": [
+        "taijitsu",
+        "tai jutsu"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "tenchi nage",
+      "categorie": "techniques",
+      "variantes": [
+        "tenchinage",
+        "projection ciel-terre"
+      ],
+      "statut": "plausible",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "tenshi-nage",
+          "url": "/aikidoagro/techniques/tenshi-nage/",
+          "confiance": "plausible",
+          "via": "proximité orthographique (0.90)",
+          "terme_matche": "tenchi nage"
+        }
+      ]
+    },
+    {
+      "terme": "uchi kaiten nage",
+      "categorie": "techniques",
+      "variantes": [
+        "uchi kaiten nage",
+        "kaiten nage uchi"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "uchi-kaiten-nage",
+          "url": "/aikidoagro/techniques/uchi-kaiten-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "uchi kaiten nage"
+        }
+      ]
+    },
+    {
+      "terme": "uchi kaiten sankyo",
+      "categorie": "techniques",
+      "variantes": [],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "uchi-kaiten-sankyo",
+          "url": "/aikidoagro/techniques/uchi-kaiten-sankyo/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "uchi kaiten sankyo"
+        }
+      ]
+    },
+    {
+      "terme": "ude garami",
+      "categorie": "techniques",
+      "variantes": [
+        "ude garami"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "ude-garami",
+          "url": "/aikidoagro/techniques/ude-garami/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ude garami"
+        }
+      ]
+    },
+    {
+      "terme": "ude kime nage",
+      "categorie": "techniques",
+      "variantes": [
+        "udekime nage",
+        "ude kime nage"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "ude-kime-nage",
+          "url": "/aikidoagro/techniques/ude-kime-nage/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ude kime nage"
+        }
+      ]
+    },
+    {
+      "terme": "ushiro kiri otoshi",
+      "categorie": "techniques",
+      "variantes": [
+        "ushiro kiri otoshi"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "ushiro-kiri-otoshi",
+          "url": "/aikidoagro/techniques/ushiro-kiri-otoshi/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "ushiro kiri otoshi"
+        }
+      ]
+    },
+    {
+      "terme": "waza",
+      "categorie": "techniques",
+      "variantes": [
+        "waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "yonkyo",
+      "categorie": "techniques",
+      "variantes": [
+        "yonkio",
+        "4e enseignement"
+      ],
+      "statut": "exact",
+      "pages": [
+        {
+          "famille": "techniques",
+          "id": "yonkyo",
+          "url": "/aikidoagro/techniques/yonkyo/",
+          "confiance": "exact",
+          "via": "nom",
+          "terme_matche": "yonkyo"
+        }
+      ]
+    },
+    {
+      "terme": "koho tento undo",
+      "categorie": "ukemi",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "kokyu dosa",
+      "categorie": "ukemi",
+      "variantes": [
+        "renzoku kokyu dosa"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "mae ukemi",
+      "categorie": "ukemi",
+      "variantes": [
+        "mae ukemi breakfall",
+        "mae ukemi rolling",
+        "mai ukemi"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "soft breakfall",
+      "categorie": "ukemi",
+      "variantes": [],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ukemi",
+      "categorie": "ukemi",
+      "variantes": [
+        "ukemi waza"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "ushiro ukemi",
+      "categorie": "ukemi",
+      "variantes": [
+        "ushiro ukemi breakfall",
+        "ushiro ukemi rolling"
+      ],
+      "statut": "aucun",
+      "pages": []
+    },
+    {
+      "terme": "yoko ukemi",
+      "categorie": "ukemi",
+      "variantes": [
+        "yoko ukemi side fall"
+      ],
+      "statut": "aucun",
+      "pages": []
+    }
+  ],
+  "referentiel_sans_terme_inventaire": [
+    {
+      "famille": "techniques",
+      "id": "uki-otoshi",
+      "nom": "Uki otoshi",
+      "url": "/aikidoagro/techniques/uki-otoshi/"
+    },
+    {
+      "famille": "attaques",
+      "id": "ushiro-hage-ijime",
+      "nom": "Ushiro hage ijime",
+      "url": "/aikidoagro/attaques/ushiro-hage-ijime/"
+    },
+    {
+      "famille": "progressions",
+      "id": "ffaaa-2eme-kyu",
+      "nom": "FFAAA 2ème Kyu",
+      "url": "/aikidoagro/progressions/ffaaa-2eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "ffaaa-3eme-kyu",
+      "nom": "FFAAA 3ème Kyu",
+      "url": "/aikidoagro/progressions/ffaaa-3eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "ffaaa-4eme-kyu",
+      "nom": "FFAAA 4ème Kyu",
+      "url": "/aikidoagro/progressions/ffaaa-4eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "ffaaa-5eme-kyu",
+      "nom": "FFAAA 5ème Kyu",
+      "url": "/aikidoagro/progressions/ffaaa-5eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "strasbourg-universite-club-6eme-kyu",
+      "nom": "Strasbourg Université Club 6ème Kyu",
+      "url": "/aikidoagro/progressions/strasbourg-universite-club-6eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "strasbourg-universite-club-5eme-kyu",
+      "nom": "Strasbourg Université Club 5ème Kyu",
+      "url": "/aikidoagro/progressions/strasbourg-universite-club-5eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "strasbourg-universite-club-4eme-kyu",
+      "nom": "Strasbourg Université Club 4ème Kyu",
+      "url": "/aikidoagro/progressions/strasbourg-universite-club-4eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "strasbourg-universite-club-3eme-kyu",
+      "nom": "Strasbourg Université Club 3ème Kyu",
+      "url": "/aikidoagro/progressions/strasbourg-universite-club-3eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "strasbourg-universite-club-2eme-kyu",
+      "nom": "Strasbourg Université Club 2ème Kyu",
+      "url": "/aikidoagro/progressions/strasbourg-universite-club-2eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "ffaaa-csdge-fondamentaux",
+      "nom": "FFAAA CSDGE fondamentaux",
+      "url": "/aikidoagro/progressions/ffaaa-csdge-fondamentaux/"
+    },
+    {
+      "famille": "progressions",
+      "id": "asu-6eme-kyu",
+      "nom": "ASU 6ème Kyu",
+      "url": "/aikidoagro/progressions/asu-6eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "asu-5eme-kyu",
+      "nom": "ASU 5ème Kyu",
+      "url": "/aikidoagro/progressions/asu-5eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "asu-4eme-kyu",
+      "nom": "ASU 4ème Kyu",
+      "url": "/aikidoagro/progressions/asu-4eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "asu-3eme-kyu",
+      "nom": "ASU 3ème Kyu",
+      "url": "/aikidoagro/progressions/asu-3eme-kyu/"
+    },
+    {
+      "famille": "progressions",
+      "id": "asu-2eme-kyu",
+      "nom": "ASU 2ème Kyu",
+      "url": "/aikidoagro/progressions/asu-2eme-kyu/"
+    }
+  ]
+}
