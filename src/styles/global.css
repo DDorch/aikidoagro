@@ -34,7 +34,7 @@
 
 /* Transition douce au changement de thème, sauf si l'utilisateur la refuse. */
 @media (prefers-reduced-motion: no-preference) {
-  body, header, footer, .segment label {
+  body, header, footer, .segment label, .liste-theme label, .liste-theme summary {
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
 }
@@ -135,4 +135,16 @@
 .segment label + label { border-left: 1px solid var(--color-bordure); }
 .segment label:has(input:checked) { background: var(--color-papier); color: var(--color-roi); }
 .segment label:has(input:focus-visible) { outline: 2px solid var(--color-roi); outline-offset: -2px; }
+
+/* Liste déroulante du bandeau (même état, gain de place). */
+.liste-theme summary { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border: 1px solid var(--color-bordure); border-radius: 8px; background: var(--color-surface); color: var(--color-encre-doux); cursor: pointer; list-style: none; user-select: none; }
+.liste-theme summary:hover { color: var(--color-roi); }
+.liste-theme summary svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.liste-theme summary .chevron { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.liste-theme ul { position: absolute; right: 0; z-index: 10; margin-top: 4px; min-width: 11rem; padding: 4px 0; background: var(--color-surface); border: 1px solid var(--color-bordure); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.15); }
+.liste-theme label { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; color: var(--color-encre); font-size: 0.875rem; }
+.liste-theme label:hover { background: var(--color-papier); }
+.liste-theme label:has(input:checked) { color: var(--color-roi); font-weight: 600; }
+.liste-theme label:has(input:focus-visible) { outline: 2px solid var(--color-roi); outline-offset: -2px; }
+.liste-theme label svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .segment svg { width: 16px; height: 16px; fill: currentColor; display: block; }

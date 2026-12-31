@@ -1,7 +1,11 @@
 ---
-/* Sélecteur de thème segmenté à trois états (clair / sombre / automatique).
-   Deux instances (bandeau dès sm, menu déroulant en dessous) sont rendues par
-   Base.astro ; le script de synchronisation les apparie via name="theme-mode". */
+/* Sélecteur de thème à trois états (clair / sombre / automatique).
+   Deux présentations : « segment » (icônes côte à côte, menu déroulant mobile)
+   et « menu » (liste déroulante du bandeau, gain de place — décision
+   mainteneur, issue #55). Les deux partagent name="theme-mode" ; le script de
+   synchronisation de Base.astro apparie toutes les instances. */
+const affichage = Astro.props.affichage ?? 'segment';
+
 const modes = [
   {
     valeur: 'clair',
@@ -21,11 +25,31 @@ const modes = [
 ];
 ---
 
-<div class="segment" role="radiogroup" aria-label="Thème du site">
-  {modes.map((mode) => (
-    <label title={mode.titre}>
-      <input class="sr-only" type="radio" name="theme-mode" value={mode.valeur} aria-label={mode.titre} />
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mode.icone} /></svg>
-    </label>
-  ))}
-</div>
+{affichage === 'segment' ? (
+  <div class="segment" role="radiogroup" aria-label="Thème du site">
+    {modes.map((mode) => (
+      <label title={mode.titre}>
+        <input class="sr-only" type="radio" name="theme-mode" value={mode.valeur} aria-label={mode.titre} />
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mode.icone} /></svg>
+      </label>
+    ))}
+  </div>
+) : (
+  <details class="liste-theme relative">
+    <summary aria-label="Thème du site" title="Thème du site">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={modes[2].icone} /></svg>
+      <svg viewBox="0 0 24 24" class="chevron" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <ul>
+      {modes.map((mode) => (
+        <li>
+          <label>
+            <input class="sr-only" type="radio" name="theme-mode" value={mode.valeur} aria-label={mode.titre} />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mode.icone} /></svg>
+            <span>{mode.titre}</span>
+          </label>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
