@@ -8,10 +8,35 @@
   --color-encre: #1c1917;      /* texte principal (stone-900) */
   --color-encre-doux: #44403c; /* texte secondaire (stone-700) */
   --color-papier: #fafaf9;     /* fond (stone-50) */
+  --color-surface: #ffffff;    /* surfaces : bandeau, cartes, menus (blanc) */
   --color-bordure: #d6d3d1;    /* bordures (stone-300) */
   --color-roi: #991b1b;        /* accent rouge sombre (red-800), liens */
   --color-roi-fonce: #7f1d1d;  /* accent survol (red-900) */
   --color-or: #a16207;         /* accent jaune sombre (yellow-700), badges */
+}
+
+/*
+ * PROTOTYPE P1 (branche jetable prototype/p1-palette-sombre) — thème sombre.
+ * Les tokens sont redéclarés sous [data-theme="sombre"] : les utilitaires
+ * Tailwind (bg-papier, text-encre, …) suivent automatiquement, sans variante
+ * dark:. Accents éclaircis pour tenir le contraste AA sur fond sombre.
+ */
+[data-theme="sombre"] {
+  --color-encre: #f5f5f4;      /* texte principal (stone-100) */
+  --color-encre-doux: #a8a29e; /* texte secondaire (stone-400) */
+  --color-papier: #0c0a09;     /* fond (stone-950) */
+  --color-surface: #1c1917;    /* surfaces (stone-900) */
+  --color-bordure: #44403c;    /* bordures (stone-700) */
+  --color-roi: #f87171;        /* liens (red-400) */
+  --color-roi-fonce: #fca5a5;  /* survol éclairci (red-300) */
+  --color-or: #eab308;         /* badges (yellow-500) */
+}
+
+/* Transition douce au changement de thème, sauf si l'utilisateur la refuse. */
+@media (prefers-reduced-motion: no-preference) {
+  body, header, footer, .segment label {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
 }
 
 /* Liens du contenu : soulignés, jamais seuls porteurs de sens. */
@@ -87,4 +112,27 @@
 }
 
 /* Pagefind UI : quelques ajustements pour rester dans le thème. */
-.pagefind-ui { --pagefind-ui-primary: var(--color-roi); --pagefind-ui-border: var(--color-bordure); }
+.pagefind-ui {
+  --pagefind-ui-primary: var(--color-roi);
+  --pagefind-ui-border: var(--color-bordure);
+  --pagefind-ui-background: var(--color-surface);
+  --pagefind-ui-text: var(--color-encre);
+}
+
+/*
+ * PROTOTYPE P1 — contrôles du bandeau : lien GitHub (icône seule) et
+ * sélecteur de thème segmenté à trois états (clair / sombre / automatique).
+ */
+/* Logo : artwork noir sur fond transparent → inversé en thème sombre. */
+[data-theme="sombre"] .logo-theme { filter: invert(1); }
+
+.lien-github { color: var(--color-encre); display: grid; place-items: center; padding: 6px; border-radius: 6px; }
+.lien-github:hover { color: var(--color-roi); background: var(--color-papier); }
+.lien-github svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+
+.segment { display: inline-flex; border: 1px solid var(--color-bordure); border-radius: 8px; overflow: hidden; background: var(--color-surface); }
+.segment label { display: grid; place-items: center; width: 36px; height: 32px; cursor: pointer; color: var(--color-encre-doux); }
+.segment label + label { border-left: 1px solid var(--color-bordure); }
+.segment label:has(input:checked) { background: var(--color-papier); color: var(--color-roi); }
+.segment label:has(input:focus-visible) { outline: 2px solid var(--color-roi); outline-offset: -2px; }
+.segment svg { width: 16px; height: 16px; fill: currentColor; display: block; }

@@ -83,7 +83,7 @@ const liensDe = (terme) => liens[terme.id] ?? [];
         {index > 0 && ' '}
         <a
           href={`#lettre-${groupe.lettre}`}
-          class="px-2.5 py-1 bg-white border border-bordure rounded-md text-sm font-medium hover:border-roi hover:text-roi"
+          class="px-2.5 py-1 bg-surface border border-bordure rounded-md text-sm font-medium hover:border-roi hover:text-roi"
         >
           {groupe.lettre.toUpperCase()}
         </a>
@@ -108,7 +108,7 @@ const liensDe = (terme) => liens[terme.id] ?? [];
             <article
               id={terme.id}
               aria-labelledby={`terme-${terme.id}`}
-              class="bg-white border border-bordure rounded-lg p-4 sm:p-5"
+              class="bg-surface border border-bordure rounded-lg p-4 sm:p-5"
             >
               <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
                 <h3 id={`terme-${terme.id}`} class="text-lg font-bold">
