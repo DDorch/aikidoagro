@@ -32,6 +32,13 @@ def check(label, ok):
 
 # ---------------------------------------------------------------- entités (a)
 def norm(s):
+    """Normalisation partagée avec scripts/validate-glossaire.mjs (fonction
+    normaliser) — définition unique, documentée dans les deux scripts :
+    normalisation Unicode NFD, suppression des diacritiques combinatoires,
+    mise en minuscules, toute suite de tirets / underscores / espaces → un
+    espace seul (pour la comparaison de termes, tirets et césures comptent
+    comme des espaces), trim. C'est la forme la plus permissive des deux :
+    scripts/validate-glossaire.mjs s'y est aligné."""
     s = unicodedata.normalize("NFD", s)
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"[-_\s]+", " ", s.lower()).strip()

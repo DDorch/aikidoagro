@@ -72,11 +72,18 @@ const CLES_AUTORISEES = new Set([
   'ecriture_japonaise', 'divergences', 'sources',
 ]);
 
+// Normalisation partagée avec scripts/verify-glossary-reduction.py (fonction
+// norm) — définition unique, documentée dans les deux scripts : normalisation
+// Unicode NFD, suppression des diacritiques combinatoires, mise en minuscules,
+// toute suite de tirets / underscores / espaces → un espace seul (pour la
+// comparaison de termes, tirets et césures comptent comme des espaces), trim.
+// La forme la plus permissive des deux est retenue : elle ne fait que
+// rapprocher les formes comparées.
 const normaliser = (s) => String(s)
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
   .toLowerCase()
-  .replace(/\s+/g, ' ')
+  .replace(/[-_\s]+/g, ' ')
   .trim();
 
 const meta = donnees.meta ?? {};
@@ -316,7 +323,7 @@ if (ceintures.length === 1) {
 // entrées est déjà contrôlée par la boucle GRADES ci-dessus.
 const CONTROLES_GRADES = [
   { terme: '1er kyu', definitionDoitContenir: ['marron'] },
-  { terme: '7e kyu', definitionDoitContenir: ['aaa', 'ki-rei-shinkan'] },
+  { terme: '7e kyu', definitionDoitContenir: ['aaa', 'ki rei shinkan'] },
   {
     terme: 'shodan',
     libelle: 'shodan (délai canonique FFAAA)',
