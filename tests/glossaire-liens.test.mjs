@@ -1,0 +1,82 @@
+// Banc de tests des liens croisés du glossaire (étape 7 de la spec
+// docs/glossaire/specification-page-glossaire.md).
+//
+// Couture testée : la logique PURE de src/lib/glossaire-liens.js —
+// correspondances exactes terme ↔ entité du référentiel (liens durs),
+// fusion avec data/glossaire-liens-manuels.json (« voir aussi » validés
+// humainement), et refus des liens cassés / interdits (jamais /progressions/,
+// jamais les mouvements). Le script scripts/glossaire-liens.mjs (CLI) et la
+// page /glossaire/ consomment la même logique au build.
+//
+// Exécution : `npm test` (node --test, aucune dépendance ajoutée), comme
+// tests/ref.test.mjs.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { normaliser, jetons, calculerLiensAutomatiques } from '../src/lib/glossaire-liens.js';
+
+// Référentiel miniature : deux familles liées + un piège « progressions »
+// (une progression portant le MÊME nom qu'une technique — le lien dur ne
+// doit jamais la viser).
+const referentielFixture = {
+  techniques: [
+    { id: 'ikkyo', nom: 'Ikkyo', alias: ['Ikyo'] },
+    { id: 'yoko-shihoo-nage', nom: 'Yoko shihoo nage', alias: [] },
+  ],
+  attaques: [{ id: 'shomen-uchi', nom: 'Shomen uchi', alias: ['Shōmen uchi'] }],
+  situations: [{ id: 'ushiro-ryo-hiji-dori', nom: 'Ushiro ryohiji dori', alias: [] }],
+  progressions: [{ id: 'prog-ikkyo', nom: 'Ikkyo', alias: [] }],
+};
+
+test('normaliser : minuscules, sans accents, sans ponctuation', () => {
+  assert.equal(normaliser('Shōmen Uchi'), 'shomenuchi');
+  assert.equal(normaliser('Shihō-nage'), 'shihonage');
+  assert.equal(normaliser('  Uchi-kaiten  Nage! '), 'uchikaitennage');
+});
+
+test('jetons : mots alpha-numériques normalisés', () => {
+  assert.deepEqual(jetons('Yoko shihoo nage'), ['yoko', 'shihoo', 'nage']);
+  assert.deepEqual(jetons('1er kyu'), ['1er', 'kyu']);
+});
+
+test('correspondance exacte : nom, alias et jetons en ordre libre', () => {
+  const termes = [
+    { id: 'ikkyo', terme: 'ikkyo', variantes: [] }, // exact via nom
+    { id: 'ikyo', terme: 'ikyo', variantes: [] }, // exact via alias « Ikyo »
+    { id: 'shomen-uchi', terme: 'shomen uchi', variantes: [] }, // exact via nom
+    { id: 'shihoo-nage-yoko', terme: 'shihoo nage yoko', variantes: [] }, // jetons égaux, ordre libre
+    { id: 'atemi', terme: 'atemi', variantes: ['atemi waza'] }, // sans équivalent site
+  ];
+  const liens = calculerLiensAutomatiques(termes, referentielFixture);
+
+  assert.deepEqual(liens['ikkyo'], [
+    { url: '/techniques/ikkyo/', label: 'Ikkyo', famille: 'techniques', id: 'ikkyo', via: 'nom' },
+  ]);
+  assert.deepEqual(liens['ikyo'], [
+    { url: '/techniques/ikkyo/', label: 'Ikkyo', famille: 'techniques', id: 'ikkyo', via: 'alias' },
+  ]);
+  assert.deepEqual(liens['shomen-uchi'], [
+    { url: '/attaques/shomen-uchi/', label: 'Shomen uchi', famille: 'attaques', id: 'shomen-uchi', via: 'nom' },
+  ]);
+  assert.deepEqual(liens['shihoo-nage-yoko'], [
+    { url: '/techniques/yoko-shihoo-nage/', label: 'Yoko shihoo nage', famille: 'techniques', id: 'yoko-shihoo-nage', via: 'jetons (ordre libre)' },
+  ]);
+  assert.equal(liens['atemi'], undefined);
+});
+
+test('variantes « X / Y » scindées : chaque partie peut produire un lien exact', () => {
+  const termes = [
+    { id: 'kote-gaeshi', terme: 'kote gaeshi', variantes: ['kote-gaeshi / kote gaeshi'] },
+  ];
+  const ref = {
+    techniques: [{ id: 'kote-gaeshi', nom: 'Kote gaeshi', alias: [] }],
+    attaques: [],
+    situations: [],
+    progressions: [],
+  };
+  const liens = calculerLiensAutomatiques(termes, ref);
+  assert.deepEqual(liens['kote-gaeshi'], [
+    { url: '/techniques/kote-gaeshi/', label: 'Kote gaeshi', famille: 'techniques', id: 'kote-gaeshi', via: 'nom' },
+  ]);
+});
