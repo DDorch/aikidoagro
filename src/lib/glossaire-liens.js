@@ -145,3 +145,48 @@ export function calculerLiensAutomatiques(termes, referentiel) {
   }
   return liens;
 }
+
+// Analyse une URL de lien dur : /techniques/<slug>/, /attaques/<slug>/,
+// /situations/<slug>/ — jamais /progressions/ ni /mouvements/.
+// Renvoie { famille, id } ou null si l'URL est interdite/malformée.
+export function analyserUrlLien(url) {
+  const m = String(url).match(/^\/(techniques|attaques|situations)\/([^/]+)\/$/);
+  if (!m) return null;
+  return { famille: m[1], id: m[2] };
+}
+
+// Fusion des liens au build : automatiques (correspondances exactes, « dur »)
+// + manuels (data/glossaire-liens-manuels.json, « voir aussi », validés
+// humainement). Dédoublonnage par URL : le lien dur prime sur le « voir
+// aussi » qui viserait la même page.
+// Renvoie { liens: { [terme_id]: [{ url, label, famille, id, via, type }] } }.
+export function fusionnerLiens({ termes, referentiel, liensManuels = [] }) {
+  const automatiques = calculerLiensAutomatiques(termes, referentiel);
+  const idsTermes = new Set(termes.map((t) => t.id));
+  const liens = {};
+  const vus = {}; // terme_id -> Set(url)
+
+  const ajouter = (termeId, lien) => {
+    (vus[termeId] ??= new Set());
+    if (vus[termeId].has(lien.url)) return;
+    vus[termeId].add(lien.url);
+    (liens[termeId] ??= []).push(lien);
+  };
+
+  for (const [termeId, liste] of Object.entries(automatiques)) {
+    for (const l of liste) ajouter(termeId, { ...l, type: 'dur' });
+  }
+  for (const manuel of liensManuels) {
+    const analyse = analyserUrlLien(manuel.url);
+    if (!analyse || !idsTermes.has(manuel.terme_id)) continue; // validé plus bas
+    ajouter(manuel.terme_id, {
+      url: manuel.url,
+      label: manuel.label,
+      famille: analyse.famille,
+      id: analyse.id,
+      via: 'lien manuel (validé humainement)',
+      type: 'voir-aussi',
+    });
+  }
+  return { liens };
+}
