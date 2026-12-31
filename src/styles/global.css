@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* PROTOTYPE P2 — Lora et Cormorant (titres), variables 400–700, subset latin,
+   auto-hébergées. */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/aikidoagro/fonts/lora-latin-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/aikidoagro/fonts/cormorant-latin-var.woff2') format('woff2');
+}
+
 /*
  * Thème du site Aïkido Agro — mobile-first, WCAG 2.1 AA.
  * Les couleurs sont vérifiées pour un contraste >= 4,5:1 sur le texte.
@@ -13,6 +30,13 @@
   --color-roi: #991b1b;        /* accent rouge sombre (red-800), liens */
   --color-roi-fonce: #7f1d1d;  /* accent survol (red-900) */
   --color-or: #a16207;         /* accent jaune sombre (yellow-700), badges */
+  --font-titres: 'Lora', ui-serif, Georgia, serif; /* titres et nom du site */
+  --olive-clair: #556b2f;      /* voix « sol » — candidat drab (light) */
+  --olive-sombre: #a3b18a;     /* voix « sol » — candidat drab (dark) */
+  --color-olive: var(--olive-clair, #556b2f);
+  --olive-fonce-clair: #465c22; /* survol olive (light) */
+  --olive-fonce-sombre: #c9d6b5; /* survol olive (dark) */
+  --color-olive-fonce: var(--olive-fonce-clair, #465c22);
 }
 
 /*
@@ -30,6 +54,8 @@
   --color-roi: #f87171;        /* liens (red-400) */
   --color-roi-fonce: #fca5a5;  /* survol éclairci (red-300) */
   --color-or: #eab308;         /* badges (yellow-500) */
+  --color-olive: var(--olive-sombre, #a3b18a);
+  --color-olive-fonce: var(--olive-fonce-sombre, #c9d6b5);
 }
 
 /* Transition douce au changement de thème, sauf si l'utilisateur la refuse. */
@@ -74,6 +100,16 @@
   padding-left: 1rem;
   color: var(--color-encre-doux);
 }
+
+/* Lora pour les titres ; le corps reste en sans (décision charting, #56). */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-titres); }
+
+/* PROTOTYPE P2 — notes d'olive « sol » : bordures gauches de blocs, filet du
+   pied, filet sous les h2. Le rouge reste aux liens/actions, l'or aux badges. */
+.border-l-2 { border-left-color: var(--color-olive); }
+.contenu-md blockquote { border-left-color: var(--color-olive); }
+footer { border-top-color: var(--color-olive); }
+.contenu-md h2 { border-bottom: 2px solid color-mix(in srgb, var(--color-olive) 45%, transparent); padding-bottom: 0.25rem; }
 
 /* Lien d'évitement visible au focus. */
 .evitement:focus {
