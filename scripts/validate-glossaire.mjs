@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Validation de data/glossaire.json — étapes 1 à 3 de la spec
+ * Validation de data/glossaire.json — étapes 1 à 4 de la spec
  * (docs/glossaire/specification-page-glossaire.md) :
  *   1. migration fidèle de l'inventaire (branche research/glossaire-inventaire,
  *      244 termes, aucun terme perdu) ;
@@ -9,12 +9,15 @@
  *   3. recatégorisations actées (issue #44) : scission autre, positions /
  *      deplacements (8 attendus), scission de kata en deux entrées, nuance
  *      seiza → suwari waza ;
- *   4. les 11 termes de grades avec leur contenu canonique FFAAA (issue #51).
+ *   4. les 11 termes de grades avec leur contenu canonique FFAAA (issue #51) ;
+ *   5. écritures japonaises issues du web (étape 4) : origine « web » acceptée
+ *      avec statut « a_valider » ou « verifiee » et URL de source obligatoire
+ *      (la page n'affiche que les verifiee) ; le corpus reste limité aux
+ *      écritures attestées dans le corpus (aikido, tenkan) — « aucune écriture
+ *      inventée ».
  *
  * Le script échoue (code 1) si le moindre écart est relevé. Il ne dépend pas
- * du build du site. Les écritures japonaises issues du web (étape 4) sont
- * hors périmètre ici : à ce stade, seules les écritures du corpus (aikido,
- * tenkan) sont autorisées — « aucune écriture inventée ».
+ * du build du site.
  *
  * Usage : node scripts/validate-glossaire.mjs
  */
@@ -141,11 +144,15 @@ for (const t of termes) {
     if (ej?.origine === 'web') {
       verifier(/^https?:\/\//.test(ej?.source ?? ''), `« ${libelle} » : écriture web exige une URL de source`);
     }
-    // Étapes 1-3 : seules les écritures du corpus sont posées (aikido, tenkan) —
-    // aucune écriture inventée avant l'étape 4 (validation web AFK).
-    verifier(ej?.origine === 'corpus', `« ${libelle} » : écriture d'origine « ${ej?.origine} » hors périmètre des étapes 1-3 (étape 4 pour le web)`);
-    verifier(['aikido', 'tenkan'].includes(normaliser(t.terme)),
-      `« ${libelle} » : écriture japonaise hors du corpus attesté (aikido 合氣道/合気道, tenkan 転換) — aucune écriture inventée`);
+    // Étapes 1 et 4 : origine « corpus » limitée aux écritures attestées dans
+    // le corpus (aikido 合氣道/合気道, tenkan 転換) — aucune écriture inventée.
+    // Origine « web » (étape 4) : acceptée avec statut « a_valider » ou
+    // « verifiee » et URL de source obligatoire (contrôlés ci-dessus) ; la page
+    // n'affiche que les verifiee, les a_valider ne sont ni affichés ni purgés.
+    if (ej?.origine === 'corpus') {
+      verifier(['aikido', 'tenkan'].includes(normaliser(t.terme)),
+        `« ${libelle} » : écriture japonaise hors du corpus attesté (aikido 合氣道/合気道, tenkan 転換) — aucune écriture inventée`);
+    }
   }
 }
 
@@ -298,9 +305,14 @@ if (erreurs.length > 0) {
   process.exit(1);
 }
 const avecEcriture = termes.filter((t) => t.ecriture_japonaise).length;
+const avecCorpus = termes.filter((t) => t.ecriture_japonaise?.origine === 'corpus').length;
+const avecWeb = termes.filter((t) => t.ecriture_japonaise?.origine === 'web').length;
+const verifiees = termes.filter((t) => t.ecriture_japonaise?.statut === 'verifiee').length;
+const aValider = termes.filter((t) => t.ecriture_japonaise?.statut === 'a_valider').length;
 const avecDivergences = termes.filter((t) => t.divergences.length > 0).length;
-console.log('Validation réussie : modèle, migration, recatégorisations et grades conformes.');
+console.log('Validation réussie : modèle, migration, recatégorisations, grades et écritures conformes.');
 console.log('  ' + termes.length + ' termes (' + ids.size + ' ids uniques), '
-  + avecEcriture + ' avec écriture japonaise (corpus), '
+  + avecEcriture + ' avec écriture japonaise (' + avecCorpus + ' corpus, ' + avecWeb + ' web : '
+  + verifiees + ' verifiees, ' + aValider + ' a valider), '
   + avecDivergences + ' avec divergences signalées, '
   + deplacements.length + ' déplacements, ' + positions.length + ' positions.');
