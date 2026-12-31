@@ -2,8 +2,9 @@
 /**
  * Validation de data/glossaire.json — étapes 1 à 4 de la spec
  * (docs/glossaire/specification-page-glossaire.md) :
- *   1. migration fidèle de l'inventaire (branche research/glossaire-inventaire,
- *      244 termes, aucun terme perdu) ;
+ *   1. migration fidèle de l'inventaire (snapshot figé
+ *      data-candidat/inventaire-glossaire.json, extrait de la branche
+ *      research/glossaire-inventaire : 244 termes, aucun terme perdu) ;
  *   2. modèle de données : id ascii unique, terme/definition non vides,
  *      catégories dans l'enum, écritures japonaises seulement si justifiées ;
  *   3. recatégorisations actées (issue #44) : scission autre, positions /
@@ -23,13 +24,15 @@
  */
 
 import { readFileSync, existsSync } from 'node:fs';
-import { execSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FICHIER = resolve(RACINE, 'data/glossaire.json');
-const INVENTAIRE_REF = 'origin/research/glossaire-inventaire:data-candidat/inventaire-glossaire.json';
+// Snapshot figé de l'inventaire (extrait de origin/research/glossaire-
+// inventaire, voir data-candidat/README.md) : la validation ne dépend plus
+// de la branche research, qui peut être supprimée.
+const FICHIER_INVENTAIRE = resolve(RACINE, 'data-candidat/inventaire-glossaire.json');
 
 const erreurs = [];
 const verifier = (condition, message) => {
@@ -51,11 +54,10 @@ try {
 }
 let inventaire;
 try {
-  inventaire = JSON.parse(
-    execSync(`git show ${INVENTAIRE_REF}`, { cwd: RACINE, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }),
-  );
+  inventaire = JSON.parse(readFileSync(FICHIER_INVENTAIRE, 'utf8'));
 } catch (e) {
-  console.error('Inventaire illisible (' + INVENTAIRE_REF + ') : ' + e.message);
+  console.error('Snapshot d\'inventaire illisible (data-candidat/inventaire-glossaire.json, figé depuis '
+    + 'origin/research/glossaire-inventaire — voir data-candidat/README.md) : ' + e.message);
   process.exit(1);
 }
 
