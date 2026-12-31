@@ -89,6 +89,15 @@ const normaliser = (s) => String(s)
   .replace(/[-_\s]+/g, ' ')
   .trim();
 
+// Variante de normaliser pour le contrôle des variantes : même fusion
+// tirets/espaces/casse/trim, MAIS les diacritiques sont conservés — une
+// variante qui ne diffère de la tête que par accents/diaireses est une
+// orthographe légitime (aikido / « aïkido »), pas un doublon de la tête.
+const normaliserVariante = (s) => String(s)
+  .toLowerCase()
+  .replace(/[-_\s]+/g, ' ')
+  .trim();
+
 const meta = donnees.meta ?? {};
 constaterEcart(meta.version === 1, 'meta.version : attendu 1, trouvé ' + JSON.stringify(meta.version));
 constaterEcart(/^\d{4}-\d{2}-\d{2}$/.test(meta.maj ?? ''), 'meta.maj : format AAAA-MM-JJ attendu');
@@ -124,6 +133,20 @@ for (const t of termes) {
   constaterEcart(Array.isArray(t.variantes), `« ${libelle} » : variantes doit être un tableau`);
   for (const v of t.variantes ?? []) {
     constaterEcart(typeof v === 'string' && v.trim().length > 0, `« ${libelle} » : variante vide`);
+  }
+  // variantes : aucune identique à la tête (comparaison après trim,
+  // insensible à la casse — tirets/underscores/espaces fusionnés comme dans
+  // normaliser, cf. funakogi-undo / « funakogi undo »), aucune en double au
+  // sein de l'entrée. Les diacritiques NE sont PAS retirés ici : une variante
+  // qui ne diffère de la tête que par accents/diaireses est une orthographe
+  // légitime à conserver (aikido / « aïkido », heihō / « heiho »).
+  const tete = normaliserVariante(t.terme ?? '');
+  const variantesVues = new Set();
+  for (const v of t.variantes ?? []) {
+    const nv = normaliserVariante(v);
+    constaterEcart(nv !== tete, `« ${libelle} » : variante « ${v} » identique à la tête du terme`);
+    constaterEcart(!variantesVues.has(nv), `« ${libelle} » : variante en double « ${v} »`);
+    variantesVues.add(nv);
   }
   // catégories : au moins une, toutes dans l'enum
   constaterEcart(Array.isArray(t.categories) && t.categories.length >= 1, `« ${libelle} » : au moins une catégorie attendue`);
