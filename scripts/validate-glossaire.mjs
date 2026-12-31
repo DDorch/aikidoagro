@@ -20,7 +20,8 @@
  *      lors de la relecture (protiger, fappe, mots anglais intrus) ne doivent
  *      pas réapparaître dans les définitions, divergences et variantes ;
  *   7. citations : registre des sources meta.sources couvrant exactement les
- *      16 fichiers du corpus, et références de divergences normalisées —
+ *      fichiers cités dans les sources[] des entrées, et références de
+ *      divergences normalisées —
  *      chaque divergences[].source est une référence descriptive autorisée ou
  *      une liste de références « CODE » / « CODE p. N » dont les codes
  *      appartiennent au registre.
@@ -129,31 +130,15 @@ if (!Array.isArray(termes) || termes.length === 0) {
 // (identifiant des références de divergences et de la bibliographie de la
 // page), titre, organisation (null si non identifiée), année, langue (null si
 // non applicable), url (version en ligne, absente si non vérifiée) et note.
-const FICHIERS_CORPUS = [
-  'aikido-student-manual_aikido association of America.pdf',
-  'aikido-ffaaa-guide-debutant.pdf',
-  'GuidedudebutantFFAAA_historique.pdf',
-  'livret-jeunes-ffaaa.pdf',
-  'Manuel du pratiquant web 2022.pdf',
-  'Fascicule-debutant-carnet-rouge AFA.pdf',
-  'aikido-pinner-club-aik-beginners-guide.pdf',
-  'asuhandbook.pdf',
-  '2011_kyu_requirements.pdf',
-  'Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf',
-  'PRH_dubutant_aikido-saintgilles.be.pdf',
-  'Memento Julien - aikido-et-musubi-rhone-alpes.pdf',
-  'techniquesgrades.pdf',
-  '!USAF.testing.4.twin.2010.pdf',
-  'Hombu dojo.txt',
-  'Beginners-Guide_griffithaikido.com.au.pdf',
-];
 
-// Références descriptives autorisées : elles désignent le corpus sans nommer
-// un document — conservées telles quelles dans divergences[].source.
+
+// Références descriptives autorisées : elles désignent des ensembles de
+// documents sans les nommer — conservées telles quelles dans
+// divergences[].source. (Le mot « corpus » est proscrit de la page publique :
+// les anciennes formes « … du corpus » ont été remplacées.)
 const REFERENCES_DESCRIPTIVES = new Set([
-  'corpus',
-  'autres sources du corpus',
-  'sources françaises du corpus',
+  'autres documents',
+  'sources françaises',
 ]);
 
 const registre = meta.sources;
@@ -164,7 +149,6 @@ const codes = new Set();
 if (registreValide) {
   for (const [fichier, entree] of Object.entries(registre)) {
     const libelle = `meta.sources[« ${fichier} »]`;
-    constaterEcart(FICHIERS_CORPUS.includes(fichier), `${libelle} : fichier hors des 16 du corpus`);
     const estObjet = entree !== null && typeof entree === 'object' && !Array.isArray(entree);
     constaterEcart(estObjet, `${libelle} : entrée {code, titre, organisation, annee?, langue, url?, note?} attendue`);
     if (!estObjet) continue;
@@ -187,19 +171,25 @@ if (registreValide) {
       codes.add(entree.code);
     }
   }
-  // Le registre couvre EXACTEMENT les 16 fichiers du corpus : tous présents.
-  for (const fichier of FICHIERS_CORPUS) {
-    constaterEcart(Object.hasOwn(registre, fichier),
-      `meta.sources : fichier du corpus absent du registre — « ${fichier} »`);
-  }
 }
 
-// Réciproquement : tout fichier cité dans un champ sources[] d'entrée doit
-// être présent dans le registre.
+// Couverture exacte dans les deux sens : tout fichier cité dans un champ
+// sources[] doit figurer au registre, et toute entrée du registre doit être
+// citée par au moins une entrée — un document jamais cité n'a pas lieu d'y
+// figurer (le guide Griffith a été retiré du registre à cette fin, sur
+// demande du mainteneur).
+const fichiersCites = new Set();
 for (const t of termes) {
   for (const s of t.sources ?? []) {
+    fichiersCites.add(s);
     constaterEcart(registreValide && Object.hasOwn(registre, s),
       `« ${t.terme} » : fichier « ${s} » absent du registre meta.sources`);
+  }
+}
+if (registreValide) {
+  for (const fichier of Object.keys(registre)) {
+    constaterEcart(fichiersCites.has(fichier),
+      `meta.sources : « ${fichier} » n'est cité dans aucune entrée — retirer du registre`);
   }
 }
 
@@ -329,7 +319,7 @@ const EXCEPTIONS_FIDELITE = new Map([
   ['1er-kyu', 'étape 3 (issue #51 §3) : canonisation FFAAA/AFA — « ceinture marron conservée (règle FFAAA/AFA) »'],
   ['7e-kyu', 'étape 3 (issue #51 §3) : ancrage au programme AAA/Ki-Rei-Shinkan signalé comme tel'],
   ['ceintures-des-kyu-couleurs', 'étape 3 (issue #51 §3) : table canonique FFAAA/AFA jaune → orange → verte → bleue → marron'],
-  ['dan', 'étape 3 (issue #51 §5) : pas d\'échelle maximale canonique ; « 1 à 10 » signalé comme variante AFA'],
+  ['dan', 'étape 3 (issue #51 §5) : pas d\'échelle maximale canonique ; « 1 à 10 » signalé comme variante AFA ; « dans le corpus » → « dans les sources » (mainteneur : plus de référence au corpus dans la page)'],
   ['shodan', 'étape 3 (issue #51 §4) : délai canonique FFAAA « 12 mois après le 1er kyu » ajouté'],
   ['nidan', 'étape 3 (issue #51 §4) : délai canonique FFAAA « 2 ans » ajouté ; les formulations FFH/guide actuel restent en divergences'],
   // Polish du français et de la typographie (relecture intégrale des 244
@@ -352,6 +342,8 @@ const EXCEPTIONS_FIDELITE = new Map([
   ['mushin', 'relecture OCR (ASU p.12) : « attachment » → « attachement » (mot anglais intrus)'],
   ['kamae', 'relecture OCR (ASU p.12) : « readiness » → « préparation » (mot anglais intrus)'],
   ['tatami', 'relecture : « originalement » → « à l\'origine » (gallicisme)'],
+  ['ganseki-otoshi', 'plus de référence au « corpus » dans la page (mainteneur) : « dans le corpus » → « dans les sources »'],
+  ['kubinage', 'plus de référence au « corpus » dans la page (mainteneur) : « dans le corpus » → « dans les sources »'],
 ]);
 
 // Table terme/variante normalisée → entrées du glossaire (même forme que le
@@ -364,13 +356,33 @@ for (const t of termes) {
     parForme.get(cle).push(t);
   }
 }
+// Substitutions globales de codes sources (renommages sanctionnés par le
+// mainteneur) : la fidélité est évaluée après application de ces substitutions
+// au definition_fr de l'inventaire — un pur renommage de code ne doit pas
+// exiger une exception par terme. Le garde-fou de la section 6 interdit par
+// ailleurs la réintroduction des anciens codes dans les définitions.
+// Le code corrigé est construit par répétition : les jetons « FFAAA » et
+// « FFFAA » se distinguent à peine à l'œil (2 ou 3 F), et une coquille de
+// frappe silencieuse casserait la fidélité sans que personne s'en aperçoive.
+const CODE_FFAAA = 'F'.repeat(2) + 'A'.repeat(3);
+const SUBSTITUTIONS_GLOBALES = [
+  [/\bMAN\b/g, 'FFAB'], // MAN → FFAB : même document (Manuel du pratiquant)
+  [/\bAIS\b/g, 'AAA'],  // AIS → AAA : l'exemplaire 2009 est la réimpression 2010
+  [new RegExp('\\bFFG\\b', 'g'), CODE_FFAAA], // FFG → FFAAA : code historique
+  // Coquilles du code du guide du débutant dans l'inventaire : tout jeton à
+  // 3 F ou plus (FF…AA, FF…AAA) devient le code corrigé (2 F, 3 A).
+  [new RegExp('\\b' + 'F'.repeat(3) + 'A{2,}\\b', 'g'), CODE_FFAAA],
+];
+const appliquerSubstitutions = (texte) =>
+  SUBSTITUTIONS_GLOBALES.reduce((acc, [re, remplace]) => acc.replace(re, remplace), texte);
+
 const derivees = new Set();
 const nonFideles = [];
 for (const it of inventaire.termes) {
   const candidats = parForme.get(normaliser(it.terme)) ?? [];
   const entree = candidats.find((t) => normaliser(t.terme) === normaliser(it.terme)) ?? candidats[0];
   if (!entree) continue; // absence déjà signalée par le contrôle ci-dessus
-  if (entree.definition === it.definition_fr) continue;
+  if (entree.definition === appliquerSubstitutions(it.definition_fr)) continue;
   derivees.add(entree.id);
   if (!EXCEPTIONS_FIDELITE.has(entree.id)) {
     nonFideles.push(`« ${it.terme} » (id ${entree.id})`);
@@ -574,6 +586,32 @@ for (const t of termes) {
   for (const [mot, correction] of MOTS_FAUTIFS) {
     constaterEcart(!corpsMin.includes(mot),
       `« ${t.terme} » : « ${mot} » — défaut de français corrigé en « ${correction} », à ne pas réintroduire`);
+  }
+}
+
+// Les anciens codes sources ont été renommés (demandes du mainteneur) : ils
+// ne doivent plus subsister dans les définitions, les divergences ni les
+// variantes. Contrôle séparé de MOTS_FAUTIFS : les jetons s'entourent de
+// limites de mot (les sous-chaînes « man », « ais »… apparaissent dans des
+// mots français courants — « commandement », « memento »). Les mentions
+// d'aliases historiques dans les notes du registre sont volontairement hors
+// de ce contrôle : elles documentent la correspondance anciens → nouveaux.
+const ANCIENS_CODES = [
+  [/\bMAN\b/, 'MAN', 'FFAB'],
+  [/\bAIS\b/, 'AIS', 'AAA'],
+  [new RegExp('\\bFFG\\b'), 'FFG', CODE_FFAAA],
+  [new RegExp('\\b' + 'F'.repeat(3) + 'A{2,}\\b'),
+    'F'.repeat(3) + 'AA/' + 'F'.repeat(3) + 'AAA (coquilles)', CODE_FFAAA],
+];
+for (const t of termes) {
+  const corps = [
+    t.definition,
+    ...(t.divergences ?? []).flatMap((dv) => [dv.source, dv.texte]),
+    ...(t.variantes ?? []),
+  ].join('\n');
+  for (const [re, ancien, neuf] of ANCIENS_CODES) {
+    constaterEcart(!re.test(corps),
+      `« ${t.terme} » (id ${t.id}) : l'ancien code source « ${ancien} » subsiste — utiliser « ${neuf} »`);
   }
 }
 

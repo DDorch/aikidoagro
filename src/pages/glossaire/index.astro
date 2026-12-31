@@ -61,21 +61,20 @@ const liensDe = (terme) => liens[terme.id] ?? [];
 // sources ». Chaque référence « CODE » des notes est rendue en <abbr> (infobulle
 // native, sans JavaScript) portant la référence complète du registre
 // (organisation, titre, année) ; les numéros de page restent tels quels et
-// les références descriptives du corpus s'affichent telles quelles. Le
+// les références descriptives s'affichent telles quelles. Le
 // valideur (scripts/validate-glossaire.mjs) garantit la conformité des
 // chaînes — ce rendu n'a pas à se défendre.
 const REGISTRE = glossaire.meta.sources ?? {};
 const sourcesParCode = new Map(Object.values(REGISTRE).map((entree) => [entree.code, entree]));
 
-// Bibliographie : les 16 documents du corpus, par code.
+// Bibliographie : les documents du registre, par code.
 const entreesRegistre = Object.entries(REGISTRE)
   .map(([fichier, entree]) => ({ fichier, ...entree }))
   .sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
 
 const REFERENCES_DESCRIPTIVES = new Set([
-  'corpus',
-  'autres sources du corpus',
-  'sources françaises du corpus',
+  'autres documents',
+  'sources françaises',
 ]);
 
 const referenceComplete = (entree) => {
@@ -87,7 +86,7 @@ const referenceComplete = (entree) => {
 };
 
 // Découpe une source de divergence en jetons rendus par le template :
-// { descriptif } pour les références descriptives du corpus ; sinon une liste
+// { descriptif } pour les références descriptives ; sinon une liste
 // de jetons { separateur } (la virgule ou le point-virgule d'origine),
 // { code, page, titre } pour une référence « CODE » / « CODE p. N » du
 // registre (le titre porte l'info-bule <abbr>), ou { brut } en repli
@@ -118,7 +117,7 @@ const decouperSource = (source) => {
 
 <Base
   titre="Glossaire"
-  description={`Glossaire du vocabulaire de l'aïkido de l'Aïkido Agro : ${glossaire.termes.length} termes (rôles, attaques, saisies, ukemi, grades…) définis à partir du corpus documentaire, avec liens vers le référentiel des techniques.`}
+  description={`Glossaire du vocabulaire de l'aïkido de l'Aïkido Agro : ${glossaire.termes.length} termes (rôles, attaques, saisies, ukemi, grades…) définis à partir de documents sources de clubs et de fédérations, avec liens vers le référentiel des techniques.`}
   pageType=""
 >
   <Breadcrumb items={[{ label: 'Accueil', href: base }, { label: 'Glossaire' }]} />
@@ -126,7 +125,7 @@ const decouperSource = (source) => {
   <h1 class="text-3xl font-bold mb-4">Glossaire</h1>
   <p class="mb-2 text-encre-doux">
     Le vocabulaire de l'aïkido du club : {glossaire.termes.length} termes définis à partir du
-    <a href="#sources-corpus" class="underline hover:text-roi">corpus documentaire</a>
+    <a href="#sources" class="underline hover:text-roi">documents sources</a>
     (15 documents PDF + Hombu dojo.txt), avec les variantes rencontrées, les désaccords
     entre sources signalés quand il y en a, et les liens vers les pages du référentiel
     (<a href={base + 'techniques/'} class="underline hover:text-roi">techniques, attaques, situations</a>)
@@ -280,10 +279,10 @@ const decouperSource = (source) => {
     </section>
   ))}
 
-  <section id="sources-corpus" aria-labelledby="titre-sources-corpus" class="mt-12">
-    <h2 id="titre-sources-corpus" class="text-2xl font-bold border-b border-bordure pb-1 mb-5">Sources</h2>
+  <section id="sources" aria-labelledby="titre-sources" class="mt-12">
+    <h2 id="titre-sources" class="text-2xl font-bold border-b border-bordure pb-1 mb-5">Sources</h2>
     <p class="mb-4 text-sm text-encre-doux">
-      Corpus documentaire du glossaire : {glossaire.meta.corpus}. Les codes courts
+      Documents sources du glossaire : {glossaire.meta.corpus}. Les codes courts
       désignent chaque document dans les notes « Selon les sources » (info-bulle
       au survol) et dans cette bibliographie.
     </p>
@@ -294,7 +293,7 @@ const decouperSource = (source) => {
         >{` — ${entree.titre}`}{entree.organisation && `. ${entree.organisation}`}{entree.annee && `. ${entree.annee}`}{entree.url ? (
           <>{` — `}<a href={entree.url} class="underline hover:text-roi" rel="noopener" target="_blank">version en ligne</a></>
         ) : (
-          <>{` — `}<span class="text-encre-doux">document du corpus du club</span></>
+          <>{` — `}<span class="text-encre-doux">non publié en ligne</span></>
         )}{entree.note && <span class="text-encre-doux">{`. ${entree.note}`}</span>}
         </li>
       ))}

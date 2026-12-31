@@ -68,7 +68,8 @@ test('shodan : délai canonique FFAAA « 12 mois après le 1er kyu », divergenc
 // chemin en argument). Chaque divergences[].source doit être une référence
 // descriptive autorisée ou une liste de références « CODE » / « CODE p. N »
 // dont les codes appartiennent au registre meta.sources — qui doit couvrir
-// exactement les 16 fichiers du corpus.
+// exactement les fichiers cités dans les sources[] des entrées (aucun document
+// jamais cité au registre, aucun fichier cité hors registre).
 
 const VALIDEUR = resolve(RACINE, 'scripts/validate-glossaire.mjs');
 
@@ -116,23 +117,45 @@ test('valideur : un code inconnu du registre fait échouer la validation', () =>
   assert.match(sortie, /ZZZ/, 'le bilan doit citer la chaîne fautive « ZZZ p. 4 »');
 });
 
-test('valideur : le registre doit couvrir exactement les 16 fichiers du corpus', () => {
-  // Clé du registre retirée : la validation doit échouer et signaler le
-  // fichier manquant (et les codes devenus inconnus).
+test('valideur : le registre doit couvrir exactement les fichiers cités dans sources[]', () => {
+  // Clé du registre retirée alors que le fichier est cité dans des sources[] :
+  // la validation doit échouer et signaler le fichier absent du registre.
   const { code, sortie } = valideSurFixture((copie) => {
     const fichier = Object.keys(copie.meta.sources).find((f) => f.endsWith('asuhandbook.pdf'));
     delete copie.meta.sources[fichier];
   });
   assert.notEqual(code, 0, 'un registre incomplet doit faire échouer la validation');
-  assert.match(sortie, /asuhandbook\.pdf/, 'le bilan doit signaler le fichier du registre manquant');
+  assert.match(sortie, /asuhandbook\.pdf/, 'le bilan doit signaler le fichier absent du registre');
+});
+test('valideur : une entrée de registre jamais citée fait échouer la validation', () => {
+  // Entrée de registre ajoutée pour un fichier jamais cité dans sources[] :
+  // la validation doit échouer (un document non cité n'a pas sa place au
+  // registre — cf. le guide Griffith, retiré à la demande du mainteneur).
+  const { code, sortie } = valideSurFixture((copie) => {
+    copie.meta.sources['Document-invente.pdf'] = {
+      code: 'INV', titre: 'Document inventé', organisation: null,
+      langue: 'fr',
+    };
+  });
+  assert.notEqual(code, 0, 'une entrée de registre non citée doit faire échouer la validation');
+  assert.match(sortie, /Document-invente\.pdf/, 'le bilan doit signaler l\'entrée jamais citée');
+});
+test('valideur : l\'ancien code source MAN ne doit plus subsister dans une définition', () => {
+  // Le code MAN a été renommé FFAB (même document) : la réintroduction de
+  // l'ancien jeton dans une définition doit faire échouer la validation.
+  const { code, sortie } = valideSurFixture((copie, entite) => {
+    entite.definition = 'Bâton court (MAN) ; voir FFAB.';
+  });
+  assert.notEqual(code, 0, 'l\'ancien code MAN doit faire échouer la validation');
+  assert.match(sortie, /MAN/, 'le bilan doit citer le jeton MAN fautif');
 });
 
 test('valideur : les références conformes et descriptives sont acceptées', () => {
   // Chaque forme autorisée, posée sur une divergence existante : code seul,
-  // code avec page, liste à virgule, liste à point-virgule, référence
-  // descriptive du corpus.
-  const formes = ['AAA', 'AAA p. 23', 'AFA, FFAB', 'AFA p. 6 ; PIN p. 3', 'corpus',
-    'autres sources du corpus', 'sources françaises du corpus'];
+  // code avec page, liste à virgule, liste à point-virgule, références
+  // descriptives (le mot « corpus » est proscrit de la page publique).
+  const formes = ['AAA', 'AAA p. 23', 'AFA, FFAB', 'AFA p. 6 ; PIN p. 3',
+    'autres documents', 'sources françaises'];
   for (const forme of formes) {
     const { code, sortie } = valideSurFixture((copie, entite) => {
       entite.divergences[0].source = forme;

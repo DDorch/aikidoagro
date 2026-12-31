@@ -2,33 +2,36 @@
   "meta": {
     "version": 1,
     "maj": "2026-12-31",
-    "corpus": "16 documents (15 PDF + Hombu dojo.txt)",
+    "corpus": "15 documents (14 PDF + Hombu dojo.txt)",
     "sources": {
       "aikido-student-manual_aikido association of America.pdf": {
         "code": "AAA",
         "titre": "Aikido Student Manual",
         "organisation": "Aikido Association of America",
         "langue": "en",
-        "note": "code historique du corpus : AIS"
+        "note": "code historique : AIS",
+        "url": "https://www.whittiercenter.org/wp-content/uploads/2024/07/aikido-student-manual.pdf"
       },
       "aikido-ffaaa-guide-debutant.pdf": {
-        "code": "FFFAAA",
+        "code": "FFAAA",
         "titre": "Guide du débutant",
-        "organisation": "Fédération française d'aïkido, aïkibudo et affinitaires (FFFAAA)",
+        "organisation": "Fédération française d'aïkido, aïkibudo et affinitaires (FFAAA)",
         "langue": "fr",
-        "note": "codes historiques : FFG, « guide FFAAA actuel »"
+        "note": "codes historiques : FFG, « guide FFAAA actuel »",
+        "url": "https://www.aikido-idf-ffaaa.fr/media/2019/02/aikido-ffaaa-guide-debutant.pdf"
       },
       "GuidedudebutantFFAAA_historique.pdf": {
-        "code": "FFFAAA-H",
+        "code": "FFAAA-H",
         "titre": "Guide du débutant (version historique)",
-        "organisation": "FFFAAA",
+        "organisation": "FFAAA",
         "langue": "fr",
-        "note": "code historique : FFH"
+        "note": "code historique : FFH",
+        "url": "http://aikidosaintcloud.free.fr/AIKIDO_fichiers/documents%20divers/GuidedudebutantFFAAA.pdf"
       },
       "livret-jeunes-ffaaa.pdf": {
-        "code": "FFFAAA-J",
+        "code": "FFAAA-J",
         "titre": "Livret jeunes",
-        "organisation": "FFFAAA",
+        "organisation": "FFAAA",
         "langue": "fr",
         "url": "http://www.bushido2000.fr/wp-content/uploads/2023/02/livret-jeunes-ffaaa.pdf"
       },
@@ -38,15 +41,14 @@
         "organisation": "Fédération française d'aïkido et de budo — Aïkikaï de France",
         "annee": 2022,
         "langue": "fr",
-        "url": "https://www.ffabaikido.fr/fr/pdf/Manuel%20du%20pratiquant%20web%202022.pdf",
-        "note": "code historique : MAN"
+        "url": "https://www.ffabaikido.fr/fr/pdf/Manuel%20du%20pratiquant%20web%202022.pdf"
       },
       "Fascicule-debutant-carnet-rouge AFA.pdf": {
         "code": "AFA",
         "titre": "Guide à l'usage du débutant — programme fédéral du 6e kyu au 1er kyu (carnet rouge)",
-        "organisation": null,
+        "organisation": "Association Francophone d’Aïkido (Belgique)",
         "langue": "fr",
-        "note": "organisation « AFA » non identifiée ; le document cite son « Programme de progression de l'AFA »"
+        "url": "https://www.aikido.be/wp-content/uploads/2022/02/Fascicule-debutant-carnet-rouge.pdf"
       },
       "aikido-pinner-club-aik-beginners-guide.pdf": {
         "code": "PIN",
@@ -89,7 +91,8 @@
         "code": "MEMENTO",
         "titre": "Memento des techniques",
         "organisation": "Aikido et Musubi Rhône-Alpes",
-        "langue": "fr"
+        "langue": "fr",
+        "url": "https://www.aikido-et-musubi-rhone-alpes.com/_files/ugd/d3a1d1_baa9d9d066fb4db9a745e92396107285.pdf"
       },
       "techniquesgrades.pdf": {
         "code": "DIAPO",
@@ -104,19 +107,13 @@
         "annee": 2010,
         "langue": "en",
         "url": "http://www.chushinaikikai.com/uploads/1/6/2/4/16247442/usaf_09_test_req_4.3.pdf",
-        "note": "URL = version 2009 en ligne ; l'exemplaire du corpus est la version 2010"
+        "note": "URL = version 2009 en ligne ; l'exemplaire source est la version 2010"
       },
       "Hombu dojo.txt": {
         "code": "HOMBUDOJO",
         "titre": "Notes Hombu dojo",
         "organisation": null,
         "langue": null
-      },
-      "Beginners-Guide_griffithaikido.com.au.pdf": {
-        "code": "GRIFFITH",
-        "titre": "Beginners Guide",
-        "organisation": "Griffith Aikido (Australie)",
-        "langue": "en"
       }
     }
   },
@@ -563,7 +560,7 @@
       "categories": [
         "exercices"
       ],
-      "definition": "« Exercices d'aïkido » : exercices éducatifs de coordination corps-esprit, préparation à la pratique (proches du yoga) ; MAN : « exercices de préparation à la pratique de l'Aïkido ».",
+      "definition": "« Exercices d'aïkido » : exercices éducatifs de coordination corps-esprit, préparation à la pratique (proches du yoga) ; FFAB : « exercices de préparation à la pratique de l'Aïkido ».",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -609,7 +606,7 @@
       "categories": [
         "armes"
       ],
-      "definition": "Bâton long (1,80 m selon FFG ; « usually 72 inch » selon AIS) ; bojutsu : art du bâton.",
+      "definition": "Bâton long (1,80 m selon FFAAA ; « usually 72 inch » selon AAA) ; bojutsu : art du bâton.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -655,7 +652,7 @@
           "texte": "lecture étymologique « arrêter la lance poussante »"
         },
         {
-          "source": "FFFAAA, FFAB",
+          "source": "FFAAA, FFAB",
           "texte": "« voie du guerrier / art martial »"
         }
       ],
@@ -747,7 +744,6 @@
         "GuidedudebutantFFAAA_historique.pdf",
         "asuhandbook.pdf",
         "aikido-student-manual_aikido association of America.pdf",
-        "Beginners-Guide_griffithaikido.com.au.pdf",
         "aikido-pinner-club-aik-beginners-guide.pdf"
       ]
     },
@@ -839,7 +835,7 @@
           "texte": "distingue keikogi (veste) / judogi (tenue de judo) / kimono (vêtement traditionnel)"
         },
         {
-          "source": "FFFAAA, AAA",
+          "source": "FFAAA, AAA",
           "texte": "traitent gi/keikogi/dogi comme synonymes"
         }
       ],
@@ -1035,7 +1031,7 @@
       "categories": [
         "exercices"
       ],
-      "definition": "Travail libre / techniques libres : attaques à intervalle où nage varie les techniques (USAF) ; défense contre n'importe quelle saisie, sans pin (KRS) ; FFFAA : « travail libre ».",
+      "definition": "Travail libre / techniques libres : attaques à intervalle où nage varie les techniques (USAF) ; défense contre n'importe quelle saisie, sans pin (KRS) ; FFAAA : « travail libre ».",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1056,7 +1052,7 @@
       "categories": [
         "armes"
       ],
-      "definition": "Bâton court utilisé en aïkido : 1,28 m de long, 2,6 cm de diamètre (MAN) ; « short wooden staff (usually 50 inch) » (AIS) ; ASU : « short staff ».",
+      "definition": "Bâton court utilisé en aïkido : 1,28 m de long, 2,6 cm de diamètre (FFAB) ; « short wooden staff (usually 50 inch) » (AAA) ; ASU : « short staff ».",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1083,7 +1079,7 @@
           "texte": "côté droit, assises… (OCR partiellement illisible)"
         },
         {
-          "source": "FFFAAA",
+          "source": "FFAAA",
           "texte": "« mur d'honneur » (confondu avec kamiza/joseki du mur)"
         }
       ],
@@ -1159,7 +1155,7 @@
       "categories": [
         "corps"
       ],
-      "definition": "« Épaule » : seconde acception du mot kata ; le glossaire FFG liste les deux acceptions (forme codifiée / épaule).",
+      "definition": "« Épaule » : seconde acception du mot kata ; le glossaire FFAAA liste les deux acceptions (forme codifiée / épaule).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1210,7 +1206,7 @@
       "categories": [
         "concepts"
       ],
-      "definition": "Énergie vitale / fluide vital, énergie cosmique ; ASU : « spirit, life force or universal creative energy » ; FFFAA : « énergie vitale ».",
+      "definition": "Énergie vitale / fluide vital, énergie cosmique ; ASU : « spirit, life force or universal creative energy » ; FFAAA : « énergie vitale ».",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1349,7 +1345,7 @@
       "categories": [
         "exercices"
       ],
-      "definition": "Travail du sabre à deux ; les cinq premiers kata fondamentaux (AIS).",
+      "definition": "Travail du sabre à deux ; les cinq premiers kata fondamentaux (AAA).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1534,7 +1530,7 @@
       "categories": [
         "autre"
       ],
-      "definition": "Exercice de respiration/coordination du kokyu ho (élément listé par AIS et KRS).",
+      "definition": "Exercice de respiration/coordination du kokyu ho (élément listé par AAA et KRS).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -1560,7 +1556,6 @@
         "aikido-ffaaa-guide-debutant.pdf",
         "asuhandbook.pdf",
         "aikido-student-manual_aikido association of America.pdf",
-        "Beginners-Guide_griffithaikido.com.au.pdf",
         "livret-jeunes-ffaaa.pdf"
       ]
     },
@@ -1722,8 +1717,7 @@
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
-        "aikido-student-manual_aikido association of America.pdf",
-        "Beginners-Guide_griffithaikido.com.au.pdf"
+        "aikido-student-manual_aikido association of America.pdf"
       ]
     },
     {
@@ -1801,7 +1795,7 @@
       "categories": [
         "armes"
       ],
-      "definition": "Couteau / poignard d'entraînement : poignée ~10 cm, lame ~20 cm (MAN) ; AFA : « poignard japonais de longueur inférieure à 30 cm ».",
+      "definition": "Couteau / poignard d'entraînement : poignée ~10 cm, lame ~20 cm (FFAB) ; AFA : « poignard japonais de longueur inférieure à 30 cm ».",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -2135,7 +2129,7 @@
       "categories": [
         "grades"
       ],
-      "definition": "Degré de ceinture noire, de grade en grade ; pas d'échelle maximale canonique dans le corpus.",
+      "definition": "Degré de ceinture noire, de grade en grade ; pas d'échelle maximale canonique dans les sources.",
       "ecriture_japonaise": null,
       "divergences": [
         {
@@ -2185,11 +2179,11 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "FFFAAA-H p. 20",
+          "source": "FFAAA-H p. 20",
           "texte": "2 ans après 1er dan"
         },
         {
-          "source": "FFFAAA p. 13",
+          "source": "FFAAA p. 13",
           "texte": "2 ans de session à session"
         },
         {
@@ -2325,7 +2319,7 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "corpus",
+          "source": "AFA, FFAAA-H",
           "texte": "orthographes : aï hammi / aihanmi / aihammi / ai hanmi"
         }
       ],
@@ -2606,11 +2600,11 @@
       "categories": [
         "positions"
       ],
-      "definition": "Positif, devant, endroit, direct ; « Omote : devant / Ura : derrière » (AFA) ; recto (omote prend l'attaque sans la laisser se développer) vs verso (ura prolonge, détourne et guide l'action à l'extérieur) (FFFAA guide).",
+      "definition": "Positif, devant, endroit, direct ; « Omote : devant / Ura : derrière » (AFA) ; recto (omote prend l'attaque sans la laisser se développer) vs verso (ura prolonge, détourne et guide l'action à l'extérieur) (FFAAA guide).",
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "FFFAAA",
+          "source": "FFAAA",
           "texte": "omote/ura plutôt « recto/verso, pile/face » que « positif/négatif »"
         },
         {
@@ -2663,7 +2657,7 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "corpus",
+          "source": "MEMENTO, AFA, FFAAA-J",
           "texte": "variantes orthographiques : seiza / seisa (Memento) / saeza (glossaire AFA) / kissa (livret jeunes, « à genoux sur les orteils »)"
         }
       ],
@@ -2875,7 +2869,7 @@
           "texte": "tenkan/irimi désignent les variations de projection, omote/ura celles d'immobilisation"
         },
         {
-          "source": "autres sources du corpus",
+          "source": "autres documents",
           "texte": "les traitent comme déplacements indifférenciés"
         }
       ],
@@ -3524,7 +3518,6 @@
         "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
         "aikido-student-manual_aikido association of America.pdf",
         "2011_kyu_requirements.pdf",
-        "Beginners-Guide_griffithaikido.com.au.pdf",
         "asuhandbook.pdf"
       ]
     },
@@ -3621,7 +3614,7 @@
           "texte": "mune = poitrine"
         },
         {
-          "source": "sources françaises du corpus",
+          "source": "sources françaises",
           "texte": "traduisent par « revers » (partie haute du keikogi) ; Memento glose « muna : revers »"
         }
       ],
@@ -3758,7 +3751,7 @@
       "categories": [
         "saisies"
       ],
-      "definition": "Étrangler / serrage (kubishime) ; « shime - choking or strangling » (AIS).",
+      "definition": "Étrangler / serrage (kubishime) ; « shime - choking or strangling » (AAA).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -3880,7 +3873,7 @@
       "categories": [
         "saisies"
       ],
-      "definition": "Étreinte / enlacement de la poitrine par derrière (bear hug) ; MAN (OCR) : « USHIRO HAGA JIME : enlacement de la poitrine par l'arrière ».",
+      "definition": "Étreinte / enlacement de la poitrine par derrière (bear hug) ; FFAB (OCR) : « USHIRO HAGA JIME : enlacement de la poitrine par l'arrière ».",
       "ecriture_japonaise": null,
       "divergences": [
         {
@@ -3906,7 +3899,7 @@
       "categories": [
         "saisies"
       ],
-      "definition": "Saisie des deux coudes par derrière ; MAN : « saisie des coudes par l'arrière (manches) ».",
+      "definition": "Saisie des deux coudes par derrière ; FFAB : « saisie des coudes par l'arrière (manches) ».",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -3968,7 +3961,7 @@
       "categories": [
         "saisies"
       ],
-      "definition": "Techniques sur attaques par derrière ; désigne aussi bien les saisies arrière que les techniques exécutées face à une attaque arrière ; MAN : « technique sur attaque arrière ».",
+      "definition": "Techniques sur attaques par derrière ; désigne aussi bien les saisies arrière que les techniques exécutées face à une attaque arrière ; FFAB : « technique sur attaque arrière ».",
       "ecriture_japonaise": {
         "texte": "後ろ技",
         "origine": "web",
@@ -3995,7 +3988,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Projection vers l'arrière : sur saisie des épaules par derrière, saisie des genoux d'aïte puis projection (MAN) ; apparentée au kokyu nage mais avec saisie des jambes (PRH).",
+      "definition": "Projection vers l'arrière : sur saisie des épaules par derrière, saisie des genoux d'aïte puis projection (FFAB) ; apparentée au kokyu nage mais avec saisie des jambes (PRH).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4066,7 +4059,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Boulder-drop » : projection nommée dans le glossaire AAA (aucune définition détaillée dans le corpus).",
+      "definition": "« Boulder-drop » : projection nommée dans le glossaire AAA (aucune définition détaillée dans les sources).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4082,7 +4075,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Cinquième enseignement » : technique particulière sur attaque au couteau, même principe que ikkyo ura mais contrôle du poignet différent (MAN) ; variante de ikkyo ura sur attaque couteau (PRH) ; « fifth teaching » (KYU2011).",
+      "definition": "« Cinquième enseignement » : technique particulière sur attaque au couteau, même principe que ikkyo ura mais contrôle du poignet différent (FFAB) ; variante de ikkyo ura sur attaque couteau (PRH) ; « fifth teaching » (KYU2011).",
       "ecriture_japonaise": {
         "texte": "五教",
         "origine": "web",
@@ -4129,7 +4122,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Immobilisation par blocage du coude en action inverse (MAN) ; variante de nikkyo avec « armlock » sur le coude tendu (PRH) ; HIJI = coude, OSAE = immobilisation.",
+      "definition": "Immobilisation par blocage du coude en action inverse (FFAB) ; variante de nikkyo avec « armlock » sur le coude tendu (PRH) ; HIJI = coude, OSAE = immobilisation.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4153,7 +4146,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Premier enseignement » : contrôle du coude en cercle (MAN) ; torsion simultanée du poignet et du coude pour faire chuter aïte à plat ventre, immobilisation bras au sol et épaule étendue vers la tête (PRH) ; « first teaching » avec pin (KYU2011).",
+      "definition": "« Premier enseignement » : contrôle du coude en cercle (FFAB) ; torsion simultanée du poignet et du coude pour faire chuter aïte à plat ventre, immobilisation bras au sol et épaule étendue vers la tête (PRH) ; « first teaching » avec pin (KYU2011).",
       "ecriture_japonaise": {
         "texte": "一教",
         "origine": "web",
@@ -4188,7 +4181,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Projection en entrant » : projection en entrant dans le centre (IRI = centre/entrer, MI = corps) (MAN) ; vrille de tout le corps autour de l'axe de la colonne pour chute arrière (PRH) ; « entering throw » (KYU2011, AIS).",
+      "definition": "« Projection en entrant » : projection en entrant dans le centre (IRI = centre/entrer, MI = corps) (FFAB) ; vrille de tout le corps autour de l'axe de la colonne pour chute arrière (PRH) ; « entering throw » (KYU2011, AAA).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4231,7 +4224,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Projection sur bras liés en croix : JUJI = croix, GARAMI = lier/nouer/maintenir ; projection en avant (MAN) ; projection en chute avant par contrôle des bras croisés (PRH).",
+      "definition": "Projection sur bras liés en croix : JUJI = croix, GARAMI = lier/nouer/maintenir ; projection en avant (FFAB) ; projection en chute avant par contrôle des bras croisés (PRH).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4253,7 +4246,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Projection par bras croisés en forme du chiffre 10 japonais (croix) : « Entwining the arms in the shape of the Japanese number 10 and throwing » (KYU2011) ; « crossed-arms throw » (AIS).",
+      "definition": "Projection par bras croisés en forme du chiffre 10 japonais (croix) : « Entwining the arms in the shape of the Japanese number 10 and throwing » (KYU2011) ; « crossed-arms throw » (AAA).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4347,7 +4340,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Exercice de respiration / d'expansion de l'énergie interne » (HO = méthode, loi) (MAN) ; comprend kiai, ibuki, okinaga, misogi (KRS, AIS) ; exercice assis au poignet (Zagi kokyuho, texte Hombu).",
+      "definition": "« Exercice de respiration / d'expansion de l'énergie interne » (HO = méthode, loi) (FFAB) ; comprend kiai, ibuki, okinaga, misogi (KRS, AAA) ; exercice assis au poignet (Zagi kokyuho, texte Hombu).",
       "ecriture_japonaise": {
         "texte": "呼吸法",
         "origine": "web",
@@ -4375,7 +4368,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Projection par le souffle / l'expansion de l'énergie interne » (MAN : KO = expire, KYU = inspire) ; « timing throw » (KYU2011, AIS) ; ensemble de projections fondées sur le rythme de l'exécution sans contrainte articulaire (FFAAA) ; deux formes chez PRH (idem irimi nage ; déséquilibre avant par allongement de l'attaque).",
+      "definition": "« Projection par le souffle / l'expansion de l'énergie interne » (FFAB : KO = expire, KYU = inspire) ; « timing throw » (KYU2011, AAA) ; ensemble de projections fondées sur le rythme de l'exécution sans contrainte articulaire (FFAAA) ; deux formes chez PRH (idem irimi nage ; déséquilibre avant par allongement de l'attaque).",
       "ecriture_japonaise": null,
       "divergences": [
         {
@@ -4387,7 +4380,7 @@
           "texte": "« literally breath throw »"
         },
         {
-          "source": "FFFAAA",
+          "source": "FFAAA",
           "texte": "« techniques fondées sur le rythme »"
         }
       ],
@@ -4399,7 +4392,6 @@
         "GuidedudebutantFFAAA_historique.pdf",
         "livret-jeunes-ffaaa.pdf",
         "techniquesgrades.pdf",
-        "Beginners-Guide_griffithaikido.com.au.pdf",
         "Ki-Rei-Shinkan-Aikido-Kyu-Testing-Requirements.pdf",
         "aikido-ffaaa-guide-debutant.pdf"
       ]
@@ -4415,7 +4407,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Projection de hanches (MAN : KOSHI = hanches) ; barrage du bas du corps en interposant les hanches pour basculer aïte (PRH) ; « hip throw » (KYU2011, AIS).",
+      "definition": "Projection de hanches (FFAB : KOSHI = hanches) ; barrage du bas du corps en interposant les hanches pour basculer aïte (PRH) ; « hip throw » (KYU2011, AAA).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4463,7 +4455,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Neck throw » : projection nommée dans le glossaire AAA (aucune définition détaillée dans le corpus).",
+      "definition": "« Neck throw » : projection nommée dans le glossaire AAA (aucune définition détaillée dans les sources).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4542,7 +4534,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Deuxième enseignement » : même mouvement que ikkyo avec sollicitation des articulations du poignet, du coude et de l'épaule (MAN) ; pliure du poignet en « bec de cane » (PRH).",
+      "definition": "« Deuxième enseignement » : même mouvement que ikkyo avec sollicitation des articulations du poignet, du coude et de l'épaule (FFAB) ; pliure du poignet en « bec de cane » (PRH).",
       "ecriture_japonaise": {
         "texte": "二教",
         "origine": "web",
@@ -4581,7 +4573,7 @@
       },
       "divergences": [
         {
-          "source": "PRH p. 24, FFFAAA",
+          "source": "PRH p. 24, FFAAA",
           "texte": "osae waza (immobilisation) et katame waza (contrôle articulaire) utilisés comme synonymes"
         },
         {
@@ -4651,7 +4643,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Troisième enseignement » : ikkyo avec contrôle du tranchant de la main et mouvement de vrille (MAN) ; vrille du bras créant un déséquilibre avant (PRH) ; « third teaching » ; variations nage waza et katame waza requises (KYU2011).",
+      "definition": "« Troisième enseignement » : ikkyo avec contrôle du tranchant de la main et mouvement de vrille (FFAB) ; vrille du bras créant un déséquilibre avant (PRH) ; « third teaching » ; variations nage waza et katame waza requises (KYU2011).",
       "ecriture_japonaise": {
         "texte": "三教",
         "origine": "web",
@@ -4683,7 +4675,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Projection dans les quatre directions » (SHI HO = 4 directions, PRH) ; « four-direction throw » (KYU2011, AIS) ; enroulement du bras sur lui-même en le faisant passer au-dessus de la tête (PRH).",
+      "definition": "« Projection dans les quatre directions » (SHI HO = 4 directions, PRH) ; « four-direction throw » (KYU2011, AAA) ; enroulement du bras sur lui-même en le faisant passer au-dessus de la tête (PRH).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4713,7 +4705,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Irimi nage sur frappe de biais (sokumen = de biais) ; « side of the head entering throw » (AIS) ; FFFAA : aussi nommé naname kokyu nage.",
+      "definition": "Irimi nage sur frappe de biais (sokumen = de biais) ; « side of the head entering throw » (AAA) ; FFAAA : aussi nommé naname kokyu nage.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4732,7 +4724,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Variante de kaiten nage par l'extérieur (mawari soto) (MAN).",
+      "definition": "Variante de kaiten nage par l'extérieur (mawari soto) (FFAB).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4771,7 +4763,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Projection par action sur le côté et contrôle des jambes » (SUMI = coin/angle, OTOSHI = tomber) (MAN) ; variante de tenchi nage avec la main du bas et blocage du talon (PRH) ; « corner-drop » (AIS).",
+      "definition": "« Projection par action sur le côté et contrôle des jambes » (SUMI = coin/angle, OTOSHI = tomber) (FFAB) ; variante de tenchi nage avec la main du bas et blocage du talon (PRH) ; « corner-drop » (AAA).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4829,7 +4821,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Projection ciel-terre » : projection bras en extension, l'un vers le ciel (TEN), l'autre vers la terre (CHI), entrée sur le côté (MAN) ; « heaven-and-earth throw » (AIS) ; on aspire l'adversaire une main en haut, l'autre en bas (PRH).",
+      "definition": "« Projection ciel-terre » : projection bras en extension, l'un vers le ciel (TEN), l'autre vers la terre (CHI), entrée sur le côté (FFAB) ; « heaven-and-earth throw » (AAA) ; on aspire l'adversaire une main en haut, l'autre en bas (PRH).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4854,7 +4846,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Variante de kaiten nage par l'intérieur (mawari uchi) ; projection rotatoire par le 1er principe (MAN).",
+      "definition": "Variante de kaiten nage par l'intérieur (mawari uchi) ; projection rotatoire par le 1er principe (FFAB).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4873,7 +4865,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Immobilisation par l'intérieur combinant uchi kaiten et sankyo (MAN).",
+      "definition": "Immobilisation par l'intérieur combinant uchi kaiten et sankyo (FFAB).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4887,7 +4879,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Technique d'entrelacement du bras (arm-entwining) (AIS).",
+      "definition": "Technique d'entrelacement du bras (arm-entwining) (AAA).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4906,7 +4898,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Projection en avant par blocage du coude (UDE = bras, KIME NAGE = projection) (MAN) ; « armlock » sur le coude et poussée de tout le corps (PRH).",
+      "definition": "Projection en avant par blocage du coude (UDE = bras, KIME NAGE = projection) (FFAB) ; « armlock » sur le coude et poussée de tout le corps (PRH).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4925,7 +4917,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "Projection arrière par traction vers le bas (USHIRO = arrière, KIRI = couper, OTOSHI = tomber) (MAN).",
+      "definition": "Projection arrière par traction vers le bas (USHIRO = arrière, KIRI = couper, OTOSHI = tomber) (FFAB).",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4968,7 +4960,7 @@
       "categories": [
         "techniques"
       ],
-      "definition": "« Quatrième enseignement » : ikkyo avec pression de la première phalange de l'index sur la face interne de l'avant-bras, mouvement de sabre (MAN) ; levier des deux mains sur l'avant-bras avec appui sur des points sensibles (PRH).",
+      "definition": "« Quatrième enseignement » : ikkyo avec pression de la première phalange de l'index sur la face interne de l'avant-bras, mouvement de sabre (FFAB) ; levier des deux mains sur l'avant-bras avec appui sur des points sensibles (PRH).",
       "ecriture_japonaise": {
         "texte": "四教",
         "origine": "web",
@@ -5017,7 +5009,7 @@
       "ecriture_japonaise": null,
       "divergences": [
         {
-          "source": "corpus",
+          "source": "autres documents",
           "texte": "classé « ukemi » par proximité (exercice de réception/résistance en seiza), mais c'est avant tout un exercice de ki/rythme — voir « kokyu »"
         }
       ],
@@ -5047,7 +5039,7 @@
           "texte": "le « mae ukemi » est décrit comme un roulement de côté"
         },
         {
-          "source": "autres sources du corpus",
+          "source": "autres documents",
           "texte": "chute avant + roulement"
         }
       ],
