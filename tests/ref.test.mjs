@@ -4,7 +4,7 @@
 // jamais été commité ; sa structure d'assertions (rendu des variantes, exemple
 // Kote gaeshi, OU/ET, flux de session) est reprise ici au niveau des helpers
 // purs, avec les chiffres recalculés sur le référentiel « source par vidéo »
-// (197 cibles, 5 exclus — les 149/8 du prototype datent d'avant).
+// (257 cibles, 5 exclus — les 149/8 du prototype datent d'avant).
 //
 // Exécution : `npm test` (node --test, aucune dépendance ajoutée).
 // Les assertions d'interface (panneaux, puces, session) arrivent avec #37–#39.
@@ -49,15 +49,15 @@ const mouvementsDe = (cleFamille, idEntite) => {
   return [];
 };
 
-test('référentiel courant : 202 mouvements, 197 avec vidéo, 21 sources', () => {
-  assert.equal(data.mouvements.length, 202);
-  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 197);
+test('référentiel courant : 262 mouvements, 257 avec vidéo, 21 sources', () => {
+  assert.equal(data.mouvements.length, 262);
+  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 257);
   assert.equal(data.sources.length, 21);
 });
 
-test('tout=1 : 197 cibles, 5 sans vidéo exclus', () => {
+test('tout=1 : 257 cibles, 5 sans vidéo exclus', () => {
   const { cibles, exclus } = selectionRevision(data, { tout: true });
-  assert.equal(cibles.length, 197);
+  assert.equal(cibles.length, 257);
   assert.equal(exclus, 5);
   assert.ok(cibles.every((m) => m.videos.length > 0));
 });
@@ -127,11 +127,11 @@ test('sémantique vidéo stricte : le champ `sources` citant ne joue aucun rôle
   assert.equal(citesTissier.length, 42);
   assert.equal(mouvementsAvecVideoDeSource(data, 'christian-tissier').length, 0);
   assert.equal(sourceRevisionnable(data, 'christian-tissier'), false);
-  // François Pichereau : 180 cités, 181 retenus en vidéo stricte — la sélection
+  // François Pichereau : 240 cités, 241 retenus en vidéo stricte — la sélection
   // diffère d'un cheveu de la liste citée (spécification, arbitrage 6).
-  // L'audit chaîne Pichereau (lot 1) ajoute 103 mouvements citants.
-  assert.equal(mouvementsDe('sources', 'francois-pichereau').length, 180);
-  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 181);
+  // L'audit chaîne Pichereau (lots 1 et 2) ajoute 163 mouvements citants.
+  assert.equal(mouvementsDe('sources', 'francois-pichereau').length, 240);
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 241);
 });
 
 test('OU intra-dimension, ET inter-dimension', () => {
@@ -162,12 +162,13 @@ test('mouvement multi-progressions : retenu par chacune de ses progressions', ()
   }
 });
 
-test('les 9 mouvements sans progression ne sont jamais retenus par prog', () => {
+test('les 69 mouvements sans progression ne sont jamais retenus par prog', () => {
   // 9 depuis la progression ASU (mv 208 et 204 rattachés asu-2eme-kyu +
   // cumulatif) ; avant : 11 après la correction des grades FFAAA d'après le
-  // guide du débutant (mv 195, 201, 203 rattachés ffaaa-3eme-kyu).
+  // guide du débutant (mv 195, 201, 203 rattachés ffaaa-3eme-kyu). L'audit
+  // chaîne Pichereau (lot 2) ajoute 60 mouvements créés sans progression.
   const sansProgression = data.mouvements.filter((m) => m.progressions.length === 0);
-  assert.equal(sansProgression.length, 9);
+  assert.equal(sansProgression.length, 69);
   for (const p of data.progressions) {
     const ids = new Set(selectionRevision(data, { prog: [p.id] }).cibles.map((m) => m.id));
     for (const m of sansProgression) assert.ok(!ids.has(m.id));
@@ -290,11 +291,11 @@ test('libelleSelection : libellés canoniques dans l’ordre des dimensions', ()
 });
 
 test('nbMouvementsParValeur : effectif de tous les mouvements, non croisé', () => {
-  assert.equal(nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'), 19);
+  assert.equal(nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'), 21);
   assert.equal(nbMouvementsParValeur(data, 'prog', 'ffaaa-3eme-kyu'), 31);
-  assert.equal(nbMouvementsParValeur(data, 'sit', 'tachi-waza'), 153);
-  assert.equal(nbMouvementsParValeur(data, 'att', 'shomen-uchi'), 30);
-  // Effectif ≠ file : Kote gaeshi porte 19 mouvements dont 18 avec vidéo —
+  assert.equal(nbMouvementsParValeur(data, 'sit', 'tachi-waza'), 203);
+  assert.equal(nbMouvementsParValeur(data, 'att', 'shomen-uchi'), 34);
+  // Effectif ≠ file : Kote gaeshi porte 21 mouvements dont 20 avec vidéo —
   // l'effectif ne croise ni la vidéo ni les autres filtres (variante A).
   assert.equal(
     nbMouvementsParValeur(data, 'tech', 'kote-gaeshi'),
@@ -308,8 +309,8 @@ test('panneau Sources : 20 entrées (celles portant au moins une vidéo)', () =>
   assert.equal(selectionnables.length, 20);
   assert.ok(!selectionnables.some((s) => s.id === 'christian-tissier'));
   // Effectif en vidéo stricte : mouvements portant au moins une vidéo de la
-  // source — Pichereau 181 (contre 180 cités, audit lot 1 inclus).
-  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 181);
+  // source — Pichereau 241 (contre 240 cités, audit lots 1 et 2 inclus).
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 241);
 });
 
 test('videosAffichees : filtrage par source actif, union et repli', () => {

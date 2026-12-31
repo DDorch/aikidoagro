@@ -7719,6 +7719,1206 @@
     "paul-muller"
    ],
    "mediaApprouvee": false
+  },
+  {
+   "id": "248",
+   "slug": "tachi-waza-ushiro-eri-dori-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-eri-dori",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=LNnMlLFfgaI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "249",
+   "slug": "tachi-waza-ushiro-ryo-kata-dori-shihoo-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-ryo-kata-dori",
+   "techniqueId": "shihoo-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=J4XdtF1rCpg",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "250",
+   "slug": "tachi-waza-ushiro-ryo-kata-dori-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-ryo-kata-dori",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=qEHvH_B7azQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "251",
+   "slug": "tachi-waza-ushiro-ryo-kata-dori-aiki-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-ryo-kata-dori",
+   "techniqueId": "aiki-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=kzIE0gJdPiU",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "252",
+   "slug": "tachi-waza-ushiro-ryote-dori-ushiro-kiri-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-ryote-dori",
+   "techniqueId": "ushiro-kiri-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=4W4gv7FA8R4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "253",
+   "slug": "tachi-waza-ushiro-ryote-dori-uchi-kaiten-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-ryote-dori",
+   "techniqueId": "uchi-kaiten-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=GUEnIZ_b1Uk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "254",
+   "slug": "tachi-waza-ushiro-ryo-hiji-dori-shihoo-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-ryo-hiji-dori",
+   "techniqueId": "shihoo-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=0oZ4bWIrjA0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "255",
+   "slug": "tachi-waza-ushiro-ryo-hiji-dori-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-ryo-hiji-dori",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IOS2lCYihqY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "256",
+   "slug": "tachi-waza-ushiro-katate-dori-kubi-shime-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ushiro-katate-dori-kubi-shime",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=UUzWQGbWAn0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "257",
+   "slug": "tachi-waza-mae-ryo-kata-dori-nikyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "mae-ryo-kata-dori",
+   "techniqueId": "nikyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=w3DMvEgLx9A",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "258",
+   "slug": "tachi-waza-jodan-tsuki-yonkyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "jodan-tsuki",
+   "techniqueId": "yonkyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=gYgHsv3jCQM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "259",
+   "slug": "tachi-waza-jodan-tsuki-ude-kime-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "jodan-tsuki",
+   "techniqueId": "ude-kime-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=p8E4xBekOSQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "260",
+   "slug": "tachi-waza-jodan-tsuki-tenshi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "jodan-tsuki",
+   "techniqueId": "tenshi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=OcoAhlxbbsE",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "261",
+   "slug": "tachi-waza-jodan-tsuki-sumi-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "jodan-tsuki",
+   "techniqueId": "sumi-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ueAnfSdQbLs",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "262",
+   "slug": "tachi-waza-jodan-tsuki-sokumen-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "jodan-tsuki",
+   "techniqueId": "sokumen-irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=wYRRPPJjoA8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "263",
+   "slug": "tachi-waza-jodan-tsuki-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "jodan-tsuki",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=98pu3ZqPOmg",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "264",
+   "slug": "tachi-waza-chudan-tsuki-yonkyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "chudan-tsuki",
+   "techniqueId": "yonkyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=RERG4qHP5x8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "265",
+   "slug": "tachi-waza-chudan-tsuki-ushiro-kiri-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "chudan-tsuki",
+   "techniqueId": "ushiro-kiri-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=z9sjt0duCA4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "266",
+   "slug": "tachi-waza-chudan-tsuki-tenshi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "chudan-tsuki",
+   "techniqueId": "tenshi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=85QjylNzyns",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "267",
+   "slug": "tachi-waza-chudan-tsuki-sumi-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "chudan-tsuki",
+   "techniqueId": "sumi-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=UIJ8LbGa3YI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "268",
+   "slug": "tachi-waza-chudan-tsuki-sokumen-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "chudan-tsuki",
+   "techniqueId": "sokumen-irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=EyJokWCzyAc",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "269",
+   "slug": "tachi-waza-chudan-tsuki-koshi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "chudan-tsuki",
+   "techniqueId": "koshi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=cbeuCeU9WI4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "270",
+   "slug": "tachi-waza-chudan-tsuki-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "chudan-tsuki",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=AhdjO06_93o",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "271",
+   "slug": "hanmi-handachi-waza-yokomen-uchi-shihoo-nage",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "shihoo-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_kCjIeXcPdg",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "272",
+   "slug": "hanmi-handachi-waza-yokomen-uchi-kote-gaeshi",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "kote-gaeshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=LHJqr8xUZfo",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "273",
+   "slug": "hanmi-handachi-waza-yokomen-uchi-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=h7-cYkBahu8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "274",
+   "slug": "hanmi-handachi-waza-ushiro-ryo-kata-dori-shihoo-nage",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "ushiro-ryo-kata-dori",
+   "techniqueId": "shihoo-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=I69RxMN0G6s",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "275",
+   "slug": "hanmi-handachi-waza-ushiro-ryo-kata-dori-nikyo",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "ushiro-ryo-kata-dori",
+   "techniqueId": "nikyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=P_cY-zn_AuY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "276",
+   "slug": "hanmi-handachi-waza-ushiro-ryo-kata-dori-kote-gaeshi",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "ushiro-ryo-kata-dori",
+   "techniqueId": "kote-gaeshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=SwO3RoQG4Oc",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "277",
+   "slug": "hanmi-handachi-waza-ushiro-ryo-kata-dori-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "ushiro-ryo-kata-dori",
+   "techniqueId": "irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=dFfszs_UYLk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "278",
+   "slug": "hanmi-handachi-waza-shomen-uchi-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "shomen-uchi",
+   "techniqueId": "irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_tfD4mmaqJ8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "279",
+   "slug": "hanmi-handachi-waza-ryote-dori-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "hanmi-handachi-waza",
+   "attaqueId": "ryote-dori",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_QaAz5tdAxw",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "280",
+   "slug": "tachi-waza-kata-dori-men-uchi-yonkyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "kata-dori-men-uchi",
+   "techniqueId": "yonkyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=xyJo1dBKlwY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "281",
+   "slug": "tachi-waza-kata-dori-men-uchi-uchi-kaiten-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "kata-dori-men-uchi",
+   "techniqueId": "uchi-kaiten-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=boJTHMNJM18",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "282",
+   "slug": "tachi-waza-kata-dori-men-uchi-tenshi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "kata-dori-men-uchi",
+   "techniqueId": "tenshi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=baYNQFTvhww",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "283",
+   "slug": "suwari-waza-kata-dori-yonkyo",
+   "nature": "combinaison",
+   "situationId": "suwari-waza",
+   "attaqueId": "kata-dori",
+   "techniqueId": "yonkyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=fkNW2VQ1-oY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "284",
+   "slug": "tachi-waza-katate-ryote-dori-yonkyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-ryote-dori",
+   "techniqueId": "yonkyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=m3A-YWnl3A4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "285",
+   "slug": "tachi-waza-katate-ryote-dori-ushiro-kiri-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-ryote-dori",
+   "techniqueId": "ushiro-kiri-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=jZsUT02PjR8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "286",
+   "slug": "tachi-waza-katate-ryote-dori-uchi-kaiten-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-ryote-dori",
+   "techniqueId": "uchi-kaiten-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=hex3MZPT1Bg",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "287",
+   "slug": "tachi-waza-katate-ryote-dori-koshi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-ryote-dori",
+   "techniqueId": "koshi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=THAjuIbpkcI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "288",
+   "slug": "tachi-waza-ai-hanmi-katate-dori-sumi-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ai-hanmi-katate-dori",
+   "techniqueId": "sumi-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=sKdx2D9G5m0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "289",
+   "slug": "tachi-waza-yokomen-uchi-uchi-kaiten-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "uchi-kaiten-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=s4aBaYdC71E",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "290",
+   "slug": "tachi-waza-yokomen-uchi-sumi-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "sumi-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=nGJ1wtCU8fk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "291",
+   "slug": "tachi-waza-yokomen-uchi-sokumen-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "sokumen-irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=FJn64ZWWPog",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "292",
+   "slug": "tachi-waza-yokomen-uchi-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "yokomen-uchi",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=LhWuYF16CIk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "293",
+   "slug": "tachi-waza-ryote-dori-yonkyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ryote-dori",
+   "techniqueId": "yonkyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=SFxb6PlATMI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "294",
+   "slug": "tachi-waza-shomen-uchi-tenshi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "shomen-uchi",
+   "techniqueId": "tenshi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Vygdetb6CjQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "295",
+   "slug": "tachi-waza-shomen-uchi-sokumen-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "shomen-uchi",
+   "techniqueId": "sokumen-irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=fb0iF7RPXx8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "296",
+   "slug": "tachi-waza-shomen-uchi-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "shomen-uchi",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=PL2EOtLgqe0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "297",
+   "slug": "tachi-waza-katate-ryote-dori-sankyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-ryote-dori",
+   "techniqueId": "sankyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=6ET3YYQOBF0",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "298",
+   "slug": "tachi-waza-kata-dori-shihoo-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "kata-dori",
+   "techniqueId": "shihoo-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=GLPvbM3FV-w",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "299",
+   "slug": "tachi-waza-ai-hanmi-katate-dori-sokumen-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ai-hanmi-katate-dori",
+   "techniqueId": "sokumen-irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=YFNg5-qxmP8",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "300",
+   "slug": "tachi-waza-ryote-dori-sokumen-irimi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ryote-dori",
+   "techniqueId": "sokumen-irimi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=07zRTZABVXY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "301",
+   "slug": "tachi-waza-ryote-dori-sankyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ryote-dori",
+   "techniqueId": "sankyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=jSCep3k6fKM",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "302",
+   "slug": "tachi-waza-ryote-dori-nikyo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ryote-dori",
+   "techniqueId": "nikyo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Iscwemzf96M",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "303",
+   "slug": "tachi-waza-kata-dori-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "kata-dori",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=_qwNAt2A4SQ",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "304",
+   "slug": "tachi-waza-katate-dori-gyaku-hanmi-kokyu-hoo",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "katate-dori-gyaku-hanmi",
+   "techniqueId": "kokyu-hoo",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=-M9vNi0q0Rk",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "305",
+   "slug": "tachi-waza-ai-hanmi-katate-dori-uchi-kaiten-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ai-hanmi-katate-dori",
+   "techniqueId": "uchi-kaiten-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=lAO-hJW6EsI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "306",
+   "slug": "tachi-waza-ai-hanmi-katate-dori-tenshi-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ai-hanmi-katate-dori",
+   "techniqueId": "tenshi-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=7mj4ZFKzKHg",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "307",
+   "slug": "tachi-waza-ai-hanmi-katate-dori-kokyu-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ai-hanmi-katate-dori",
+   "techniqueId": "kokyu-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=RPryQjo1sCI",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
   }
  ]
 }
