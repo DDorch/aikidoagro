@@ -251,3 +251,37 @@ test('index A–Z : groupes de lettres triés, entrées triées sur la forme nor
   // Les entrées sont les objets termes d'origine (l'index ne les déforme pas).
   assert.equal(groupes[0].entrees[0], termes.find((t) => t.id === '1er-kyu'));
 });
+
+// --- données réelles : garde-fou du build ---
+
+import { readFileSync } from 'node:fs';
+
+const lireJson = (chemin) => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf8'));
+
+test('données réelles : la fusion des liens ne casse rien (garde-fou rejouable)', () => {
+  const glossaire = lireJson('../data/glossaire.json');
+  const referentiel = lireJson('../data/referentiel.json');
+  const manuels = lireJson('../data/glossaire-liens-manuels.json');
+
+  // Ne lève pas : tous les liens (automatiques + manuels) résolvent une
+  // entité existante des trois familles liées.
+  const { liens } = fusionnerLiens({
+    termes: glossaire.termes,
+    referentiel,
+    liensManuels: manuels.liens,
+  });
+
+  const ids = new Set(glossaire.termes.map((t) => t.id));
+  assert.ok(Object.keys(liens).length > 0, 'au moins un lien dur attendu');
+  for (const [termeId, liste] of Object.entries(liens)) {
+    assert.ok(ids.has(termeId), `terme inconnu : ${termeId}`);
+    for (const l of liste) {
+      assert.match(l.url, /^\/(techniques|attaques|situations)\/[^/]+\/$/);
+      assert.ok(['dur', 'voir-aussi'].includes(l.type));
+      const cible = referentiel[l.famille].find((e) => e.id === l.id);
+      assert.ok(cible, `cible absente du référentiel : ${l.url}`);
+    }
+  }
+  // Les 244 termes de l'inventaire sont tous présents dans le glossaire.
+  assert.ok(glossaire.termes.length >= 244);
+});

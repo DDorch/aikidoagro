@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "description": "Liens « voir aussi » du glossaire public, validés humainement par le mainteneur (étape 5 de docs/glossaire/specification-page-glossaire.md : les 28 correspondances plausibles de la branche research/glossaire-liens). Fusionnés AU BUILD avec les liens automatiques (correspondances exactes terme ↔ entité du référentiel, calculés par scripts/glossaire-liens.mjs / src/lib/glossaire-liens.js). La règle « les liens ne vivent pas dans data/glossaire.json » tient : ce fichier est la seule exception, séparée.",
+    "structure": {
+      "liens": [
+        {
+          "terme_id": "obligatoire — id du terme dans data/glossaire.json (sinon : erreur « terme inconnu », le build échoue)",
+          "url": "obligatoire — cible du lien, uniquement /techniques/<slug>/, /attaques/<slug>/ ou /situations/<slug>/ avec slug existant dans data/referentiel.json (jamais /progressions/, jamais un mouvement ; cible inexistante : erreur « lien cassé », le build échoue)",
+          "label": "obligatoire — texte du lien affiché (non vide, sinon : erreur « label manquant », le build échoue)"
+        }
+      ]
+    },
+    "regles": [
+      "Cibles uniquement /techniques/<slug>/, /attaques/<slug>/, /situations/<slug>/ — JAMAIS /progressions/.",
+      "Aucun lien terme → mouvement primaire.",
+      "Le build échoue sur un lien cassé (cible inexistante), interdit ou malformé.",
+      "Un lien manuel visant la même page qu'un lien automatique est dédupliqué : le lien dur prime.",
+      "Chaque ligne doit avoir été validée humainement par le mainteneur (spec, « Liens croisés »)."
+    ],
+    "relecture": "Pour relire les correspondances plausibles candidates (terme, page suggérée, motif) : git show origin/research/glossaire-liens:data-candidat/correspondances-glossaire.json puis git show origin/research/glossaire-liens:data-candidat/correspondances-glossaire-note.md"
+  },
+  "liens": []
+}
