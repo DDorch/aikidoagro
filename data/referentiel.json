@@ -3,6 +3,9 @@
   {
    "id": "ikkyo",
    "nom": "Ikkyo",
+   "alias": [
+    "Ikyo"
+   ],
    "legacyIds": [
     "4"
    ]
@@ -269,6 +272,9 @@
   {
    "id": "ushiro-ryo-hiji-dori",
    "nom": "Ushiro Ryo hiji dori",
+   "alias": [
+    "Ushiro ryohiji dori"
+   ],
    "legacyIds": [
     "38"
    ],
@@ -334,6 +340,9 @@
   {
    "id": "suwari-waza",
    "nom": "Suwari waza",
+   "alias": [
+    "Seiza"
+   ],
    "legacyIds": [
     "40"
    ],
