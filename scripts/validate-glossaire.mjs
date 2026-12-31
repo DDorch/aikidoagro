@@ -210,7 +210,8 @@ constaterEcart(absents.length === 0, 'termes de l\'inventaire absents du glossai
 // 2bis. Fidélité des définitions : chaque terme migré porte une définition
 // STRICTEMENT identique au `definition_fr` de l'inventaire, SAUF les
 // exceptions ci-dessous — seules modifications volontaires des étapes 2-3 de
-// la spec. Toute nouvelle dérive échoue la validation ; une exception qui ne
+// la spec et du polish français/typographique (relecture des 244 définitions).
+// Toute nouvelle dérive échoue la validation ; une exception qui ne
 // correspond plus à aucune dérive est signalée (liste périmée).
 const EXCEPTIONS_FIDELITE = new Map([
   ['seiza', 'étape 2 (issue #44) : nuance « suwari waza, pieds non armés » ajoutée à la définition'],
@@ -222,6 +223,16 @@ const EXCEPTIONS_FIDELITE = new Map([
   ['dan', 'étape 3 (issue #51 §5) : pas d\'échelle maximale canonique ; « 1 à 10 » signalé comme variante AFA'],
   ['shodan', 'étape 3 (issue #51 §4) : délai canonique FFAAA « 12 mois après le 1er kyu » ajouté'],
   ['nidan', 'étape 3 (issue #51 §4) : délai canonique FFAAA « 2 ans » ajouté ; les formulations FFH/guide actuel restent en divergences'],
+  // Polish du français et de la typographie (relecture intégrale des 244
+  // définitions) — aucune modification de sens, uniquement des défauts
+  // objectifs corrigés.
+  ['men-uchi', 'polish français : « Fappe » → « Frappe »'],
+  ['bushi', 'polish français : « protiger » → « protéger »'],
+  ['tokonoma', 'polish français : « flowers » → « fleurs » (mot anglais intrus)'],
+  ['kohai', 'polish français : « deserving » → « digne » (mot anglais intrus)'],
+  ['koho-tento-undo', 'polish français : accord « positions assises »'],
+  ['aikido', 'polish typographique : « p.1 » → « p. 1 » (convention du fichier)'],
+  ['tenkan', 'polish typographique : « p.15 » → « p. 15 » (convention du fichier)'],
 ]);
 
 // Table terme/variante normalisée → entrées du glossaire (même forme que le

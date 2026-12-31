@@ -222,7 +222,7 @@
       "categories": [
         "attaques"
       ],
-      "definition": "Fappe à la tête (men = tête) ; dans les combinaisons : frappe accompagnant une saisie.",
+      "definition": "Frappe à la tête (men = tête) ; dans les combinaisons : frappe accompagnant une saisie.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -389,7 +389,7 @@
       "categories": [
         "concepts"
       ],
-      "definition": "Littéralement « voie de l'union des énergies vitales » / « way of harmonising with the spirit of the universe » ; écriture japonaise présente dans les PDF (calligraphie) : 合氣道 (student manual AAA, p.1) et 合気道 (USAF, p.1).",
+      "definition": "Littéralement « voie de l'union des énergies vitales » / « way of harmonising with the spirit of the universe » ; écriture japonaise présente dans les PDF (calligraphie) : 合氣道 (student manual AAA, p. 1) et 合気道 (USAF, p. 1).",
       "ecriture_japonaise": {
         "texte": "合氣道",
         "origine": "corpus",
@@ -744,7 +744,7 @@
         "grades",
         "armes"
       ],
-      "definition": "Pantalon large traditionnel japonais ; en aïkido, hakama porté par les pratiquants à partir d’un certain grade.",
+      "definition": "Pantalon large traditionnel japonais ; en aïkido, hakama porté par les pratiquants à partir d'un certain grade.",
       "ecriture_japonaise": null,
       "divergences": [
         {
@@ -964,11 +964,11 @@
       "divergences": [
         {
           "source": "AIS",
-          "texte": "côté droit d’assises"
+          "texte": "côté droit d'assises"
         },
         {
           "source": "FFAAA",
-          "texte": "« mur d’honneur » (confondu avec kamiza/joseki du mur)"
+          "texte": "« mur d'honneur » (confondu avec kamiza/joseki du mur)"
         }
       ],
       "sources": [
@@ -1004,7 +1004,7 @@
       "divergences": [
         {
           "source": "AIS p. 11",
-          "texte": "kamiza (siège divin, sens shinto) vs shomen (la face/le devant) : les sources les utilisent l’un pour l’autre (« the kamiza may also be called the shomen »)"
+          "texte": "kamiza (siège divin, sens shinto) vs shomen (la face/le devant) : les sources les utilisent l'un pour l'autre (« the kamiza may also be called the shomen »)"
         }
       ],
       "sources": [
@@ -1781,7 +1781,7 @@
       "categories": [
         "concepts"
       ],
-      "definition": "Coin d'honneur du dojo (niche avec calligraphie/flowers) vers lequel on salue en entrant et en sortant ; équivalent fonctionnel du kamiza/shomen dans l'étiquette PRH.",
+      "definition": "Coin d'honneur du dojo (niche avec calligraphie/fleurs) vers lequel on salue en entrant et en sortant ; équivalent fonctionnel du kamiza/shomen dans l'étiquette PRH.",
       "ecriture_japonaise": null,
       "divergences": [
         {
@@ -2019,7 +2019,7 @@
       "categories": [
         "grades"
       ],
-      "definition": "Degré de ceinture noire, de grade en grade ; pas d’échelle maximale canonique dans le corpus.",
+      "definition": "Degré de ceinture noire, de grade en grade ; pas d'échelle maximale canonique dans le corpus.",
       "ecriture_japonaise": null,
       "divergences": [
         {
@@ -2128,7 +2128,7 @@
         },
         {
           "source": "AFA p. 34",
-          "texte": "12 mois être 1er kyu + 4-5 ans de pratique"
+          "texte": "12 mois après être 1er kyu + 4-5 ans de pratique"
         }
       ],
       "sources": [
@@ -2746,7 +2746,7 @@
       "categories": [
         "deplacements"
       ],
-      "definition": "Rotation / pivot : déplacement en pivotant autour du pied avant, le corps tourne à 180° ; pour le Memento : « to convert, divert » — sortir de la ligne d'attaque, le centre traverse l'espace. Écriture japonaise présente dans le PDF : 転換 (Memento, p.15).",
+      "definition": "Rotation / pivot : déplacement en pivotant autour du pied avant, le corps tourne à 180° ; pour le Memento : « to convert, divert » — sortir de la ligne d'attaque, le centre traverse l'espace. Écriture japonaise présente dans le PDF : 転換 (Memento, p. 15).",
       "ecriture_japonaise": {
         "texte": "転換",
         "origine": "corpus",
@@ -2756,7 +2756,7 @@
       "divergences": [
         {
           "source": "AIS p. 16",
-          "texte": "tenkan/irimi désignent les variations de projection, omote/ura celles d’immobilisation"
+          "texte": "tenkan/irimi désignent les variations de projection, omote/ura celles d'immobilisation"
         },
         {
           "source": "autres sources du corpus",
@@ -2936,7 +2936,7 @@
       "categories": [
         "roles"
       ],
-      "definition": "Guerrier, membre de la classe militaire (samouraï) ; samurai : étymologiquement « celui qui a le devoir de servir/protiger la société ».",
+      "definition": "Guerrier, membre de la classe militaire (samouraï) ; samurai : étymologiquement « celui qui a le devoir de servir/protéger la société ».",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -2999,7 +2999,7 @@
       "categories": [
         "roles"
       ],
-      "definition": "Élève plus jeune, celui qui a commencé après vous ; deserving de votre aide.",
+      "definition": "Élève plus jeune, celui qui a commencé après vous ; digne de votre aide.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -3370,7 +3370,7 @@
       "divergences": [
         {
           "source": "KYU2011, USAF",
-          "texte": "distinguent katate dori (poignet) de katatedori ; l’OCR du texte Hombu lit « Kakatedori shihonage » (variante orthographique)"
+          "texte": "distinguent katate dori (poignet) de katatedori ; l'OCR du texte Hombu lit « Kakatedori shihonage » (variante orthographique)"
         }
       ],
       "sources": [
@@ -3433,7 +3433,7 @@
       "divergences": [
         {
           "source": "PRH p. 20",
-          "texte": "définit « katate ryote dori » comme « saisie de l’avant-bras à deux mains »"
+          "texte": "définit « katate ryote dori » comme « saisie de l'avant-bras à deux mains »"
         }
       ],
       "sources": [
@@ -4879,7 +4879,7 @@
       "categories": [
         "ukemi"
       ],
-      "definition": "Exercice de roulements en avant et en arrière depuis les positions assise, à genoux et debout.",
+      "definition": "Exercice de roulements en avant et en arrière depuis les positions assises, à genoux et debout.",
       "ecriture_japonaise": null,
       "divergences": [],
       "sources": [
@@ -4902,7 +4902,7 @@
       "divergences": [
         {
           "source": "corpus",
-          "texte": "classé « ukemi » par proximité (exercice de réception/résistance en seiza), mais c’est avant tout un exercice de ki/rythme — voir « kokyu »"
+          "texte": "classé « ukemi » par proximité (exercice de réception/résistance en seiza), mais c'est avant tout un exercice de ki/rythme — voir « kokyu »"
         }
       ],
       "sources": [
