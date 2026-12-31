@@ -63,9 +63,7 @@ const tousMouvements = data.mouvements;
     <ul id="liste" class="space-y-1">
       {tousMouvements.map((m) => (
         <li class="liste-item" data-texte={(titreMouvement(m) + ' ' + (m.legacyTitle ?? '')).toLowerCase()}>
-          <a href={base + routeMouvement(m).replace(/^\//, '')} class="underline hover:text-roi">
-            {titreMouvement(m)}
-          </a>
+          <a href={base + routeMouvement(m).replace(/^\//, '')} class="underline hover:text-roi">{titreMouvement(m)}</a>
         </li>
       ))}
     </ul>

@@ -14,10 +14,8 @@ const { mouvements, messageVide = 'Aucun mouvement pour le moment.' } = Astro.pr
   : <ul class="space-y-2">
       {mouvements.map((m) => (
         <li>
-          <a href={import.meta.env.BASE_URL + routeMouvement(m).replace(/^\//, '')} class="underline hover:text-roi">
-            {titreMouvement(m)}
-          </a>
-          {m.videos.length === 0 && <span class="text-sm text-encre-doux"> (sans vidéo)</span>}
+          <a href={import.meta.env.BASE_URL + routeMouvement(m).replace(/^\//, '')} class="underline hover:text-roi">{titreMouvement(m)}</a>
+          {m.videos.length === 0 && <span class="text-sm text-encre-doux">(sans vidéo)</span>}
         </li>
       ))}
     </ul>}
