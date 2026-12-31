@@ -159,10 +159,21 @@ export function analyserUrlLien(url) {
 // + manuels (data/glossaire-liens-manuels.json, « voir aussi », validés
 // humainement). Dédoublonnage par URL : le lien dur prime sur le « voir
 // aussi » qui viserait la même page.
+//
+// Règle dure : le build ÉCHOUE sur un lien cassé — toute URL qui ne résout
+// pas une entité existante des familles liées, toute cible interdite
+// (/progressions/, mouvements, URL malformée), tout terme_id inconnu ou
+// label manquant lève une erreur listant l'ensemble des problèmes.
 // Renvoie { liens: { [terme_id]: [{ url, label, famille, id, via, type }] } }.
 export function fusionnerLiens({ termes, referentiel, liensManuels = [] }) {
   const automatiques = calculerLiensAutomatiques(termes, referentiel);
   const idsTermes = new Set(termes.map((t) => t.id));
+  const existants = new Set(); // « famille/id » présent dans le référentiel
+  for (const famille of FAMILLES_LIEES) {
+    for (const e of referentiel[famille] ?? []) existants.add(`${famille}/${e.id}`);
+  }
+
+  const erreurs = [];
   const liens = {};
   const vus = {}; // terme_id -> Set(url)
 
@@ -174,19 +185,49 @@ export function fusionnerLiens({ termes, referentiel, liensManuels = [] }) {
   };
 
   for (const [termeId, liste] of Object.entries(automatiques)) {
-    for (const l of liste) ajouter(termeId, { ...l, type: 'dur' });
+    for (const l of liste) {
+      if (!existants.has(`${l.famille}/${l.id}`)) {
+        erreurs.push(`lien cassé (automatique) : « ${l.url} » (terme « ${termeId} ») — cible absente du référentiel`);
+        continue;
+      }
+      ajouter(termeId, { ...l, type: 'dur' });
+    }
   }
+
   for (const manuel of liensManuels) {
-    const analyse = analyserUrlLien(manuel.url);
-    if (!analyse || !idsTermes.has(manuel.terme_id)) continue; // validé plus bas
-    ajouter(manuel.terme_id, {
-      url: manuel.url,
+    const termeId = manuel.terme_id;
+    const url = String(manuel.url ?? '');
+    if (!idsTermes.has(termeId)) {
+      erreurs.push(`terme inconnu : « ${termeId} » (data/glossaire-liens-manuels.json) — id absent de data/glossaire.json`);
+      continue;
+    }
+    if (!String(manuel.label ?? '').trim()) {
+      erreurs.push(`label manquant pour le lien « ${url} » du terme « ${termeId} »`);
+      continue;
+    }
+    const analyse = analyserUrlLien(url);
+    if (!analyse) {
+      erreurs.push(`lien interdit ou malformé : « ${url} » (terme « ${termeId} ») — seules les cibles /techniques/<slug>/, /attaques/<slug>/, /situations/<slug>/ sont permises ; jamais /progressions/ ni mouvement`);
+      continue;
+    }
+    if (!existants.has(`${analyse.famille}/${analyse.id}`)) {
+      erreurs.push(`lien cassé : « ${url} » (terme « ${termeId} ») — cible absente du référentiel`);
+      continue;
+    }
+    ajouter(termeId, {
+      url,
       label: manuel.label,
       famille: analyse.famille,
       id: analyse.id,
       via: 'lien manuel (validé humainement)',
       type: 'voir-aussi',
     });
+  }
+
+  if (erreurs.length > 0) {
+    throw new Error(
+      `Liens du glossaire invalides (${erreurs.length}) :\n- ${erreurs.join('\n- ')}`,
+    );
   }
   return { liens };
 }
