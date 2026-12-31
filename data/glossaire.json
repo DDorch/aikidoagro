@@ -460,9 +460,7 @@
     {
       "id": "ashi",
       "terme": "ashi",
-      "variantes": [
-        "ashi"
-      ],
+      "variantes": [],
       "categories": [
         "corps"
       ],
@@ -655,9 +653,7 @@
     {
       "id": "funakogi-undo",
       "terme": "funakogi undo",
-      "variantes": [
-        "funakogi undo"
-      ],
+      "variantes": [],
       "categories": [
         "exercices"
       ],
@@ -816,9 +812,7 @@
     {
       "id": "hiji",
       "terme": "hiji",
-      "variantes": [
-        "hiji"
-      ],
+      "variantes": [],
       "categories": [
         "corps"
       ],
@@ -835,9 +829,7 @@
     {
       "id": "hiza",
       "terme": "hiza",
-      "variantes": [
-        "hiza"
-      ],
+      "variantes": [],
       "categories": [
         "corps"
       ],
@@ -872,9 +864,7 @@
     {
       "id": "iaido",
       "terme": "iaido",
-      "variantes": [
-        "iaido"
-      ],
+      "variantes": [],
       "categories": [
         "concepts"
       ],
@@ -890,9 +880,7 @@
     {
       "id": "iaito",
       "terme": "iaito",
-      "variantes": [
-        "iaito"
-      ],
+      "variantes": [],
       "categories": [
         "armes"
       ],
@@ -924,7 +912,6 @@
       "id": "jiyu-waza",
       "terme": "jiyu waza",
       "variantes": [
-        "jiyu waza",
         "jyu waza",
         "ju waza",
         "jiywaza"
@@ -949,9 +936,7 @@
     {
       "id": "jo",
       "terme": "jo",
-      "variantes": [
-        "jo"
-      ],
+      "variantes": [],
       "categories": [
         "armes"
       ],
@@ -994,9 +979,7 @@
     {
       "id": "kakari-geiko",
       "terme": "kakari geiko",
-      "variantes": [
-        "kakari geiko"
-      ],
+      "variantes": [],
       "categories": [
         "exercices"
       ],
@@ -1107,9 +1090,7 @@
     {
       "id": "ki",
       "terme": "ki",
-      "variantes": [
-        "ki"
-      ],
+      "variantes": [],
       "categories": [
         "concepts"
       ],
@@ -1129,9 +1110,7 @@
     {
       "id": "ki-no-nagare",
       "terme": "ki no nagare",
-      "variantes": [
-        "ki no nagare"
-      ],
+      "variantes": [],
       "categories": [
         "concepts"
       ],
@@ -1199,9 +1178,7 @@
     {
       "id": "kubi",
       "terme": "kubi",
-      "variantes": [
-        "kubi"
-      ],
+      "variantes": [],
       "categories": [
         "corps"
       ],
@@ -1307,8 +1284,6 @@
       "terme": "migi / hidari",
       "variantes": [
         "migi",
-        "hidari",
-        "migi",
         "hidari"
       ],
       "categories": [
@@ -1345,9 +1320,7 @@
     {
       "id": "mune",
       "terme": "mune",
-      "variantes": [
-        "mune"
-      ],
+      "variantes": [],
       "categories": [
         "corps"
       ],
@@ -1749,9 +1722,7 @@
     {
       "id": "tegatana",
       "terme": "tegatana",
-      "variantes": [
-        "tegatana"
-      ],
+      "variantes": [],
       "categories": [
         "corps"
       ],
@@ -1773,8 +1744,7 @@
       "id": "tekubi-kosa-undo",
       "terme": "tekubi kosa undo",
       "variantes": [
-        "tekubi johko kosa undo",
-        "Tekubi Johko Kosa Undo"
+        "tekubi johko kosa undo"
       ],
       "categories": [
         "exercices"
@@ -1826,9 +1796,7 @@
     {
       "id": "ude",
       "terme": "ude",
-      "variantes": [
-        "ude"
-      ],
+      "variantes": [],
       "categories": [
         "corps"
       ],
@@ -1864,9 +1832,7 @@
     {
       "id": "undo",
       "terme": "undo",
-      "variantes": [
-        "undo"
-      ],
+      "variantes": [],
       "categories": [
         "exercices"
       ],
@@ -2259,9 +2225,7 @@
     {
       "id": "ayumi-ashi",
       "terme": "ayumi ashi",
-      "variantes": [
-        "ayumi ashI"
-      ],
+      "variantes": [],
       "categories": [
         "deplacements"
       ],
@@ -2276,9 +2240,7 @@
     {
       "id": "banzai-no-kamae",
       "terme": "banzai no kamae",
-      "variantes": [
-        "banzai no kamae"
-      ],
+      "variantes": [],
       "categories": [
         "positions"
       ],
@@ -2727,7 +2689,6 @@
       "id": "tachi-waza",
       "terme": "tachi waza",
       "variantes": [
-        "tachiwaza",
         "tachiwaza"
       ],
       "categories": [
@@ -3049,9 +3010,7 @@
     {
       "id": "o-sensei",
       "terme": "o-sensei",
-      "variantes": [
-        "O Sensei"
-      ],
+      "variantes": [],
       "categories": [
         "roles"
       ],
@@ -3915,8 +3874,7 @@
       "id": "aiki-otoshi",
       "terme": "aiki otoshi",
       "variantes": [
-        "aikidoshi",
-        "aiki otoshi"
+        "aikidoshi"
       ],
       "categories": [
         "techniques"
@@ -3953,9 +3911,7 @@
     {
       "id": "buki-waza",
       "terme": "buki waza",
-      "variantes": [
-        "buki-waza"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -3990,9 +3946,7 @@
     {
       "id": "ganseki-otoshi",
       "terme": "ganseki otoshi",
-      "variantes": [
-        "ganseki otoshi"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -4007,7 +3961,6 @@
       "id": "gokyo",
       "terme": "gokyo",
       "variantes": [
-        "gokyo",
         "5e enseignement"
       ],
       "categories": [
@@ -4035,9 +3988,7 @@
     {
       "id": "henka-waza",
       "terme": "henka waza",
-      "variantes": [
-        "henka-waza"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -4159,7 +4110,6 @@
       "id": "juji-garami",
       "terme": "juji garami",
       "variantes": [
-        "juji-garami",
         "juji garami nage"
       ],
       "categories": [
@@ -4199,9 +4149,7 @@
     {
       "id": "kaeshi-waza",
       "terme": "kaeshi waza",
-      "variantes": [
-        "kaeshi-waza"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -4278,8 +4226,6 @@
       "id": "kokyu-ho",
       "terme": "kokyu ho",
       "variantes": [
-        "kokyuho",
-        "kokyu-ho",
         "kokyuho"
       ],
       "categories": [
@@ -4308,7 +4254,6 @@
       "terme": "kokyu nage",
       "variantes": [
         "kokyunage",
-        "kokyu-nage",
         "projection par le souffle"
       ],
       "categories": [
@@ -4373,7 +4318,6 @@
       "terme": "kote gaeshi",
       "variantes": [
         "kotegaeshi",
-        "kote-gaeshi",
         "torsion du poignet"
       ],
       "categories": [
@@ -4448,9 +4392,7 @@
     {
       "id": "nage-waza",
       "terme": "nage waza",
-      "variantes": [
-        "nage-waza"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -4509,8 +4451,7 @@
       "id": "osae-waza",
       "terme": "osae waza",
       "variantes": [
-        "katame waza",
-        "osae-waza"
+        "katame waza"
       ],
       "categories": [
         "techniques"
@@ -4589,7 +4530,6 @@
       "id": "sankyo",
       "terme": "sankyo",
       "variantes": [
-        "sankyo",
         "3e enseignement"
       ],
       "categories": [
@@ -4672,9 +4612,7 @@
     {
       "id": "soto-kaiten-nage",
       "terme": "soto kaiten nage",
-      "variantes": [
-        "soto kaiten nage"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -4795,7 +4733,6 @@
       "id": "uchi-kaiten-nage",
       "terme": "uchi kaiten nage",
       "variantes": [
-        "uchi kaiten nage",
         "kaiten nage uchi"
       ],
       "categories": [
@@ -4830,9 +4767,7 @@
     {
       "id": "ude-garami",
       "terme": "ude garami",
-      "variantes": [
-        "ude garami"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -4850,8 +4785,7 @@
       "id": "ude-kime-nage",
       "terme": "ude kime nage",
       "variantes": [
-        "udekime nage",
-        "ude kime nage"
+        "udekime nage"
       ],
       "categories": [
         "techniques"
@@ -4871,9 +4805,7 @@
     {
       "id": "ushiro-kiri-otoshi",
       "terme": "ushiro kiri otoshi",
-      "variantes": [
-        "ushiro kiri otoshi"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
@@ -4890,9 +4822,7 @@
     {
       "id": "waza",
       "terme": "waza",
-      "variantes": [
-        "waza"
-      ],
+      "variantes": [],
       "categories": [
         "techniques"
       ],
