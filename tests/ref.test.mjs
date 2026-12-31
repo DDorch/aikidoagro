@@ -4,7 +4,7 @@
 // jamais été commité ; sa structure d'assertions (rendu des variantes, exemple
 // Kote gaeshi, OU/ET, flux de session) est reprise ici au niveau des helpers
 // purs, avec les chiffres recalculés sur le référentiel « source par vidéo »
-// (196 cibles, 6 exclus — les 149/8 du prototype datent d'avant).
+// (197 cibles, 5 exclus — les 149/8 du prototype datent d'avant).
 //
 // Exécution : `npm test` (node --test, aucune dépendance ajoutée).
 // Les assertions d'interface (panneaux, puces, session) arrivent avec #37–#39.
@@ -48,16 +48,16 @@ const mouvementsDe = (cleFamille, idEntite) => {
   return [];
 };
 
-test('référentiel courant : 202 mouvements, 196 avec vidéo, 21 sources', () => {
+test('référentiel courant : 202 mouvements, 197 avec vidéo, 21 sources', () => {
   assert.equal(data.mouvements.length, 202);
-  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 196);
+  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 197);
   assert.equal(data.sources.length, 21);
 });
 
-test('tout=1 : 196 cibles, 6 sans vidéo exclus', () => {
+test('tout=1 : 197 cibles, 5 sans vidéo exclus', () => {
   const { cibles, exclus } = selectionRevision(data, { tout: true });
-  assert.equal(cibles.length, 196);
-  assert.equal(exclus, 6);
+  assert.equal(cibles.length, 197);
+  assert.equal(exclus, 5);
   assert.ok(cibles.every((m) => m.videos.length > 0));
 });
 
