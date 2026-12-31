@@ -87,7 +87,7 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
                 <a
                   href={item.href}
                   class:list={[
-                    'px-3 py-2 rounded-md hover:bg-papier',
+                    'px-2 py-2 rounded-md hover:bg-papier',
                     estActif(item.href) ? 'text-roi font-semibold underline underline-offset-4' : '',
                   ]}
                   aria-current={estActif(item.href) ? 'page' : undefined}
@@ -97,16 +97,17 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
               </li>
             ))}
             <li>
-              <a href={base + 'recherche/'} class="px-3 py-2 rounded-md hover:bg-papier" aria-current={chemin === base + 'recherche/' ? 'page' : undefined}>
+              <a href={base + 'recherche/'} class="px-2 py-2 rounded-md hover:bg-papier" aria-current={chemin === base + 'recherche/' ? 'page' : undefined}>
                 Recherche
               </a>
             </li>
           </ul>
         </nav>
 
-        {/* Lien GitHub + sélecteur de thème : bandeau dès sm,
-            dans le menu déroulant en dessous (décision mainteneur, issue #55). */}
-        <div class="hidden sm:flex items-center gap-2">
+        {/* Lien GitHub + sélecteur de thème : bandeau dès lg,
+            dans le menu déroulant en dessous (décision mainteneur, issue #55 ;
+            dès sm le groupe causait un saut de ligne). */}
+        <div class="hidden lg:flex items-center gap-2">
           <a
             href={urlDepot}
             class="lien-github"
@@ -121,7 +122,7 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
           <SelecteurTheme affichage="menu" />
         </div>
 
-        <details class="sm:hidden relative">
+        <details class="lg:hidden relative">
           <summary class="cursor-pointer list-none px-3 py-2 border border-bordure rounded-md select-none">Menu</summary>
           <nav aria-label="Navigation principale" class="absolute right-0 z-10 mt-1 bg-surface border border-bordure rounded-md shadow-lg min-w-48">
             <ul class="py-1">
@@ -183,6 +184,21 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
           });
         });
         sync();
+
+        /* Les listes déroulantes du bandeau se replient au choix ou au clic extérieur. */
+        var deroulantes = document.querySelectorAll('header details');
+        deroulantes.forEach(function (d) {
+          d.addEventListener('change', function (e) {
+            if (d.classList.contains('liste-theme') && e.target.matches('input[type="radio"]')) {
+              d.removeAttribute('open');
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          deroulantes.forEach(function (d) {
+            if (d.hasAttribute('open') && !d.contains(e.target)) d.removeAttribute('open');
+          });
+        });
       })();
     </script>
 
