@@ -15,7 +15,10 @@
  *      avec statut « a_valider » ou « verifiee » et URL de source obligatoire
  *      (la page n'affiche que les verifiee) ; le corpus reste limité aux
  *      écritures attestées dans le corpus (aikido, tenkan) — « aucune écriture
- *      inventée ».
+ *      inventée » ;
+ *   6. garde-fou français (polish du glossaire) : les mots fautifs corrigés
+ *      lors de la relecture (protiger, fappe, mots anglais intrus) ne doivent
+ *      pas réapparaître dans les définitions, divergences et variantes.
  *
  * Le script échoue (code 1) si le moindre écart est relevé. Il ne dépend pas
  * du build du site.
@@ -414,6 +417,33 @@ for (const nom of ['aikido', 'tenkan']) {
       `« ${nom} » : écriture du corpus attendue (origine corpus, statut verifiee)`);
     constaterEcart(typeof t.ecriture_japonaise?.source === 'string' && t.ecriture_japonaise.source.length > 0,
       `« ${nom} » : écriture du corpus sans source`);
+  }
+}
+
+// --- 6. Garde-fou français (polish du glossaire) -------------------------------
+
+// Garde-fou issu d'une relecture humaine intégrale des 244 définitions, des
+// textes de divergences et des variantes (polish du glossaire) : les mots
+// fautifs corrigés ne doivent pas réapparaître. Liste volontairement courte —
+// ce sont des glissements objectifs (orthographe, mots anglais intrus dans une
+// phrase française), pas un dictionnaire ; les autres défauts éventuels
+// relèvent de la relecture humaine, documentée dans le rapport de polish.
+const MOTS_FAUTIFS = [
+  ['protiger', 'protéger'],
+  ['fappe', 'frappe'],
+  ['deserving', 'digne — mot anglais intrus dans une phrase française'],
+  ['flowers', 'fleurs — mot anglais intrus dans une phrase française'],
+];
+for (const t of termes) {
+  const corps = [
+    t.definition,
+    ...(t.divergences ?? []).flatMap((dv) => [dv.source, dv.texte]),
+    ...(t.variantes ?? []),
+  ].join('\n');
+  const corpsMin = corps.toLowerCase();
+  for (const [mot, correction] of MOTS_FAUTIFS) {
+    constaterEcart(!corpsMin.includes(mot),
+      `« ${t.terme} » : « ${mot} » — défaut de français corrigé en « ${correction} », à ne pas réintroduire`);
   }
 }
 
