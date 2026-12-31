@@ -28,6 +28,7 @@ import {
   sourcesRevisionnables,
   videosAffichees,
 } from '../src/lib/selection.js';
+import { markdownVersTexte } from '../src/lib/markdown.js';
 
 const data = JSON.parse(
   readFileSync(new URL('../data/referentiel.json', import.meta.url), 'utf8'),
@@ -322,4 +323,16 @@ test('videosAffichees : filtrage par source actif, union et repli', () => {
   // Aucune vidéo ne provient des sources actives : repli, toutes les vidéos
   // (jamais de carte vide).
   assert.equal(videosAffichees(carte, ['howcast']).length, 3);
+});
+
+test('markdownVersTexte : liens réduits à leur texte, sauts de ligne aplatis', () => {
+  assert.equal(
+    markdownVersTexte(
+      'Liste issue du [programme du 3e Kyu](https://aikido-paul-muller.com/mouvements-pour-le-3eme-kyu/), ' +
+        "publiée sur [le site](https://ex/).\n\nLe club doit sa section à [Paul Muller](https://ex2/).",
+    ),
+    'Liste issue du programme du 3e Kyu, publiée sur le site. Le club doit sa section à Paul Muller.',
+  );
+  assert.equal(markdownVersTexte(''), '');
+  assert.equal(markdownVersTexte(undefined), '');
 });

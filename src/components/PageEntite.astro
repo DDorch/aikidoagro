@@ -4,6 +4,7 @@ import Breadcrumb from './Breadcrumb.astro';
 import Description from './Description.astro';
 import ListeMouvements from './ListeMouvements.astro';
 import { familles, data, entite, mouvementsDe, listeRevisionnable, sourceRevisionnable, lienRevision } from '../lib/ref';
+import { markdownVersTexte } from '../lib/markdown';
 
 interface Props {
   cleFamille: string;
@@ -39,7 +40,7 @@ const lienRevisionPage = boutonRevision
   : null;
 ---
 
-<Base titre={titrePage} description={(entite.description ?? entite.nom + ' — ' + famille.titre.toLowerCase() + ' du référentiel d\'aïkido de l\'Aïkido Agro.').slice(0, 200)} pageType={cleFamille.replace(/s$/, '')}>
+<Base titre={titrePage} description={markdownVersTexte(entite.description ?? entite.nom + ' — ' + famille.titre.toLowerCase() + ' du référentiel d\'aïkido de l\'Aïkido Agro.').slice(0, 200)} pageType={cleFamille.replace(/s$/, '')}>
   <Breadcrumb items={[
     { label: 'Accueil', href: base },
     { label: 'Techniques', href: base + 'techniques/' },
