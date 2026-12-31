@@ -294,7 +294,7 @@ const decouperSource = (source) => {
           <>{` — `}<a href={entree.url} class="underline hover:text-roi" rel="noopener" target="_blank">version en ligne</a></>
         ) : (
           <>{` — `}<span class="text-encre-doux">non publié en ligne</span></>
-        )}{entree.note && <span class="text-encre-doux">{`. ${entree.note}`}</span>}
+        )}{entree.note && (<>{' '}<span class="text-encre-doux">{`. ${entree.note}`}</span></>)}
         </li>
       ))}
     </ol>
