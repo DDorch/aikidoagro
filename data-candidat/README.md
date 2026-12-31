@@ -1,0 +1,1 @@
+Snapshot figé de `data-candidat/inventaire-glossaire.json` (extrait de `origin/research/glossaire-inventaire`, issue #49) : lu par `scripts/validate-glossaire.mjs` pour valider la migration du glossaire sans dépendre de la branche research ; ne pas éditer — re-extraire si besoin.
