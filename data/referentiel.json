@@ -1269,13 +1269,20 @@
    "situationId": "tachi-waza",
    "attaqueId": "shomen-uchi",
    "techniqueId": "uchi-kaiten-nage",
-   "videos": [],
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=tIvmcUfdhYY",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
    "progressions": [
     "ffaaa-2eme-kyu",
     "strasbourg-universite-club-4eme-kyu"
    ],
    "sources": [
-    "paul-muller"
+    "paul-muller",
+    "francois-pichereau"
    ],
    "legacyIds": [
     "37"

@@ -4,7 +4,7 @@
 // jamais été commité ; sa structure d'assertions (rendu des variantes, exemple
 // Kote gaeshi, OU/ET, flux de session) est reprise ici au niveau des helpers
 // purs, avec les chiffres recalculés sur le référentiel « source par vidéo »
-// (195 cibles, 7 exclus — les 149/8 du prototype datent d'avant).
+// (196 cibles, 6 exclus — les 149/8 du prototype datent d'avant).
 //
 // Exécution : `npm test` (node --test, aucune dépendance ajoutée).
 // Les assertions d'interface (panneaux, puces, session) arrivent avec #37–#39.
@@ -48,16 +48,16 @@ const mouvementsDe = (cleFamille, idEntite) => {
   return [];
 };
 
-test('référentiel courant : 202 mouvements, 195 avec vidéo, 21 sources', () => {
+test('référentiel courant : 202 mouvements, 196 avec vidéo, 21 sources', () => {
   assert.equal(data.mouvements.length, 202);
-  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 195);
+  assert.equal(data.mouvements.filter((m) => m.videos.length > 0).length, 196);
   assert.equal(data.sources.length, 21);
 });
 
-test('tout=1 : 195 cibles, 7 sans vidéo exclus', () => {
+test('tout=1 : 196 cibles, 6 sans vidéo exclus', () => {
   const { cibles, exclus } = selectionRevision(data, { tout: true });
-  assert.equal(cibles.length, 195);
-  assert.equal(exclus, 7);
+  assert.equal(cibles.length, 196);
+  assert.equal(exclus, 6);
   assert.ok(cibles.every((m) => m.videos.length > 0));
 });
 
@@ -124,10 +124,10 @@ test('sémantique vidéo stricte : le champ `sources` citant ne joue aucun rôle
   assert.equal(citesTissier.length, 42);
   assert.equal(mouvementsAvecVideoDeSource(data, 'christian-tissier').length, 0);
   assert.equal(sourceRevisionnable(data, 'christian-tissier'), false);
-  // François Pichereau : 76 cités, 77 retenus en vidéo stricte — la sélection
+  // François Pichereau : 77 cités, 78 retenus en vidéo stricte — la sélection
   // diffère d'un cheveu de la liste citée (spécification, arbitrage 6).
-  assert.equal(mouvementsDe('sources', 'francois-pichereau').length, 76);
-  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 77);
+  assert.equal(mouvementsDe('sources', 'francois-pichereau').length, 77);
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 78);
 });
 
 test('OU intra-dimension, ET inter-dimension', () => {
@@ -304,8 +304,8 @@ test('panneau Sources : 20 entrées (celles portant au moins une vidéo)', () =>
   assert.equal(selectionnables.length, 20);
   assert.ok(!selectionnables.some((s) => s.id === 'christian-tissier'));
   // Effectif en vidéo stricte : mouvements portant au moins une vidéo de la
-  // source — Pichereau 77 (contre 76 cités).
-  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 77);
+  // source — Pichereau 78 (contre 77 cités).
+  assert.equal(mouvementsAvecVideoDeSource(data, 'francois-pichereau').length, 78);
 });
 
 test('videosAffichees : filtrage par source actif, union et repli', () => {

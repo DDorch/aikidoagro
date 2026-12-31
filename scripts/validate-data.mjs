@@ -161,9 +161,11 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
   ids.add(v.url.match(/[?&]v=([\w-]{11})/)[1]);
 }
 // Le mv 36 perd sa vidéo 6Xib9Igafyc (retirée de YouTube, HTTP 404) → 353, 311, 350.
-verifier(enregistrements === 353, 'enregistrements vidéo : attendu 353, trouvé ' + enregistrements);
-verifier(ids.size === 311, 'identifiants YouTube : attendu 311, trouvé ' + ids.size);
-verifier(urls.size === 350, 'URL vidéo distinctes : attendu 350, trouvé ' + urls.size);
+// Vidéo dédiée de François Pichereau (tIvmcUfdhYY) ajoutée au mv 37 (Tachi waza,
+// Shomen uchi, Uchi kaiten nage) → 354, 312, 351.
+verifier(enregistrements === 354, 'enregistrements vidéo : attendu 354, trouvé ' + enregistrements);
+verifier(ids.size === 312, 'identifiants YouTube : attendu 312, trouvé ' + ids.size);
+verifier(urls.size === 351, 'URL vidéo distinctes : attendu 351, trouvé ' + urls.size);
 // D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
 // 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
 // Paul Muller « techniques par attaques » : 46 vidéos dédiées ajoutées ; le mv 51
@@ -175,7 +177,8 @@ verifier(urls.size === 350, 'URL vidéo distinctes : attendu 350, trouvé ' + ur
 // mv 154 (c'est du ryote dori) ; 3 vidéos « uchi kaiten sankyo » sont déplacées
 // des mv 37, 121 et 90 vers les nouveaux mouvements uchi kaiten sankyo — le mv 37,
 // qui ne portait que celle-là, devient sans vidéo → 7 et 2.
-verifier(compte((m) => m.videos.length === 0) === 7, 'mouvements sans vidéo : attendu 7, trouvé ' + compte((m) => m.videos.length === 0));
+// Vidéo dédiée de François Pichereau (tIvmcUfdhYY) ajoutée au mv 37 → 6 sans vidéo.
+verifier(compte((m) => m.videos.length === 0) === 6, 'mouvements sans vidéo : attendu 6, trouvé ' + compte((m) => m.videos.length === 0));
 verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 2, 'mouvements à vidéo générale seule : attendu 2, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
 // Les mouvements n'ont plus de champ description ; les consignes de repérage
 // vivent sur les vidéos (mv 41, 44, 56 et 57 — le mv 36 a perdu sa vidéo
