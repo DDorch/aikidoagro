@@ -11,9 +11,14 @@ const tousMouvements = data.mouvements;
   <Breadcrumb items={[{ label: 'Accueil', href: base }, { label: 'Techniques' }]} />
 
   <h1 class="text-3xl font-bold mb-4">Techniques</h1>
-  <p class="mb-8 text-encre-doux">
+  <p class="mb-3 text-encre-doux">
     Référentiel des techniques d'aïkido du club : chaque mouvement relie une situation de travail,
     une attaque et une technique, avec les vidéos de référence et les sources.
+  </p>
+  <p class="mb-8 text-encre-doux">
+    Le vocabulaire de l'aïkido employé dans le référentiel — attaques, saisies, ukemi, grades… —
+    est défini dans le
+    <a href={base + 'glossaire/'} class="underline hover:text-roi">glossaire</a>.
   </p>
 
   <section class="mb-10" aria-labelledby="annuaire">

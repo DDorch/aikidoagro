@@ -6,7 +6,8 @@
   "description": "Site statique Aïkido Agro : référentiel des techniques d'aïkido et révision vidéo",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/glossaire-liens.mjs && astro build",
+    "liens:glossaire": "node scripts/glossaire-liens.mjs",
     "preview": "astro preview",
     "postbuild": "pagefind --site dist",
     "validate": "node scripts/validate-data.mjs",
