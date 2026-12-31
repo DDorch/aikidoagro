@@ -295,48 +295,80 @@ const contient = (texte, motifs, libelle) => {
     verifier(def.includes(motif), `${libelle} : mention attendue « ${motif} »`);
   }
 };
+
+// Concaténation normalisée des divergences (source + texte) : les contrôles
+// « à signaler » la lisent au lieu de la recomposer hunk par hunk.
+const texteDivergences = (t) => normaliser(t.divergences.map((d) => d.source + ' ' + d.texte).join(' '));
+
 if (ceintures.length === 1) {
   const c = ceintures[0];
-  const tout = normaliser(c.definition + ' ' + c.divergences.map((d) => d.texte + ' ' + d.source).join(' '));
-  for (const motif of ['jaune', 'orange', 'verte', 'bleue', 'marron', '5e kyu', '1er kyu']) {
-    verifier(tout.includes(motif), `ceintures des kyu : table canonique — mention attendue « ${motif} »`);
-  }
+  const tout = normaliser(c.definition) + ' ' + texteDivergences(c);
+  contient(tout, ['jaune', 'orange', 'verte', 'bleue', 'marron', '5e kyu', '1er kyu'],
+    'ceintures des kyu (table canonique FFAAA/AFA)');
   verifier(tout.includes('aaa') && tout.includes('jyushinkan') && tout.includes('blanc'),
     'ceintures des kyu : divergence AAA/Jyushinkan (6e jaune, 7e blanc à bande) à signaler');
 }
+
+// Contrôles canoniques par grade (issue #51) — une table de vérifications
+// plutôt que des blocs recopiés d'hunk en hunk. definitionDoitContenir /
+// definitionDoitExclure portent sur la définition canonique ;
+// divergencesDoiventContenir porte sur texteDivergences. La présence des
+// entrées est déjà contrôlée par la boucle GRADES ci-dessus.
+const CONTROLES_GRADES = [
+  { terme: '1er kyu', definitionDoitContenir: ['marron'] },
+  { terme: '7e kyu', definitionDoitContenir: ['aaa', 'ki-rei-shinkan'] },
+  {
+    terme: 'shodan',
+    libelle: 'shodan (délai canonique FFAAA)',
+    definitionDoitContenir: ['12 mois'],
+    divergencesDoiventContenir: ['asu', 'afa'],
+    messageDivergences: 'divergences ASU et AFA à signaler',
+  },
+  {
+    terme: 'nidan',
+    libelle: 'nidan (délai canonique FFAAA)',
+    definitionDoitContenir: ['2 ans'],
+    // Le canonique FFAAA s'arrête à « 2 ans » (issue #51 §4) : les
+    // formulations FFH « 2 ans après 1er dan » et guide actuel « 2 ans
+    // session à session » sont des nuances, signalées en divergences — pas
+    // absorbées par la définition canonique.
+    definitionDoitExclure: ['1er dan', 'session a session'],
+    divergencesDoiventContenir: ['asu'],
+    messageDivergences: 'divergence ASU (30 mois + ~400 h) à signaler',
+  },
+  {
+    terme: 'dan',
+    divergencesDoiventContenir: ['1 a 10', 'afa'],
+    messageDivergences: 'échelle « 1 à 10 » à signaler comme variante AFA',
+  },
+  {
+    terme: 'hakama',
+    divergencesDoiventContenir: ['6e kyu', 'asu'],
+    messageDivergences: '« obligatoire dès le 6e kyu » à signaler comme règle ASU (pas FFAAA)',
+  },
+];
 const gradeParNom = (nom) => (parTerme.get(normaliser(nom)) ?? [])[0];
-if (gradeParNom('1er kyu')) {
-  contient(gradeParNom('1er kyu').definition, ['marron'], '1er kyu');
-}
-if (gradeParNom('7e kyu')) {
-  contient(gradeParNom('7e kyu').definition, ['aaa', 'ki-rei-shinkan'], '7e kyu');
-}
-if (gradeParNom('shodan')) {
-  const s = gradeParNom('shodan');
-  contient(s.definition, ['12 mois'], 'shodan (délai canonique FFAAA)');
-  const div = normaliser(s.divergences.map((d) => d.source + ' ' + d.texte).join(' '));
-  verifier(div.includes('asu') && div.includes('afa'), 'shodan : divergences ASU et AFA à signaler');
-}
-if (gradeParNom('nidan')) {
-  const n = gradeParNom('nidan');
-  contient(n.definition, ['2 ans'], 'nidan (délai canonique FFAAA)');
-  // Le canonique FFAAA s'arrête à « 2 ans » (issue #51 §4) : les formulations
-  // FFH « 2 ans après 1er dan » et guide actuel « 2 ans session à session »
-  // sont des nuances, signalées en divergences — pas absorbées par la
-  // définition canonique.
-  const defNidan = normaliser(n.definition ?? '');
-  verifier(!defNidan.includes('1er dan') && !defNidan.includes('session a session'),
-    'nidan : la définition canonique ne doit pas reprendre les formulations FFH/guide (nuances en divergences)');
-  const div = normaliser(n.divergences.map((d) => d.source + ' ' + d.texte).join(' '));
-  verifier(div.includes('asu'), 'nidan : divergence ASU (30 mois + ~400 h) à signaler');
-}
-if (gradeParNom('dan')) {
-  const div = normaliser(gradeParNom('dan').divergences.map((d) => d.source + ' ' + d.texte).join(' '));
-  verifier(div.includes('1 a 10') && div.includes('afa'), 'dan : échelle « 1 à 10 » à signaler comme variante AFA');
-}
-if (hakama.length === 1) {
-  const div = normaliser(hakama[0].divergences.map((d) => d.source + ' ' + d.texte).join(' '));
-  verifier(div.includes('6e kyu') && div.includes('asu'), 'hakama : « obligatoire dès le 6e kyu » à signaler comme règle ASU (pas FFAAA)');
+for (const controle of CONTROLES_GRADES) {
+  const t = gradeParNom(controle.terme);
+  if (!t) continue; // présence déjà contrôlée par la boucle GRADES
+  const libelle = controle.libelle ?? controle.terme;
+  if (controle.definitionDoitContenir) {
+    contient(t.definition, controle.definitionDoitContenir, libelle);
+  }
+  if (controle.definitionDoitExclure) {
+    const def = normaliser(t.definition ?? '');
+    for (const motif of controle.definitionDoitExclure) {
+      verifier(!def.includes(motif),
+        `${libelle} : la définition canonique ne doit pas reprendre « ${motif} » (nuance à signaler en divergences)`);
+    }
+  }
+  if (controle.divergencesDoiventContenir) {
+    const div = texteDivergences(t);
+    for (const motif of controle.divergencesDoiventContenir) {
+      verifier(div.includes(motif),
+        `${libelle} : ${controle.messageDivergences ?? 'divergence à signaler'} — mention attendue « ${motif} »`);
+    }
+  }
 }
 
 // --- 5. Écritures du corpus (étape 1 : amorçage) ------------------------------
