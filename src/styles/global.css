@@ -1,20 +1,12 @@
 @import "tailwindcss";
 
-/* PROTOTYPE P2 — Lora et Cormorant (titres), variables 400–700, subset latin,
-   auto-hébergées. */
+/* Lora (titres), variable 400–700, subset latin, auto-hébergée (issue #57). */
 @font-face {
   font-family: 'Lora';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
   src: url('/aikidoagro/fonts/lora-latin-var.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Cormorant';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/aikidoagro/fonts/cormorant-latin-var.woff2') format('woff2');
 }
 
 /*
@@ -104,8 +96,8 @@
 /* Lora pour les titres ; le corps reste en sans (décision charting, #56). */
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-titres); }
 
-/* PROTOTYPE P2 — notes d'olive « sol » : bordures gauches de blocs, filet du
-   pied, filet sous les h2. Le rouge reste aux liens/actions, l'or aux badges. */
+/* Notes d'olive « sol » : bordures gauches de blocs, filet du pied, filet sous
+   les h2. Le rouge reste aux liens/actions, l'or aux badges (issue #57). */
 .border-l-2 { border-left-color: var(--color-olive); }
 .contenu-md blockquote { border-left-color: var(--color-olive); }
 footer { border-top-color: var(--color-olive); }
