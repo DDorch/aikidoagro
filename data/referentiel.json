@@ -181,6 +181,10 @@
   {
    "id": "ude-garami",
    "nom": "Ude garami"
+  },
+  {
+   "id": "aiki-nage",
+   "nom": "Aiki nage"
   }
  ],
  "attaques": [
@@ -9031,6 +9035,46 @@
    "videos": [
     {
      "url": "https://www.youtube.com/watch?v=7kTgS4g0BMc",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "313",
+   "slug": "tachi-waza-mae-ryo-kata-dori-aiki-nage",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "mae-ryo-kata-dori",
+   "techniqueId": "aiki-nage",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=CUC3t7SMR8w",
+     "generique": false,
+     "sourceId": "francois-pichereau"
+    }
+   ],
+   "progressions": [],
+   "sources": [
+    "francois-pichereau"
+   ],
+   "mediaApprouvee": false
+  },
+  {
+   "id": "314",
+   "slug": "tachi-waza-ai-hanmi-katate-dori-aiki-otoshi",
+   "nature": "combinaison",
+   "situationId": "tachi-waza",
+   "attaqueId": "ai-hanmi-katate-dori",
+   "techniqueId": "aiki-otoshi",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=5cL1lq_3HW0",
      "generique": false,
      "sourceId": "francois-pichereau"
     }

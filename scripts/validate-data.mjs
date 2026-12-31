@@ -146,12 +146,12 @@ verifier(m145?.nature === 'exercice', 'mouvement 145 (Shikko) : nature attendue 
 // --- 3. Critères d'acceptation (comptages) -----------------------------------
 
 const compte = (fn) => (donnees.mouvements ?? []).filter(fn).length;
-verifier(donnees.techniques.length === 26, 'techniques : attendu 26, trouvé ' + donnees.techniques.length);
+verifier(donnees.techniques.length === 27, 'techniques : attendu 27, trouvé ' + donnees.techniques.length);
 verifier(donnees.attaques.length === 21, 'attaques : attendu 21, trouvé ' + donnees.attaques.length);
 verifier(donnees.situations.length === 6, 'situations : attendu 6, trouvé ' + donnees.situations.length);
 verifier(donnees.progressions.length === 21, 'progressions : attendu 21, trouvé ' + donnees.progressions.length);
 verifier(donnees.sources.length === 21, 'sources : attendu 21, trouvé ' + donnees.sources.length);
-verifier(donnees.mouvements.length === 267, 'mouvements : attendu 267, trouvé ' + donnees.mouvements.length);
+verifier(donnees.mouvements.length === 269, 'mouvements : attendu 269, trouvé ' + donnees.mouvements.length);
 
 const enregistrements = donnees.mouvements.reduce((n, m) => n + m.videos.length, 0);
 const urls = new Set();
@@ -173,9 +173,12 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
 // Audit chaîne Pichereau, lot 3 : 3 techniques (kubi-nage, uki-otoshi,
 // ude-garami) et 2 attaques (ushiro-hage-ijime, sode-dori) créées, avec leurs
 // 5 mouvements (ids 308 à 312) → 525, 483, 522.
-verifier(enregistrements === 525, 'enregistrements vidéo : attendu 525, trouvé ' + enregistrements);
-verifier(ids.size === 483, 'identifiants YouTube : attendu 483, trouvé ' + ids.size);
-verifier(urls.size === 522, 'URL vidéo distinctes : attendu 522, trouvé ' + urls.size);
+// Lot 4 : technique aiki-nage (distincte d'Aiki otoshi, consigne du
+// mainteneur) et frappe confirmée pour « Aiki ototshi » → Aiki otoshi ;
+// mouvements 313 et 314 → 527, 485, 524.
+verifier(enregistrements === 527, 'enregistrements vidéo : attendu 527, trouvé ' + enregistrements);
+verifier(ids.size === 485, 'identifiants YouTube : attendu 485, trouvé ' + ids.size);
+verifier(urls.size === 524, 'URL vidéo distinctes : attendu 524, trouvé ' + urls.size);
 // D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
 // 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
 // Paul Muller « techniques par attaques » : 46 vidéos dédiées ajoutées ; le mv 51
