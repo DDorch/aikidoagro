@@ -171,6 +171,52 @@ const absents = inventaire.termes
 verifier(inventaire.termes.length === 244, `inventaire : attendu 244 termes, trouvé ${inventaire.termes.length}`);
 verifier(absents.length === 0, 'termes de l\'inventaire absents du glossaire : ' + absents.join(', '));
 
+// 2bis. Fidélité des définitions : chaque terme migré porte une définition
+// STRICTEMENT identique au `definition_fr` de l'inventaire, SAUF les
+// exceptions ci-dessous — seules modifications volontaires des étapes 2-3 de
+// la spec. Toute nouvelle dérive échoue la validation ; une exception qui ne
+// correspond plus à aucune dérive est signalée (liste périmée).
+const EXCEPTIONS_FIDELITE = new Map([
+  ['seiza', 'étape 2 (issue #44) : nuance « suwari waza, pieds non armés » ajoutée à la définition'],
+  ['hakama', 'étapes 1-2 : les deux entrées inventaire fusionnées ; la règle ASU « obligatoire dès le 6e kyu » passe en divergence (issue #51 §5)'],
+  ['kata', 'étape 2 (issue #44) : scindé en deux entrées (forme codifiée / épaule) ; la mention « épaule » vit dans kata-epaule'],
+  ['1er-kyu', 'étape 3 (issue #51 §3) : canonisation FFAAA/AFA — « ceinture marron conservée (règle FFAAA/AFA) »'],
+  ['7e-kyu', 'étape 3 (issue #51 §3) : ancrage au programme AAA/Ki-Rei-Shinkan signalé comme tel'],
+  ['ceintures-des-kyu-couleurs', 'étape 3 (issue #51 §3) : table canonique FFAAA/AFA jaune → orange → verte → bleue → marron'],
+  ['dan', 'étape 3 (issue #51 §5) : pas d\'échelle maximale canonique ; « 1 à 10 » signalé comme variante AFA'],
+  ['shodan', 'étape 3 (issue #51 §4) : délai canonique FFAAA « 12 mois après le 1er kyu » ajouté'],
+  ['nidan', 'étape 3 (issue #51 §4) : délai canonique FFAAA « 2 ans » ajouté ; les formulations FFH/guide actuel restent en divergences'],
+]);
+
+// Table terme/variante normalisée → entrées du glossaire (même forme que le
+// contrôle d'absence ci-dessus : terme en tête d'abord, variantes en repli).
+const parForme = new Map();
+for (const t of termes) {
+  for (const forme of [t.terme, ...(t.variantes ?? [])]) {
+    const cle = normaliser(forme ?? '');
+    if (!parForme.has(cle)) parForme.set(cle, []);
+    parForme.get(cle).push(t);
+  }
+}
+const derivees = new Set();
+const nonFideles = [];
+for (const it of inventaire.termes) {
+  const candidats = parForme.get(normaliser(it.terme)) ?? [];
+  const entree = candidats.find((t) => normaliser(t.terme) === normaliser(it.terme)) ?? candidats[0];
+  if (!entree) continue; // absence déjà signalée par le contrôle ci-dessus
+  if (entree.definition === it.definition_fr) continue;
+  derivees.add(entree.id);
+  if (!EXCEPTIONS_FIDELITE.has(entree.id)) {
+    nonFideles.push(`« ${it.terme} » (id ${entree.id})`);
+  }
+}
+verifier(nonFideles.length === 0,
+  'fidélité de migration : définitions différentes du definition_fr de l\'inventaire sans exception documentée : '
+  + nonFideles.join(', '));
+const exceptionsPerimees = [...EXCEPTIONS_FIDELITE.keys()].filter((id) => !derivees.has(id));
+verifier(exceptionsPerimees.length === 0,
+  'exceptions de fidélité périmées (aucune dérive réelle — mettre à jour le valideur) : ' + exceptionsPerimees.join(', '));
+
 // --- 3. Recatégorisations actées (issue #44) ---------------------------------
 
 const parTerme = new Map();
