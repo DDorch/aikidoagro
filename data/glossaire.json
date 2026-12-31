@@ -15,7 +15,12 @@
         "attaques"
       ],
       "definition": "Coup porté (théoriquement) à des points vitaux du corps humain ; atemi waza : techniques de frappe.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "当身",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%BD%93%E8%BA%AB",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -36,7 +41,12 @@
         "attaques"
       ],
       "definition": "Coup de poing de niveau moyen, à hauteur du buste/ventre/plexus.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "中段突き",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Fascicule-debutant-carnet-rouge AFA.pdf",
@@ -108,7 +118,12 @@
         "attaques"
       ],
       "definition": "Coup de poing de niveau haut, à hauteur du visage.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "上段突き",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Fascicule-debutant-carnet-rouge AFA.pdf",
@@ -129,7 +144,12 @@
         "attaques"
       ],
       "definition": "Attaque combinée : saisie de l'épaule (katator[i]) accompagnée d'une frappe (menuchi = frappe à la tête) ; au 1er kyu AAA : « Katatori Menuchi – 5 techniques ».",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "肩取り面打ち",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "!USAF.testing.4.twin.2010.pdf",
@@ -240,7 +260,12 @@
         "attaques"
       ],
       "definition": "Coupe verticale du tranchant de la main, de haut en bas, sur le sommet/front de la tête ; uchi = couper, shomen = de face, men = tête.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "正面打ち",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Fascicule-debutant-carnet-rouge AFA.pdf",
@@ -311,7 +336,12 @@
         "attaques"
       ],
       "definition": "Frappe diagonale/de biais du tranchant de la main vers la tempe, le côté de la tête ou le cou (yoko = côté, men = tête) ; ASU : « frappe ou coupe sur le côté de la tête ou du cou ».",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "横面打ち",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Fascicule-debutant-carnet-rouge AFA.pdf",
@@ -568,7 +598,12 @@
         "concepts"
       ],
       "definition": "« Lieu où l'on étudie la voie », salle de pratique des arts martiaux ; lieu de perfectionnement du caractère et non simple gymnase.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "道場",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E9%81%93%E5%A0%B4",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Fascicule-debutant-carnet-rouge AFA.pdf",
@@ -680,7 +715,12 @@
         "armes"
       ],
       "definition": "Tenue d'entraînement (veste + pantalon) ; le guide FFAAA note que « gi » (tenue) est « appelé à tort kimono/judogi » ; keikogi : veste/tenue de pratique ; judogi : tenue de judo ; uwagi : veste.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "稽古着",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "AFA",
@@ -1692,7 +1732,12 @@
         "concepts"
       ],
       "definition": "Nattes épaisses (originalement de paille de riz) recouvrant le sol ; le tapis d'entraînement des arts martiaux.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "畳",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E7%95%B3",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "aikido-student-manual_aikido association of America.pdf",
@@ -1711,7 +1756,12 @@
         "corps"
       ],
       "definition": "« Sabre-main » : tranchant de la main ; la manière dont le bras et les mains sont utilisés pour se déplacer et frapper.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "手刀",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "livret-jeunes-ffaaa.pdf",
@@ -2385,7 +2435,12 @@
         "deplacements"
       ],
       "definition": "Entrée : action d'entrer droit sur / à travers le centre de l'adversaire en esquivant, sans pensée de fuite ; pour le manuel FFAB : avancer, entrer, attaquer sans peur ; point essentiel de l'aïkido.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "入身",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -2421,7 +2476,12 @@
         "positions"
       ],
       "definition": "Garde, posture de readiness ; pour le manuel FFAB : « construction, garder-construire, préparer, attendre », détente et attention, contient les pouvoirs du ki.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "構え",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "asuhandbook.pdf",
@@ -2642,7 +2702,12 @@
         "positions"
       ],
       "definition": "Techniques exécutées à genoux, les deux partenaires à genoux (seiza) ; pour l'ASU : techniques débutant en seiza exécutées depuis les genoux.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "座技",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "!USAF.testing.4.twin.2010.pdf",
@@ -2669,7 +2734,12 @@
         "positions"
       ],
       "definition": "Techniques exécutées debout, les deux partenaires debout.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "立ち技",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -3058,7 +3128,12 @@
         "roles"
       ],
       "definition": "Celui qui exécute la technique, le défenseur ; appelé aussi nage (celui qui projette) ou shite.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "取り",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "GuidedudebutantFFAAA_historique.pdf",
@@ -3080,7 +3155,12 @@
         "roles"
       ],
       "definition": "Celui qui attaque puis reçoit la technique et chute ; le partenaire. Le manuel FFAB appelle « aïte » ce partenaire (« la main en face »).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "受け",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "FFAB (MAN p. 8)",
@@ -3183,7 +3263,12 @@
         "saisies"
       ],
       "definition": "Saisir, attraper ; saisie.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "取り",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -3278,7 +3363,12 @@
         "saisies"
       ],
       "definition": "Saisie de l'épaule (kata = épaule ; mais AAA : katatori = grasp the shoulder OR lapel) ; AFA : prise d'une manche à hauteur de l'épaule.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "肩取り",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "Memento, MAN",
@@ -3312,7 +3402,12 @@
         "saisies"
       ],
       "definition": "Saisie d'un poignet (katate = poignet / avant-bras) d'une seule main ; « one-handed wrist grab » (ASU) ; dans le manuel FFAB, katate = poignet.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "片手取り",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "KYU2011, USAF",
@@ -3370,7 +3465,12 @@
         "saisies"
       ],
       "definition": "Saisie d'un seul poignet par les deux mains de l'attaquant (prise d'un poignet à deux mains) ; ASU : katate dori ryote mochi.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "片手両手取り",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "PRH p. 20",
@@ -3434,7 +3534,12 @@
         "saisies"
       ],
       "definition": "Saisie du revers / de la poitrine du keikogi à une main (mune = poitrine) ; AFA : « saisie du revers à une main » ; PRH : « saisie du Keikogi au niveau de la poitrine ».",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "胸取り",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "AIS",
@@ -3486,7 +3591,12 @@
         "saisies"
       ],
       "definition": "Saisie des deux épaules ; ushiro ryokatotori : saisie des deux épaules par derrière ; USAF : « Both shoulders held from behind ».",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "両肩取り",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Fascicule-debutant-carnet-rouge AFA.pdf",
@@ -3530,7 +3640,12 @@
         "saisies"
       ],
       "definition": "Saisie des deux poignets / des deux mains d'une seule personne ; pour le PRH : « RYO indique que les deux côtés sont saisis à la fois ».",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "両手取り",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "AFA, MAN",
@@ -3779,7 +3894,12 @@
         "saisies"
       ],
       "definition": "Techniques sur attaques par derrière ; désigne aussi bien les saisies arrière que les techniques exécutées face à une attaque arrière ; MAN : « technique sur attaque arrière ».",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "後ろ技",
+        "origine": "web",
+        "source": "https://fr.wikipedia.org/wiki/Techniques_d%27a%C3%AFkido",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Fascicule-debutant-carnet-rouge AFA.pdf",
@@ -3894,7 +4014,12 @@
         "techniques"
       ],
       "definition": "« Cinquième enseignement » : technique particulière sur attaque au couteau, même principe que ikkyo ura mais contrôle du poignet différent (MAN) ; variante de ikkyo ura sur attaque couteau (PRH) ; « fifth teaching » (KYU2011).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "五教",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -3962,7 +4087,12 @@
         "techniques"
       ],
       "definition": "« Premier enseignement » : contrôle du coude en cercle (MAN) ; torsion simultanée du poignet et du coude pour faire chuter aïte à plat ventre, immobilisation bras au sol et épaule étendue vers la tête (PRH) ; « first teaching » avec pin (KYU2011).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "一教",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -4156,7 +4286,12 @@
         "techniques"
       ],
       "definition": "« Exercice de respiration / d'expansion de l'énergie interne » (HO = méthode, loi) (MAN) ; comprend kiai, ibuki, okinaga, misogi (KRS, AIS) ; exercice assis au poignet (Zagi kokyuho, texte Hombu).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "呼吸法",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%91%BC%E5%90%B8%E6%B3%95",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -4297,7 +4432,12 @@
         "techniques"
       ],
       "definition": "Projection ; ASU : « a throw. One who throws » (le nom comme le rôle).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "投げ",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "asuhandbook.pdf",
@@ -4315,7 +4455,12 @@
         "techniques"
       ],
       "definition": "Techniques de projection.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "投げ技",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E6%8A%95%E3%81%92%E6%8A%80",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "livret-jeunes-ffaaa.pdf",
@@ -4340,7 +4485,12 @@
         "techniques"
       ],
       "definition": "« Deuxième enseignement » : même mouvement que ikkyo avec sollicitation des articulations du poignet, du coude et de l'épaule (MAN) ; pliure du poignet en « bec de cane » (PRH).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "二教",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -4366,7 +4516,12 @@
         "techniques"
       ],
       "definition": "Techniques de contrôle / immobilisation sollicitant généralement les articulations ; PRH : « techniques se terminant par une immobilisation : katame waza ».",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "固め技",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%9B%BA%E6%8A%80",
+        "statut": "verifiee"
+      },
       "divergences": [
         {
           "source": "PRH p. 24, guide FFAAA",
@@ -4441,7 +4596,12 @@
         "techniques"
       ],
       "definition": "« Troisième enseignement » : ikkyo avec contrôle du tranchant de la main et mouvement de vrille (MAN) ; vrille du bras créant un déséquilibre avant (PRH) ; « third teaching » ; variations nage waza et katame waza requises (KYU2011).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "三教",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -4737,7 +4897,12 @@
         "techniques"
       ],
       "definition": "Technique.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "技",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Memento Julien - aikido-et-musubi-rhone-alpes.pdf",
@@ -4758,7 +4923,12 @@
         "techniques"
       ],
       "definition": "« Quatrième enseignement » : ikkyo avec pression de la première phalange de l'index sur la face interne de l'avant-bras, mouvement de sabre (MAN) ; levier des deux mains sur l'avant-bras avec appui sur des points sensibles (PRH).",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "四教",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%90%88%E6%B0%97%E9%81%93",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "Manuel du pratiquant web 2022.pdf",
@@ -4866,7 +5036,12 @@
         "ukemi"
       ],
       "definition": "Littéralement « recevoir le corps » : l'art de tomber et de recevoir la technique sans blessure (chutes, roulements, claques) ; premier et plus important pas du développement technique — l'aïkido « meurt » sans bon ukemi.",
-      "ecriture_japonaise": null,
+      "ecriture_japonaise": {
+        "texte": "受身",
+        "origine": "web",
+        "source": "https://ja.wikipedia.org/wiki/%E5%8F%97%E8%BA%AB",
+        "statut": "verifiee"
+      },
       "divergences": [],
       "sources": [
         "asuhandbook.pdf",
