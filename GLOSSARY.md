@@ -25,6 +25,16 @@ toute la descente.
 droitière signifie que la paume regarde vers l'intérieur, vers le centre du crâne
 de tori, le tranchant vers le bas.
 
+**Centre du tranchant** : milieu du bord ulnaire de la main, entre le poignet et la
+phalange distale de l'auriculaire, du côté ulnaire. C'est le point de la main que
+porte une coupe shomen : dans le référentiel, c'est lui qui doit atteindre le haut
+du front de tori (identifiant moteur : `tranchant_center`).
+
+**Haut du front** : partie supérieure du front, sur la sphère crânienne. Dans ce
+référentiel, la cible du centre du tranchant de uke pour la coupe shomen ; les textes
+anciens disaient « haut du crâne », le catalogue de kamae dit forehead — les deux
+désignent ici le même point (identifiant moteur : `forehead_top`).
+
 ## Atemi : les coups
 
 **Yokomen uchi** (横面打ち) : frappe de biais sur la tempe avec le tranchant de la
