@@ -14,7 +14,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { normaliser, jetons, calculerLiensAutomatiques } from '../src/lib/glossaire-liens.js';
+import {
+  normaliser,
+  jetons,
+  calculerLiensAutomatiques,
+  fusionnerLiens,
+} from '../src/lib/glossaire-liens.js';
 
 // Référentiel miniature : deux familles liées + un piège « progressions »
 // (une progression portant le MÊME nom qu'une technique — le lien dur ne
@@ -111,4 +116,49 @@ test('mot générique seul (waza, nage…) : aucun lien même si une entité por
   const liens = calculerLiensAutomatiques(termes, ref);
   assert.equal(liens['waza'], undefined);
   assert.equal(liens['atemi-waza'], undefined);
+});
+// --- fusionnerLiens : liens automatiques (durs) + manuels (« voir aussi ») ---
+
+const refFusion = {
+  techniques: [
+    { id: 'ikkyo', nom: 'Ikkyo', alias: [] },
+    { id: 'nikyo', nom: 'Nikyo', alias: [] },
+  ],
+  attaques: [],
+  situations: [],
+  progressions: [],
+};
+
+test('lien manuel mergé en « voir aussi » à côté du lien dur automatique', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const liensManuels = [{ terme_id: 'ikkyo', url: '/techniques/nikyo/', label: 'Nikyo' }];
+  const { liens } = fusionnerLiens({ termes, referentiel: refFusion, liensManuels });
+  assert.deepEqual(liens['ikkyo'], [
+    { url: '/techniques/ikkyo/', label: 'Ikkyo', famille: 'techniques', id: 'ikkyo', via: 'nom', type: 'dur' },
+    { url: '/techniques/nikyo/', label: 'Nikyo', famille: 'techniques', id: 'nikyo', via: 'lien manuel (validé humainement)', type: 'voir-aussi' },
+  ]);
+});
+
+test('lien manuel sur un terme sans lien automatique', () => {
+  const termes = [{ id: 'atemi', terme: 'atemi', variantes: [] }];
+  const liensManuels = [{ terme_id: 'atemi', url: '/attaques/shomen-uchi/', label: 'Shomen uchi' }];
+  const ref = {
+    techniques: [],
+    attaques: [{ id: 'shomen-uchi', nom: 'Shomen uchi', alias: [] }],
+    situations: [],
+    progressions: [],
+  };
+  const { liens } = fusionnerLiens({ termes, referentiel: ref, liensManuels });
+  assert.deepEqual(liens['atemi'], [
+    { url: '/attaques/shomen-uchi/', label: 'Shomen uchi', famille: 'attaques', id: 'shomen-uchi', via: 'lien manuel (validé humainement)', type: 'voir-aussi' },
+  ]);
+});
+
+test('lien manuel sur une URL déjà linkée automatiquement : le lien dur prime (dédoublonnage)', () => {
+  const termes = [{ id: 'ikkyo', terme: 'ikkyo', variantes: [] }];
+  const liensManuels = [{ terme_id: 'ikkyo', url: '/techniques/ikkyo/', label: 'Ikkyo (voir aussi)' }];
+  const { liens } = fusionnerLiens({ termes, referentiel: refFusion, liensManuels });
+  assert.equal(liens['ikkyo'].length, 1);
+  assert.equal(liens['ikkyo'][0].type, 'dur');
+  assert.equal(liens['ikkyo'][0].label, 'Ikkyo');
 });
