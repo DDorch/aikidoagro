@@ -1,0 +1,306 @@
+#!/usr/bin/env node
+/**
+ * Validation de data/glossaire.json — étapes 1 à 3 de la spec
+ * (docs/glossaire/specification-page-glossaire.md) :
+ *   1. migration fidèle de l'inventaire (branche research/glossaire-inventaire,
+ *      244 termes, aucun terme perdu) ;
+ *   2. modèle de données : id ascii unique, terme/definition non vides,
+ *      catégories dans l'enum, écritures japonaises seulement si justifiées ;
+ *   3. recatégorisations actées (issue #44) : scission autre, positions /
+ *      deplacements (8 attendus), scission de kata en deux entrées, nuance
+ *      seiza → suwari waza ;
+ *   4. les 11 termes de grades avec leur contenu canonique FFAAA (issue #51).
+ *
+ * Le script échoue (code 1) si le moindre écart est relevé. Il ne dépend pas
+ * du build du site. Les écritures japonaises issues du web (étape 4) sont
+ * hors périmètre ici : à ce stade, seules les écritures du corpus (aikido,
+ * tenkan) sont autorisées — « aucune écriture inventée ».
+ *
+ * Usage : node scripts/validate-glossaire.mjs
+ */
+
+import { readFileSync, existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const FICHIER = resolve(RACINE, 'data/glossaire.json');
+const INVENTAIRE_REF = 'origin/research/glossaire-inventaire:data-candidat/inventaire-glossaire.json';
+
+const erreurs = [];
+const verifier = (condition, message) => {
+  if (!condition) erreurs.push(message);
+};
+
+// --- 0. Chargement ----------------------------------------------------------
+
+if (!existsSync(FICHIER)) {
+  console.error('data/glossaire.json absent — migrer l\'inventaire d\'abord (étape 1 de la spec).');
+  process.exit(1);
+}
+let donnees;
+try {
+  donnees = JSON.parse(readFileSync(FICHIER, 'utf8'));
+} catch (e) {
+  console.error('data/glossaire.json : JSON invalide — ' + e.message);
+  process.exit(1);
+}
+let inventaire;
+try {
+  inventaire = JSON.parse(
+    execSync(`git show ${INVENTAIRE_REF}`, { cwd: RACINE, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }),
+  );
+} catch (e) {
+  console.error('Inventaire illisible (' + INVENTAIRE_REF + ') : ' + e.message);
+  process.exit(1);
+}
+
+const CATEGORIES = new Set([
+  'roles', 'attaques', 'ukemi', 'saisies', 'techniques', 'positions',
+  'deplacements', 'grades', 'armes', 'exercices', 'concepts', 'corps', 'autre',
+]);
+const ORIGINES = new Set(['corpus', 'web']);
+const STATUTS = new Set(['verifiee', 'a_valider']);
+const CLES_AUTORISEES = new Set([
+  'id', 'terme', 'variantes', 'categories', 'definition',
+  'ecriture_japonaise', 'divergences', 'sources',
+]);
+
+const normaliser = (s) => String(s)
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const meta = donnees.meta ?? {};
+verifier(meta.version === 1, 'meta.version : attendu 1, trouvé ' + JSON.stringify(meta.version));
+verifier(/^\d{4}-\d{2}-\d{2}$/.test(meta.maj ?? ''), 'meta.maj : format AAAA-MM-JJ attendu');
+verifier(typeof meta.corpus === 'string' && meta.corpus.length > 0, 'meta.corpus : chaîne non vide attendue');
+
+const termes = donnees.termes;
+verifier(Array.isArray(termes) && termes.length > 0, 'termes : tableau non vide attendu');
+if (!Array.isArray(termes) || termes.length === 0) {
+  console.error('Validation échouée — ' + erreurs.length + ' écart(s) :');
+  for (const e of erreurs) console.error('  - ' + e);
+  process.exit(1);
+}
+
+// --- 1. Modèle : chaque entrée ----------------------------------------------
+
+const ids = new Map();
+for (const t of termes) {
+  const libelle = t?.terme ?? '(sans terme)';
+  const cles = Object.keys(t ?? {});
+  for (const cle of cles) {
+    verifier(CLES_AUTORISEES.has(cle), `« ${libelle} » : clé hors modèle « ${cle} » (pas de champ lien dans cette étape)`);
+  }
+  for (const cle of ['id', 'terme', 'definition']) {
+    verifier(typeof t[cle] === 'string' && t[cle].trim().length > 0, `« ${libelle} » : champ « ${cle} » non vide attendu`);
+  }
+  // id : slug ascii, unique
+  if (typeof t.id === 'string') {
+    verifier(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id), `« ${libelle} » : id « ${t.id} » pas un slug ascii (a-z, 0-9, tirets)`);
+    verifier(!ids.has(t.id), `id dupliqué : ${t.id}`);
+    ids.set(t.id, t);
+  }
+  // variantes : tableau de chaînes non vides
+  verifier(Array.isArray(t.variantes), `« ${libelle} » : variantes doit être un tableau`);
+  for (const v of t.variantes ?? []) {
+    verifier(typeof v === 'string' && v.trim().length > 0, `« ${libelle} » : variante vide`);
+  }
+  // catégories : au moins une, toutes dans l'enum
+  verifier(Array.isArray(t.categories) && t.categories.length >= 1, `« ${libelle} » : au moins une catégorie attendue`);
+  for (const c of t.categories ?? []) {
+    verifier(CATEGORIES.has(c), `« ${libelle} » : catégorie hors enum « ${c} »`);
+  }
+  // sources : tableau de chaînes non vides
+  verifier(Array.isArray(t.sources) && t.sources.length >= 1, `« ${libelle} » : sources doit être un tableau non vide`);
+  for (const s of t.sources ?? []) {
+    verifier(typeof s === 'string' && s.trim().length > 0, `« ${libelle} » : source vide`);
+  }
+  // divergences : tableau d'objets {source, texte} non vides
+  verifier(Array.isArray(t.divergences), `« ${libelle} » : divergences doit être un tableau`);
+  for (const d of t.divergences ?? []) {
+    verifier(d && typeof d.source === 'string' && d.source.trim().length > 0
+      && typeof d.texte === 'string' && d.texte.trim().length > 0,
+    `« ${libelle} » : divergence sans source ni texte`);
+  }
+  // écriture japonaise : null ou {texte, origine, source, statut}
+  const ej = t.ecriture_japonaise;
+  if (ej !== null && ej !== undefined) {
+    verifier(typeof ej === 'object' && !Array.isArray(ej), `« ${libelle} » : ecriture_japonaise doit être un objet ou null`);
+    verifier(typeof ej?.texte === 'string' && ej.texte.trim().length > 0, `« ${libelle} » : écriture sans texte`);
+    verifier(ORIGINES.has(ej?.origine), `« ${libelle} » : origine « ${ej?.origine} » hors {corpus, web}`);
+    verifier(STATUTS.has(ej?.statut), `« ${libelle} » : statut « ${ej?.statut} » hors {verifiee, a_valider}`);
+    verifier(typeof ej?.source === 'string' && ej.source.trim().length > 0, `« ${libelle} » : écriture sans source`);
+    if (ej?.statut === 'verifiee') {
+      verifier(ej?.origine && ej?.source, `« ${libelle} » : statut verifiee exige origine + source`);
+    }
+    if (ej?.origine === 'web') {
+      verifier(/^https?:\/\//.test(ej?.source ?? ''), `« ${libelle} » : écriture web exige une URL de source`);
+    }
+    // Étapes 1-3 : seules les écritures du corpus sont posées (aikido, tenkan) —
+    // aucune écriture inventée avant l'étape 4 (validation web AFK).
+    verifier(ej?.origine === 'corpus', `« ${libelle} » : écriture d'origine « ${ej?.origine} » hors périmètre des étapes 1-3 (étape 4 pour le web)`);
+    verifier(['aikido', 'tenkan'].includes(normaliser(t.terme)),
+      `« ${libelle} » : écriture japonaise hors du corpus attesté (aikido 合氣道/合気道, tenkan 転換) — aucune écriture inventée`);
+  }
+}
+
+// --- 2. Migration fidèle : les 244 termes de l'inventaire --------------------
+
+const present = new Set();
+for (const t of termes) {
+  present.add(normaliser(t.terme ?? ''));
+  for (const v of t.variantes ?? []) present.add(normaliser(v));
+}
+const absents = inventaire.termes
+  .map((t) => t.terme)
+  .filter((terme) => !present.has(normaliser(terme)));
+verifier(inventaire.termes.length === 244, `inventaire : attendu 244 termes, trouvé ${inventaire.termes.length}`);
+verifier(absents.length === 0, 'termes de l\'inventaire absents du glossaire : ' + absents.join(', '));
+
+// --- 3. Recatégorisations actées (issue #44) ---------------------------------
+
+const parTerme = new Map();
+for (const t of termes) {
+  const cle = normaliser(t.terme);
+  if (!parTerme.has(cle)) parTerme.set(cle, []);
+  parTerme.get(cle).push(t);
+}
+
+// 3a. kata scindé en deux entrées distinctes (forme codifiée / épaule)
+const kata = parTerme.get('kata') ?? [];
+verifier(kata.length === 2, `kata : attendu 2 entrées (forme codifiée / épaule), trouvé ${kata.length}`);
+verifier(kata.some((t) => t.id === 'kata') && kata.some((t) => t.id === 'kata-epaule'),
+  'kata : ids attendus « kata » et « kata-epaule »');
+
+// 3b. positions / deplacements : 8 déplacements attendus (issue #44)
+const DEPLACEMENTS = [
+  'ayumi ashi', 'irimi', 'shikko', 'tai sabaki', 'tenkan',
+  'tsugi ashi', 'ubi ashi', 'henka',
+];
+const deplacements = termes.filter((t) => t.categories.includes('deplacements'));
+const deplacementsAttendus = deplacements.map((t) => normaliser(t.terme)).sort();
+verifier(
+  JSON.stringify(deplacementsAttendus) === JSON.stringify([...DEPLACEMENTS].sort()),
+  'deplacements : attendu ' + DEPLACEMENTS.join(', ') + ', trouvé ' + deplacementsAttendus.join(', '),
+);
+const positions = termes.filter((t) => t.categories.includes('positions'));
+verifier(positions.length === 27, `positions : attendu 27 termes, trouvé ${positions.length}`);
+
+// 3c. seiza accepté sous « suwari waza », nuance « pieds non armés »
+const seiza = (parTerme.get('seiza') ?? [])[0];
+verifier(Boolean(seiza), 'seiza : entrée absente');
+if (seiza) {
+  const def = normaliser(seiza.definition ?? '');
+  verifier(def.includes('suwari waza'), 'seiza : la définition doit viser « suwari waza »');
+  verifier(def.includes('pieds non arm'), 'seiza : la nuance « pieds non armés » doit être relevée dans la définition');
+}
+
+// 3d. scission de « autre » : échantillons contrôlés (issue #44)
+const ECHANTILLONS = {
+  armes: ['bo', 'bokken', 'gi', 'jo', 'katana', 'hakama'],
+  exercices: ['suburi', 'undo', 'aikitaiso', 'randori', 'tenkan undo'],
+  concepts: ['ki', 'musubi', 'zanshin', 'kiai', 'rei', 'ma-ai'],
+  corps: ['ashi', 'ude', 'hiji', 'kubi', 'mune', 'tegatana', 'hara'],
+  autre: ['yame', 'okinaga', 'kiri', 'awase', 'ibuki', 'migi / hidari'],
+};
+for (const [categorie, liste] of Object.entries(ECHANTILLONS)) {
+  for (const terme of liste) {
+    const entrees = parTerme.get(normaliser(terme)) ?? [];
+    verifier(
+      entrees.some((t) => t.categories.includes(categorie)),
+      `recatégorisation : « ${terme} » devrait porter la catégorie « ${categorie} »`,
+    );
+  }
+}
+// hakama : terme de grades ET équipement — fusion des deux entrées inventaire
+const hakama = parTerme.get('hakama') ?? [];
+verifier(hakama.length === 1, `hakama : les deux entrées inventaire doivent fusionner en une (trouvé ${hakama.length})`);
+if (hakama.length === 1) {
+  verifier(hakama[0].categories.includes('grades'), 'hakama : catégorie « grades » attendue (terme de grades, spec)');
+}
+
+// --- 4. Termes de grades (issue #51, canonique FFAAA) -------------------------
+
+const GRADES = ['kyu', '1er kyu', '7e kyu', 'dan', 'shodan', 'nidan', 'sandan', 'yondan', 'yudansha', 'hakama'];
+for (const grade of GRADES) {
+  const entrees = (parTerme.get(normaliser(grade)) ?? []).filter((t) => t.categories.includes('grades'));
+  verifier(entrees.length === 1, `grade « ${grade} » : attendu une entrée « grades », trouvé ${entrees.length}`);
+}
+const ceintures = termes.filter((t) => normaliser(t.terme).startsWith('ceintures des kyu') && t.categories.includes('grades'));
+verifier(ceintures.length === 1, 'grade « ceintures des kyu » : attendu une entrée « grades », trouvé ' + ceintures.length);
+
+const contient = (texte, motifs, libelle) => {
+  const def = normaliser(texte ?? '');
+  for (const motif of motifs) {
+    verifier(def.includes(motif), `${libelle} : mention attendue « ${motif} »`);
+  }
+};
+if (ceintures.length === 1) {
+  const c = ceintures[0];
+  const tout = normaliser(c.definition + ' ' + c.divergences.map((d) => d.texte + ' ' + d.source).join(' '));
+  for (const motif of ['jaune', 'orange', 'verte', 'bleue', 'marron', '5e kyu', '1er kyu']) {
+    verifier(tout.includes(motif), `ceintures des kyu : table canonique — mention attendue « ${motif} »`);
+  }
+  verifier(tout.includes('aaa') && tout.includes('jyushinkan') && tout.includes('blanc'),
+    'ceintures des kyu : divergence AAA/Jyushinkan (6e jaune, 7e blanc à bande) à signaler');
+}
+const gradeParNom = (nom) => (parTerme.get(normaliser(nom)) ?? [])[0];
+if (gradeParNom('1er kyu')) {
+  contient(gradeParNom('1er kyu').definition, ['marron'], '1er kyu');
+}
+if (gradeParNom('7e kyu')) {
+  contient(gradeParNom('7e kyu').definition, ['aaa', 'ki-rei-shinkan'], '7e kyu');
+}
+if (gradeParNom('shodan')) {
+  const s = gradeParNom('shodan');
+  contient(s.definition, ['12 mois'], 'shodan (délai canonique FFAAA)');
+  const div = normaliser(s.divergences.map((d) => d.source + ' ' + d.texte).join(' '));
+  verifier(div.includes('asu') && div.includes('afa'), 'shodan : divergences ASU et AFA à signaler');
+}
+if (gradeParNom('nidan')) {
+  const n = gradeParNom('nidan');
+  contient(n.definition, ['2 ans'], 'nidan (délai canonique FFAAA)');
+  const div = normaliser(n.divergences.map((d) => d.source + ' ' + d.texte).join(' '));
+  verifier(div.includes('asu'), 'nidan : divergence ASU (30 mois + ~400 h) à signaler');
+}
+if (gradeParNom('dan')) {
+  const div = normaliser(gradeParNom('dan').divergences.map((d) => d.source + ' ' + d.texte).join(' '));
+  verifier(div.includes('1 a 10') && div.includes('afa'), 'dan : échelle « 1 à 10 » à signaler comme variante AFA');
+}
+if (hakama.length === 1) {
+  const div = normaliser(hakama[0].divergences.map((d) => d.source + ' ' + d.texte).join(' '));
+  verifier(div.includes('6e kyu') && div.includes('asu'), 'hakama : « obligatoire dès le 6e kyu » à signaler comme règle ASU (pas FFAAA)');
+}
+
+// --- 5. Écritures du corpus (étape 1 : amorçage) ------------------------------
+
+for (const nom of ['aikido', 'tenkan']) {
+  const t = gradeParNom(nom);
+  verifier(Boolean(t), `terme corpus « ${nom} » absent`);
+  if (t) {
+    verifier(t.ecriture_japonaise?.origine === 'corpus' && t.ecriture_japonaise?.statut === 'verifiee',
+      `« ${nom} » : écriture du corpus attendue (origine corpus, statut verifiee)`);
+    verifier(typeof t.ecriture_japonaise?.source === 'string' && t.ecriture_japonaise.source.length > 0,
+      `« ${nom} » : écriture du corpus sans source`);
+  }
+}
+
+// --- Bilan --------------------------------------------------------------------
+
+if (erreurs.length > 0) {
+  console.error('Validation échouée — ' + erreurs.length + ' écart(s) :');
+  for (const e of erreurs) console.error('  - ' + e);
+  process.exit(1);
+}
+const avecEcriture = termes.filter((t) => t.ecriture_japonaise).length;
+const avecDivergences = termes.filter((t) => t.divergences.length > 0).length;
+console.log('Validation réussie : modèle, migration, recatégorisations et grades conformes.');
+console.log('  ' + termes.length + ' termes (' + ids.size + ' ids uniques), '
+  + avecEcriture + ' avec écriture japonaise (corpus), '
+  + avecDivergences + ' avec divergences signalées, '
+  + deplacements.length + ' déplacements, ' + positions.length + ' positions.');
