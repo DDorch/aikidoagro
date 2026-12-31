@@ -1,0 +1,147 @@
+// Liens croisés du glossaire public (étape 7 de la spec
+// docs/glossaire/specification-page-glossaire.md, ticket #45/#44).
+//
+// Portage Node du script reproductible de recherche
+// `data-candidat/correspondances-glossaire-match.py` (branche
+// research/glossaire-liens) : il calcule les LIENS DURS par correspondance
+// EXACTE terme ↔ entité du référentiel, et fusionne au build les liens
+// automatiques avec `data/glossaire-liens-manuels.json` (« voir aussi »
+// validés humainement par le mainteneur).
+//
+// Règles dures (spec « Liens croisés ») :
+//   - cibles uniquement /techniques/<slug>/, /attaques/<slug>/,
+//     /situations/<slug>/ — JAMAIS /progressions/ ;
+//   - aucun lien terme → mouvement primaire ;
+//   - le build échoue sur un lien cassé (cible inexistante dans le
+//     référentiel) : fusionnerLiens lève une erreur.
+//
+// Logique pure, sans accès disque : le glossaire, le référentiel et les
+// liens manuels sont injectés. Deux consommateurs :
+//   - scripts/glossaire-liens.mjs (CLI rejouable à chaque changement du
+//     référentiel, câblé au build via npm run build) ;
+//   - src/pages/glossaire/index.astro (fusion au build d' Astro).
+//
+// Règles de correspondance exacte (reprises du script Python, plafond
+// « plausible » exclu — seuls les liens exacts sont durs) :
+//   - égalité de chaîne normalisée (minuscules, sans accents, sans
+//     ponctuation) avec le nom ou un alias de l'entité ;
+//   - égalité des ensembles de jetons (ordre libre), à partir de 2 jetons.
+// Les variantes « X / Y » sont scindées ; les variantes d'un seul mot
+// générique (waza, nage, dori…) ne produisent aucun lien.
+
+// Familles du référentiel que les liens durs peuvent viser. `progressions`
+// et les mouvements en sont EXCUS (règle dure de la spec).
+export const FAMILLES_LIEES = ['techniques', 'attaques', 'situations'];
+
+// Jetons de famille génériques exclus du match en mot seul (liste du script
+// Python de recherche).
+const MOTS_GENERIQUES = new Set([
+  'waza', 'nage', 'dori', 'geri', 'tsuki', 'otoshi', 'gaeshi', 'ukemi',
+  'undo', 'kyu', 'dan', 'shime',
+  'ushiro', 'mae', 'yoko', 'soto', 'uchi', 'ura', 'omote',
+  'kote', 'kubi', 'mune', 'ude', 'hiji', 'hiza', 'ashi', 'aiki',
+  'kata', 'kiri', 'dojo', 'ai',
+]);
+const PHRASES_GENERIQUES = new Set(['nagewaza']);
+
+// Décompose en NFD puis retire les marques combinantes (équivalent de
+// unicodedata.combining du script Python) — \p{M} couvre les diacritiques.
+function sansMarques(s) {
+  return String(s)
+    .normalize('NFD')
+    .replaceAll(/\p{M}/gu, '')
+    .toLowerCase();
+}
+
+// Minuscules, sans accents (NFD décomposé), sans ponctuation ni espace.
+export function normaliser(s) {
+  return sansMarques(s).replace(/[^a-z0-9]+/g, '');
+}
+
+// Jetons : mots alpha-numériques normalisés.
+export function jetons(s) {
+  return sansMarques(s)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+function memeEnsemble(a, b) {
+  if (a.size !== b.size) return false;
+  for (const x of a) if (!b.has(x)) return false;
+  return true;
+}
+
+// Terme + variantes, avec scindage des variantes « X / Y » ; déduplication
+// sur la forme normalisée (miroir de variantes_pleines du script Python).
+function variantesPleines(t) {
+  const brutes = [t.terme, ...(t.variantes ?? [])];
+  const vues = new Set();
+  const dedup = [];
+  const pousser = (c) => {
+    const k = normaliser(c);
+    if (k && !vues.has(k)) {
+      vues.add(k);
+      dedup.push(c);
+    }
+  };
+  for (const c of brutes) {
+    pousser(c);
+    for (const partie of String(c).split(/\s*\/\s*/)) {
+      const p = partie.trim();
+      if (p && p !== c) pousser(p);
+    }
+  }
+  return dedup;
+}
+
+// Entités du référentiel éligibles aux liens durs (jamais progressions),
+// avec leurs clés normalisées (nom + alias) et leurs jetons.
+function entitesLiees(referentiel) {
+  const entites = [];
+  for (const famille of FAMILLES_LIEES) {
+    for (const e of referentiel[famille] ?? []) {
+      const cles = new Map();
+      cles.set(normaliser(e.nom), 'nom');
+      for (const alias of e.alias ?? []) {
+        const k = normaliser(alias);
+        if (k && !cles.has(k)) cles.set(k, 'alias');
+      }
+      entites.push({ famille, id: e.id, nom: e.nom, cles, jetonsEntite: new Set(jetons(e.nom)) });
+    }
+  }
+  return entites;
+}
+
+// Liens durs automatiques : correspondance EXACTE terme ↔ entité.
+// Renvoie { [terme_id]: [{ url, label, famille, id, via }] } ; les termes
+// sans équivalent site sont absents de l'objet.
+export function calculerLiensAutomatiques(termes, referentiel) {
+  const entites = entitesLiees(referentiel);
+  const liens = {};
+  for (const t of termes) {
+    const vus = new Set();
+    const trouve = [];
+    const ajouter = (e, via) => {
+      const url = `/${e.famille}/${e.id}/`;
+      if (vus.has(url)) return;
+      vus.add(url);
+      trouve.push({ url, label: e.nom, famille: e.famille, id: e.id, via });
+    };
+    for (const variante of variantesPleines(t)) {
+      const nv = normaliser(variante);
+      const tv = new Set(jetons(variante));
+      if (!nv) continue;
+      if (PHRASES_GENERIQUES.has(nv)) continue;
+      if (tv.size === 1 && MOTS_GENERIQUES.has(nv)) continue;
+      for (const e of entites) {
+        if (e.cles.has(nv)) {
+          ajouter(e, e.cles.get(nv));
+        } else if (tv.size >= 2 && memeEnsemble(tv, e.jetonsEntite)) {
+          ajouter(e, 'jetons (ordre libre)');
+        }
+      }
+    }
+    if (trouve.length > 0) liens[t.id] = trouve;
+  }
+  return liens;
+}
