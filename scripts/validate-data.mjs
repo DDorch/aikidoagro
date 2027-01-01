@@ -96,8 +96,10 @@ for (const m of donnees.mouvements ?? []) {
 }
 
 // D1 (ticket #27) : chaque vidéo porte un sourceId (chaîne YouTube qui l'a mise
-// en ligne), sauf les 11 vidéos indisponibles (11× 403 — liste confiée au
-// ticket #12). Le seul 404 (6Xib9Igafyc, mv 36) a été retiré du référentiel.
+// en ligne). Les 11 vidéos sans sourceId (403 — ticket #11) et la vidéo 404
+// C03UA01N7Cs (mv 213) ont été retirées du référentiel le 2027-01-01 (décision
+// du mainteneur, #11) : plus aucune vidéo sans sourceId. Le 404 antérieur
+// 6Xib9Igafyc (mv 36) avait déjà été retiré (c6f8230).
 let sansSourceId = 0;
 for (const m of donnees.mouvements ?? []) {
   for (const v of m.videos ?? []) {
@@ -105,7 +107,7 @@ for (const m of donnees.mouvements ?? []) {
     verifier(parId.get(v.sourceId)?.famille === 'sources', 'mouvement ' + m.id + ' : sourceId non résolu (' + v.sourceId + ')');
   }
 }
-verifier(sansSourceId === 11, 'vidéos sans sourceId : attendu 11, trouvé ' + sansSourceId);
+verifier(sansSourceId === 0, 'vidéos sans sourceId : attendu 0, trouvé ' + sansSourceId);
 
 // Jo dori : présente, sans mouvement.
 const joDori = parId.get('jo-dori');
@@ -176,9 +178,12 @@ for (const m of donnees.mouvements) for (const v of m.videos) {
 // Lot 4 : technique aiki-nage (distincte d'Aiki otoshi, consigne du
 // mainteneur) et frappe confirmée pour « Aiki ototshi » → Aiki otoshi ;
 // mouvements 313 et 314 → 527, 485, 524.
-verifier(enregistrements === 527, 'enregistrements vidéo : attendu 527, trouvé ' + enregistrements);
-verifier(ids.size === 485, 'identifiants YouTube : attendu 485, trouvé ' + ids.size);
-verifier(urls.size === 524, 'URL vidéo distinctes : attendu 524, trouvé ' + urls.size);
+// Retrait des 12 vidéos en échec confirmé (11× 403 + C03UA01N7Cs 404),
+// décision du mainteneur (#11, 2027-01-01) ; la vidéo 401 lP_ktzor27k (mv 66)
+// est conservée, rétrogradée en fin de liste → 515, 473, 512.
+verifier(enregistrements === 515, 'enregistrements vidéo : attendu 515, trouvé ' + enregistrements);
+verifier(ids.size === 473, 'identifiants YouTube : attendu 473, trouvé ' + ids.size);
+verifier(urls.size === 512, 'URL vidéo distinctes : attendu 512, trouvé ' + urls.size);
 // D1 : le mv 49 (sans vidéo) reçoit sa première vidéo cheminots ; les mv 88 et
 // 137 (vidéo générale seule) reçoivent une vidéo dédiée → 7 et 7.
 // Paul Muller « techniques par attaques » : 46 vidéos dédiées ajoutées ; le mv 51
@@ -195,7 +200,10 @@ verifier(urls.size === 524, 'URL vidéo distinctes : attendu 524, trouvé ' + ur
 // Audit chaîne Pichereau, lot 1 : les mv 109 et 138 (vidéo générale seule)
 // reçoivent une vidéo dédiée → 5 et 0. Le lot 2 crée 60 mouvements déjà pourvus
 // d'une vidéo dédiée : les compteurs ne bougent plus.
-verifier(compte((m) => m.videos.length === 0) === 5, 'mouvements sans vidéo : attendu 5, trouvé ' + compte((m) => m.videos.length === 0));
+// Retrait des 12 vidéos en échec confirmé (#11, 2027-01-01) : le mv 104
+// (hanmi-handachi-waza, shomen-uchi, nikyo) perd sa seule vidéo (403) et
+// rejoint les mouvements sans vidéo → 6 et 0.
+verifier(compte((m) => m.videos.length === 0) === 6, 'mouvements sans vidéo : attendu 6, trouvé ' + compte((m) => m.videos.length === 0));
 verifier(compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)) === 0, 'mouvements à vidéo générale seule : attendu 0, trouvé ' + compte((m) => m.videos.length > 0 && m.videos.every((v) => v.generique)));
 // Les mouvements n'ont plus de champ description ; les consignes de repérage
 // vivent sur les vidéos (mv 41, 44, 56 et 57 — le mv 36 a perdu sa vidéo

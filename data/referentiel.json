@@ -825,13 +825,6 @@
      "url": "https://www.youtube.com/watch?v=bwAnDWppCXk",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=JRHCOGJ0Gf8",
-     "generique": false,
-     "variantes": [
-      "ura"
-     ]
     }
    ],
    "progressions": [
@@ -2145,10 +2138,6 @@
      "url": "https://www.youtube.com/watch?v=hTZbsGDiVJ4",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=quaPafaZmog",
-     "generique": false
     }
    ],
    "progressions": [
@@ -2181,10 +2170,6 @@
      "url": "https://www.youtube.com/watch?v=JdAFs8xrRHU",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=sqk0t3-Ln_U",
-     "generique": false
     }
    ],
    "progressions": [
@@ -3021,13 +3006,6 @@
      "url": "https://www.youtube.com/watch?v=BymVlxGd6BM",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=_rMIt6g8HVk",
-     "generique": false,
-     "variantes": [
-      "ura"
-     ]
     }
    ],
    "progressions": [
@@ -3062,10 +3040,6 @@
      "url": "https://www.youtube.com/watch?v=OHAi98r0yf8",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=GAYr5w5HhQI",
-     "generique": false
     }
    ],
    "progressions": [
@@ -3223,13 +3197,6 @@
      "url": "https://www.youtube.com/watch?v=JNucTtFGZGw",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=aQH8x1-7zVs",
-     "generique": false,
-     "variantes": [
-      "ura"
-     ]
     }
    ],
    "progressions": [
@@ -3299,10 +3266,6 @@
      "url": "https://www.youtube.com/watch?v=kg5F_aN5_Ts",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=nS95DZghM4w",
-     "generique": false
     }
    ],
    "progressions": [
@@ -3601,10 +3564,6 @@
      "url": "https://www.youtube.com/watch?v=uBhd-RhZ66Y",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=jY270B9YV2g",
-     "generique": false
     }
    ],
    "progressions": [
@@ -3627,12 +3586,7 @@
    "situationId": "hanmi-handachi-waza",
    "attaqueId": "shomen-uchi",
    "techniqueId": "nikyo",
-   "videos": [
-    {
-     "url": "https://www.youtube.com/watch?v=4tOqZBTkQww",
-     "generique": false
-    }
-   ],
+   "videos": [],
    "progressions": [
     "ffaaa-1er-kyu"
    ],
@@ -3829,10 +3783,6 @@
      "url": "https://www.youtube.com/watch?v=YQv4dbSnSYI",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=71hCqUhHVlc",
-     "generique": false
     }
    ],
    "progressions": [
@@ -3861,10 +3811,6 @@
      "url": "https://www.youtube.com/watch?v=FqGzgmjccac",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=cy3I3nSX2fM",
-     "generique": false
     }
    ],
    "progressions": [
@@ -6780,11 +6726,6 @@
      "url": "https://www.youtube.com/watch?v=DopLyAv1sxk",
      "generique": false,
      "sourceId": "francois-pichereau"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=C03UA01N7Cs",
-     "generique": false,
-     "sourceId": "paul-muller"
     }
    ],
    "progressions": [
