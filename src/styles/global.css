@@ -7,6 +7,11 @@
   font-family: 'Cormorant';
   font-style: normal;
   font-weight: 400 700;
+  /* Cormorant paraît plus petit que Lora à taille égale (mesures sur les
+   woff2 : x-height 0,386 em contre 0,500 ; cap height 0,625 contre 0,700).
+   +20 % via size-adjust : compromis entre les deux ratios (1,12 / 1,30),
+   titrage perçu équivalent à l'ancien Lora sans majuscules disproportionnées. */
+  size-adjust: 120%;
   font-display: swap;
   src: url('/aikidoagro/fonts/cormorant-latin-var.woff2') format('woff2');
 }
