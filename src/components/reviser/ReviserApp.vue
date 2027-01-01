@@ -518,10 +518,18 @@ async function effacerBase() {
 <template>
   <div>
     <h1 class="text-3xl font-bold mb-2">Réviser</h1>
-    <p class="mb-6 text-encre-doux">
-      Révision espacée des mouvements « mouvement → vidéo » (algorithme FSRS). Vos notes restent dans ce
-      navigateur.
-    </p>
+    <div class="mb-6 text-encre-doux">
+      <p class="mb-2">
+        Cette page vous aide à retenir les mouvements travaillés en club : elle vous les propose à revoir
+        au bon moment, avant l'oubli, puis de plus en plus tard au fil des réussites — c'est le principe
+        de la <a href="https://fr.wikipedia.org/wiki/R%C3%A9p%C3%A9tition_espac%C3%A9e" class="underline hover:text-roi" rel="noopener noreferrer">répétition espacée</a>.
+      </p>
+      <p>
+        Pour chaque carte : représentez d'abord le mouvement en imagination, cliquez sur « Révéler »,
+        regardez la vidéo de référence, puis notez avec l'un des quatre boutons. Le site calcule seul la
+        date du prochain rappel. Vos notes restent dans ce navigateur.
+      </p>
+    </div>
 
     <p v-if="erreur" class="mb-4 p-3 border border-roi/40 bg-roi/5 rounded-md text-roi" role="alert">
       {{ erreur }}
@@ -750,7 +758,7 @@ async function effacerBase() {
           >
         </h2>
         <p class="mb-4 text-sm text-encre-doux">
-          La mémoire FSRS habituelle a été mise à jour ; elle n'a pas été réinitialisée.
+          La mémoire de révision habituelle a été mise à jour ; elle n'a pas été réinitialisée.
         </p>
         <div class="flex flex-wrap gap-2">
           <button
@@ -771,8 +779,8 @@ async function effacerBase() {
       <section v-else-if="sessionFinie" aria-labelledby="titre-session" class="mb-6">
         <h2 id="titre-session" class="text-2xl font-bold mb-2">Session terminée</h2>
         <p class="mb-4">
-          Toutes les cartes de la file ont été traitées. Les prochaines révision sont calculées par FSRS ;
-          revenez plus tard, ou réinitialisez la file ci-dessous.
+          Toutes les cartes de la file ont été traitées. Les prochaines dates de rappel sont calculées
+          automatiquement ; revenez plus tard, ou reconstruisez la file ci-dessous.
         </p>
         <button class="px-4 py-2 bg-roi text-papier rounded-md hover:bg-roi-fonce" @click="construireFile">
           Reconstruire la file
@@ -878,7 +886,7 @@ async function effacerBase() {
       <section aria-labelledby="titre-donnees" class="mt-10">
         <h2 id="titre-donnees" class="text-2xl font-bold mb-3">Mes données</h2>
         <p class="mb-3 text-sm text-encre-doux">
-          Exportez ou importez l'ensemble de vos révisions (états FSRS, compteurs<template v-if="!SIGNALEMENTS_MUTES">, signalements</template>).<!-- sourdine : compteur masqué avec le canal -->
+          Exportez ou importez l'ensemble de vos révisions (états de révision, compteurs<template v-if="!SIGNALEMENTS_MUTES">, signalements</template>).<!-- sourdine : compteur masqué avec le canal -->
           <template v-if="!SIGNALEMENTS_MUTES">
             {{ signalements.length }} signalement{{ signalements.length > 1 ? 's' : '' }} enregistré{{ signalements.length > 1 ? 's' : '' }}.
           </template>
