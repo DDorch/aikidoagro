@@ -87,11 +87,6 @@ const reprises = ref(0);
 const carteActive = computed(() =>
   carteParId.get(file.value[index.value]) ?? null,
 );
-const totalFile = computed(() =>
-  modeCible.value && !sessionLancee.value
-    ? fileCible.value.length
-    : file.value.length,
-);
 const restantes = computed(() => Math.max(file.value.length - index.value, 0));
 
 const modeCible = computed(() => !!filtres.value);
@@ -470,27 +465,6 @@ async function surImport(event) {
       Mode carte unique ({{ carteUnique }}) : seul ce mouvement est proposé ; la file de révision n'est pas
       modifiée. <a :href="base + 'reviser/'" class="underline">Revenir à la file complète</a>.
     </p>
-
-    <div class="flex gap-2 mb-6" role="tablist" aria-label="Vues de la révision">
-      <button
-        role="tab"
-        :aria-selected="onglet === 'reviser'"
-        class="px-4 py-2 rounded-md border"
-        :class="onglet === 'reviser' ? 'bg-roi text-papier border-roi' : 'bg-surface border-bordure'"
-        @click="onglet = 'reviser'"
-      >
-        À réviser ({{ totalFile }})
-      </button>
-      <button
-        role="tab"
-        :aria-selected="onglet === 'donnees-manquantes'"
-        class="px-4 py-2 rounded-md border"
-        :class="onglet === 'donnees-manquantes' ? 'bg-roi text-papier border-roi' : 'bg-surface border-bordure'"
-        @click="onglet = 'donnees-manquantes'"
-      >
-        Données manquantes ({{ mouvementsSansVideo.length }})
-      </button>
-    </div>
 
     <div v-if="!pret">
       <p aria-live="polite">Chargement…</p>
