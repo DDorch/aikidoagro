@@ -19,6 +19,13 @@ progression, and entity pages — under the deployed base URL
 `https://ddorch.github.io/aikidoagro/`, plus links to the sources used
 (source site pages, attached documents). Don't wait to be asked.
 
+### Publication of 3D motion
+
+The 3D motion of a technique (kamae media, `public/kamae/`) goes online only after the
+maintainer has validated the modelling of that motion. Until then, review it in the local
+gallery of the kamae repository. Never commit kamae media to this repository before
+validation.
+
 ### Git worktrees
 
 All work happens in a dedicated git worktree; never switch the branch of the main checkout. For every new task — feature creation or bug resolution — create a worktree from an up-to-date `main` before editing any file:
