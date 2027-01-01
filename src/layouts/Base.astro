@@ -162,7 +162,7 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
           <li><a href="https://www.instagram.com/aikidoagro/" class="underline" rel="noopener noreferrer">Instagram</a></li>
           <li><a href="http://aikidoagro.free.fr/" class="underline" rel="noopener noreferrer">Ancien site (archive)</a></li>
         </ul>
-        <p>Les vidéos sont hébergées sur YouTube ; le lecteur n'est chargé qu'après un clic.</p>
+        <p>Les vidéos sont hébergées sur YouTube ; le lecteur est intégré directement dans les pages.</p>
       </div>
     </footer>
 
@@ -202,26 +202,5 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
       })();
     </script>
 
-    {/* Façades vidéo : le lecteur YouTube n'est injecté qu'au clic. */}
-    <script is:inline>
-      document.addEventListener('click', (e) => {
-        const appel = e.target.closest('.video-appel');
-        if (!appel) return;
-        // Les îles Vue (page Réviser) gèrent elles-mêmes leurs façades.
-        if (appel.closest('astro-island')) return;
-        const facade = appel.closest('.video-facade');
-        if (!facade) return;
-        e.preventDefault();
-        const id = facade.dataset.video;
-        const debut = facade.dataset.debut ? parseInt(facade.dataset.debut, 10) : 0;
-        const src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&start=' + debut;
-        const iframe = document.createElement('iframe');
-        iframe.src = src;
-        iframe.title = 'Vidéo YouTube du mouvement';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        iframe.allowFullscreen = true;
-        facade.replaceChildren(iframe);
-      });
-    </script>
   </body>
 </html>

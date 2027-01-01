@@ -1,7 +1,7 @@
 <script setup>
-// Façade vidéo côté révision : le lecteur YouTube n'est injecté qu'au clic.
-// (Le script global de Base.astro ignore les éléments dans <astro-island>.)
-import { ref, computed } from 'vue';
+// Façade vidéo côté révision : le lecteur YouTube est rendu directement,
+// sans clic préalable pour y accéder (l'ancienne façade à clic est retirée).
+import { computed } from 'vue';
 import { idVideo, debutVideo } from '../../lib/ref';
 
 const props = defineProps({
@@ -12,21 +12,13 @@ const props = defineProps({
   reference: { type: Boolean, default: false },
 });
 
-const charge = ref(false);
 const id = computed(() => idVideo(props.url));
 const debut = computed(() => debutVideo(props.url));
 const lienYoutube = computed(
   () => 'https://www.youtube.com/watch?v=' + id.value + (debut.value ? '&t=' + debut.value : ''),
 );
 const embed = computed(
-  () =>
-    'https://www.youtube.com/embed/' + id.value + '?autoplay=1' + (debut.value ? '&start=' + debut.value : ''),
-);
-const labelAria = computed(
-  () =>
-    'Voir la vidéo « ' +
-    props.titre +
-    ' » (le lecteur se charge au clic ; sans JavaScript, le lien YouTube s\u2019ouvre)',
+  () => 'https://www.youtube.com/embed/' + id.value + (debut.value ? '?start=' + debut.value : ''),
 );
 </script>
 
@@ -35,27 +27,13 @@ const labelAria = computed(
     <!-- L'iframe est ENFANT de .video-facade : le CSS global.css
          (.video-facade iframe { width: 100%; aspect-ratio: 16/9 }) la
          dimensionne en pleine largeur. Frère du conteneur, elle rendait
-         300×150 par défaut (« toute petite », #41). La version Astro du site
-         (VideoFacade.astro) obtient le même DOM rendu — iframe à l'intérieur
-         de .video-facade — mais par injection du script global ; ici la façade
-         Vue rend l'iframe directement (pas de script global dans l'île). -->
+         300×150 par défaut (« toute petite », #41). Le lecteur est rendu
+         directement (plus de façade à clic) : la vidéo apparaît sans interaction. -->
     <div class="video-facade bg-encre rounded-lg">
-      <a
-        v-if="!charge"
-        :href="lienYoutube"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="video-appel"
-        :aria-label="labelAria"
-        @click.prevent="charge = true"
-      >
-        <span aria-hidden="true" class="text-3xl">▶</span>
-        <span>Voir la vidéo</span>
-      </a>
       <iframe
-        v-else
         :src="embed"
         :title="'Vidéo YouTube — ' + titre"
+        loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen
       ></iframe>
