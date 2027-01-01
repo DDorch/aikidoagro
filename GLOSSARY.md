@@ -30,10 +30,12 @@ phalange distale de l'auriculaire, du côté ulnaire. C'est le point de la main 
 porte une coupe shomen : dans le référentiel, c'est lui qui doit atteindre le haut
 du front de tori (identifiant moteur : `tranchant_center`).
 
-**Haut du front** : partie supérieure du front, sur la sphère crânienne. Dans ce
-référentiel, la cible du centre du tranchant de uke pour la coupe shomen ; les textes
-anciens disaient « haut du crâne », le catalogue de kamae dit forehead — les deux
-désignent ici le même point (identifiant moteur : `forehead_top`).
+**Haut du front** : partie supérieure du front, à la surface des cheveux — la sphère
+crânienne épaissie de la chevelure, car l'œil voit les cheveux et une coupe qui poserait
+sur la sphère nue poserait dedans. Dans ce référentiel, la cible du centre du tranchant de
+uke pour la coupe shomen ; les textes anciens disaient « haut du crâne », le catalogue de
+kamae dit forehead — les deux désignent ici le même point, épaissi des cheveux (identifiant
+moteur : `forehead_top`). Le contrôle de non-pénétration prend donc les cheveux en compte.
 
 ## Atemi : les coups
 
@@ -175,6 +177,10 @@ que s'il porte au moins une vidéo de la source (les références qui le citent 
 jouent aucun rôle). Par opposition à la **révision quotidienne** : seules les cartes
 dont l'échéance est arrivée, triées par échéance. Spécification :
 `docs/reviser/specification-revision-ciblee.md`.
+
+**Base de révision** : mémoire de révision détenue localement par le praticien — sans compte, sans synchronisation. Elle compose l'état de
+chaque carte révisée et ses compteurs de révision ; les signalements forment un canal distinct et n'en font pas partie. Le **reset**
+de la base efface l'ensemble de la mémoire : toutes les cartes redeviennent nouvelles.
 
 ## Sources
 
