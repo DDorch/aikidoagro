@@ -71,12 +71,17 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
     )}
     {m.nature === 'jyuwaza' && <li class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Jyuwaza (pratique libre)</li>}
     {m.nature === 'exercice' && <li class="px-2 py-0.5 rounded-full bg-or/10 text-or border border-or/30">Exercice</li>}
-    {progressions.map((p) => (
+    {progressions.length > 0 && (
       <li>
         <span class="text-encre-doux">Progression :</span>
-        <a href={base + routeEntite('progressions', p.id).replace(/^\//, '')} class="underline hover:text-roi font-medium">{p.nom}</a>
+        {progressions.map((p, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={base + routeEntite('progressions', p.id).replace(/^\//, '')} class="underline hover:text-roi font-medium">{p.nom}</a>
+          </>
+        ))}
       </li>
-    ))}
+    )}
   </ul>
 
   {videos.length > 0 ? (
