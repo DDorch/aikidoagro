@@ -170,15 +170,16 @@ const decouperSource = (source) => {
                 </h3>
                 {ecriture && (
                   <span class="text-2xl" lang="ja">
-                    {ecriture.texte}
+                    {/* L'espace sépare le texte kanji du lien ; il reste hors
+                        de l'ancre (un espace dans un lien devient cliquable).
+                        Le contenu de l'ancre est serré contre ses balises. */}
+                    {ecriture.texte}{' '}
                     {ecriture.origine === 'web' && /^https?:/.test(ecriture.source ?? '') && (
                       <a
                         href={ecriture.source}
                         class="align-super text-xs text-encre-doux underline hover:text-roi"
                         rel="noopener"
-                      >
-                        {' '}source
-                      </a>
+                      >source</a>
                     )}
                   </span>
                 )}
