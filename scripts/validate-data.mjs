@@ -158,7 +158,7 @@ const compte = (fn) => (donnees.mouvements ?? []).filter(fn).length;
 verifier(donnees.techniques.length === 27, 'techniques : attendu 27, trouvé ' + donnees.techniques.length);
 verifier(donnees.attaques.length === 21, 'attaques : attendu 21, trouvé ' + donnees.attaques.length);
 verifier(donnees.situations.length === 6, 'situations : attendu 6, trouvé ' + donnees.situations.length);
-verifier(donnees.progressions.length === 21, 'progressions : attendu 21, trouvé ' + donnees.progressions.length);
+verifier(donnees.progressions.length === 25, 'progressions : attendu 25, trouvé ' + donnees.progressions.length);
 verifier(donnees.sources.length === 21, 'sources : attendu 21, trouvé ' + donnees.sources.length);
 verifier(donnees.mouvements.length === 269, 'mouvements : attendu 269, trouvé ' + donnees.mouvements.length);
 
@@ -225,9 +225,11 @@ verifier(nbConsignes === 4, 'consignes de repérage sur les vidéos : attendu 4,
 // Reuschlé, ticket #27) ; la note « Aucune référence » reste hors du modèle
 // (rapport de migration). Lot 3 Pichereau : la nouvelle attaque
 // ushiro-hage-ijime porte sa description (encerclement du corps au niveau des
-// coudes) → 48.
+// coudes) → 48. Carte #75 (tickets #79, #81) : les 4 progressions Hombu Dojo
+// 4ème → 1er Kyu + la description du 5ème Kyu existant (source citée, lacunes
+// recensées) → 53.
 const avecDescription = familles.reduce((n, f) => n + donnees[f].filter((e) => e.description).length, 0);
-verifier(avecDescription === 48, 'descriptions de mots-clés dans le JSON : attendu 48, trouvé ' + avecDescription);
+verifier(avecDescription === 53, 'descriptions de mots-clés dans le JSON : attendu 53, trouvé ' + avecDescription);
 for (const id of ['aikido-club-cheminots']) {
   const s = parId.get(id)?.entite;
   verifier(Boolean(s?.url) && !s?.description, 'source ' + id + ' : URL attendue, description omise');
