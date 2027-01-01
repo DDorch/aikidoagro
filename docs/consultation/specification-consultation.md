@@ -110,9 +110,9 @@ Aucune carte n'est intégrée directement dans la page de mouvement. Les erreurs
 
 - **Mobile** : mise en page mobile-first, menu réduit, cibles tactiles suffisantes, aucun débordement horizontal.
 - **Accessibilité** : cible WCAG 2.1 AA. Structure sémantique, titres hiérarchisés, lien d'évitement, focus visible, navigation clavier, contrastes suffisants, respect de `prefers-reduced-motion`, aucun autoplay. Les lecteurs vidéo et la recherche sont accessibles au clavier ; les résultats de recherche sont annoncés.
-- **Sans JavaScript** : les pages de consultation (accueil, club, infos, hub, entité, mouvement) restent lisibles et navigables, lecteur vidéo intégré compris. JavaScript n'est nécessaire que pour la recherche, la révision et l'embed Instagram accepté.
+- **Sans JavaScript** : les pages de consultation (accueil, club, infos, hub, entité, mouvement) restent lisibles et navigables, lecteur vidéo intégré compris. JavaScript n'est nécessaire que pour la recherche, la révision et le widget Instagram du club.
 - **Performance** : pages statiques, photographies en chargement différé, lecteurs YouTube intégrés avec chargement différé, Pagefind chargé pour la recherche, aucun lecteur vidéo sur les index. Les scripts ne sont pas ajoutés aux pages qui n'en ont pas besoin.
-- **Partage** : URL canoniques, titre et description propres à chaque page, balises Open Graph et Twitter. Pas de widgets ni de scripts de partage social ou de suivi ajouté. L'embed Instagram du club, acté précédemment, reste l'exception acceptée.
+- **Partage** : URL canoniques, titre et description propres à chaque page, balises Open Graph et Twitter. Pas de widgets ni de scripts de partage social ou de suivi ajouté. Le widget Instagram Feed du club (Elfsight, sur l'accueil ; décision du ticket #65, qui remplace l'embed manuel du dernier post de #4) reste l'exception acceptée : il charge des scripts tiers (Elfsight, Instagram) au chargement de la page, au choix du mainteneur.
 - **Indexation** : `/reviser/`, `/recherche/` et la page 404 sont exclues de l'indexation par les moteurs de recherche ; les autres pages publiques de consultation sont indexables.
 
 ## Critères d'acceptation
