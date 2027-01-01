@@ -30,6 +30,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Garde-fou du déploiement (issue #74) : les deux suites du dépôt —
+      # unitaires (node --test) et DOM (vitest/jsdom sur les îles Vue) —
+      # doivent être vertes avant que le site ne parte en production. Un
+      # push sur main déploie : une suite cassée ne doit pas suivre.
+      - name: Tests unitaires (node --test)
+        run: npm test
+
+      - name: Tests DOM (vitest)
+        run: npm run test:dom
+
       - name: Valider les données du référentiel
         run: npm run validate
 
