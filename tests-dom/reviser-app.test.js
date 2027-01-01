@@ -18,9 +18,9 @@ async function monter(url) {
   window.history.replaceState({}, '', url);
   wrapper = mount(ReviserApp, {
     attachTo: document.body,
-    // VideoFacade n'est pas stubbé : la façade ne charge rien avant le clic
-    // (pas de réseau en test), et le test (f) vérifie la structure réelle de
-    // l'iframe (enfant de .video-facade — non-régression #41).
+    // VideoFacade n'est pas stubbé : l'iframe YouTube est rendu directement
+    // (son src n'est pas téléchargé en test — pas de réseau), et le test (f)
+    // vérifie sa structure réelle (enfant de .video-facade — non-régression #41).
   });
   // L'île charge son état (IndexedDB) avant de rendre la barre : on attend la
   // fin du chargement plutôt que de deviner un nombre de ticks.
@@ -135,20 +135,24 @@ describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () 
     expect(bouton.attributes('aria-expanded')).toBe('false');
   });
 
-  it("(f) lecteur vidéo chargé : l'iframe est DANS .video-facade (le CSS .video-facade iframe le dimensionne)", async () => {
-    // Non-régression #41 : l'iframe était frère du conteneur .video-facade —
-    // le sélecteur CSS ne matchait jamais → iframe nu 300×150 (« toute
-    // petite »). Attendu : l'iframe chargé est un enfant de .video-facade.
+  it("(f) lecteur vidéo rendu directement : l'iframe est DANS .video-facade, sans clic (non-régression #41)", async () => {
+    // Le mainteneur veut la vidéo affichée directement : plus de « click gate »
+    // (l'appel « Voir la vidéo » qui n'injectait l'iframe qu'au clic). Attendu :
+    // l'iframe YouTube est rendu tel quel, enfant de .video-facade (sinon le CSS
+    // .video-facade iframe ne le dimensionne pas → 300×150, non-régression #41),
+    // et sans autoplay imposé.
     const w = await monter('/aikidoagro/reviser/');
     const reveler = w.findAll('button').find((b) => b.text() === 'Révéler');
     expect(reveler, 'bouton Révéler').toBeTruthy();
     await reveler.trigger('click');
     await flushPromises();
-    const appel = w.find('.video-appel');
-    expect(appel.exists(), 'facade « Voir la vidéo »').toBe(true);
-    await appel.trigger('click');
-    await flushPromises();
-    expect(w.find('.video-facade iframe').exists()).toBe(true);
+    // Plus d'appel à clic : la façade « Voir la vidéo » a disparu…
+    expect(w.find('.video-appel').exists(), 'plus de facade « Voir la vidéo »').toBe(false);
+    // …et le lecteur est rendu directement, enfant de .video-facade (#41).
+    const iframe = w.find('.video-facade iframe');
+    expect(iframe.exists(), 'iframe rendu directement dans .video-facade').toBe(true);
+    // Pas d'autoplay imposé (demande du mainteneur) : le src ne le mentionne pas.
+    expect(iframe.attributes('src') ?? '').not.toContain('autoplay');
   });
 
   it('régression : la file quotidienne reste affichée sur /reviser/ nu', async () => {

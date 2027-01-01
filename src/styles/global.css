@@ -115,23 +115,9 @@ footer { border-top-color: var(--color-olive); }
   white-space: normal;
 }
 
-/* Façade vidéo : bloc cliquable (hauteur 16/9), lecteur chargé à la demande. */
+/* Lecteur vidéo intégré (hauteur 16/9), rendu directement sans clic préalable. */
 .video-facade { position: relative; aspect-ratio: 16 / 9; }
 .video-facade img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
-.video-facade .video-appel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: rgb(0 0 0 / 0.35);
-  border-radius: 0.5rem;
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
-}
-.video-facade .video-appel:hover { background: rgb(0 0 0 / 0.5); }
 .video-facade iframe {
   width: 100%;
   aspect-ratio: 16 / 9;

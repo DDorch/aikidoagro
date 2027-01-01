@@ -13,20 +13,18 @@ const { url, generique, variante, consigne, titre } = Astro.props;
 const id = idVideo(url);
 const debut = debutVideo(url);
 const lienYoutube = 'https://www.youtube.com/watch?v=' + id + (debut ? '&t=' + debut : '');
+const embed = 'https://www.youtube.com/embed/' + id + (debut ? '?start=' + debut : '');
 ---
 
 <figure class="my-4">
-  <div class="video-facade bg-encre rounded-lg" data-video={id} data-debut={debut ?? ''}>
-    <a
-      href={lienYoutube}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="video-appel"
-      aria-label={'Voir la vidéo « ' + titre + ' » (le lecteur se charge au clic ; sans JavaScript, le lien YouTube s\'ouvre)'}
-    >
-      <span aria-hidden="true" class="text-3xl">▶</span>
-      <span>Voir la vidéo</span>
-    </a>
+  <div class="video-facade bg-encre rounded-lg">
+    <iframe
+      src={embed}
+      title={'Vidéo YouTube — ' + titre}
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
   </div>
   <figcaption class="mt-2 text-sm text-encre-doux">
     <span class="flex flex-wrap gap-2">
