@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { data } from '../lib/ref';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -26,7 +27,7 @@ const base = import.meta.env.BASE_URL;
     </a>
     <a href={base + 'techniques/'} class="block p-4 bg-surface border border-bordure rounded-lg hover:border-roi">
       <span class="font-bold text-roi block mb-1">Techniques</span>
-      <span class="text-sm text-encre-doux">157 mouvements, vidéos et sources</span>
+      <span class="text-sm text-encre-doux">{data.mouvements.length} mouvements, vidéos et sources</span>
     </a>
     <a href={base + 'reviser/'} class="block p-4 bg-surface border border-bordure rounded-lg hover:border-roi">
       <span class="font-bold text-roi block mb-1">Réviser</span>
