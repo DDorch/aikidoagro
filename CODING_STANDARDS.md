@@ -1,31 +1,26 @@
 # Standards de codage
 
 Jugements de revue : ce que ni un test ni un lint ne décide. Les vérifications
-mécaniques vivent dans les scripts (`npm test`, `npm run test:dom`,
-`npm run validate`, `npm run check:html`) et dans la CI
-(`.github/workflows/deploy.yml`).
+mécaniques vivent dans les scripts et la CI.
 
 ## Rédaction des textes visibles
 
-Tout texte publié — phrase de page, pied de page, bouton, méta description — est
-écrit pour la personne qui lit, avec la voix du club : factuelle, directe, utile.
-Avant de publier une rédaction, la relire contre la liste de tics ci-dessous
-(relevés dans le dépôt, purgés le 2027-01-01 — carte #68, ticket #69) et corriger
-chaque occurrence.
+Tout texte publié est écrit pour la personne qui lit, avec la voix du club :
+factuelle, directe, utile. Avant de publier une rédaction, la relire contre la
+liste de tics ci-dessous (relevés dans le dépôt, purge du 2027-01-01 — #68) et
+corriger chaque occurrence.
 
 ### Principes
 
-1. **Décrire le geste du lecteur, pas la plomberie du site.** Il voit le lien, la
-   vidéo, le widget : il n'a pas besoin qu'on lui dise ce qu'ils sont.
-2. **Les chiffres vivent dans les données.** Tout compte visible est lu depuis
-   `data/*.json` au build ; une chaîne visible ne porte jamais un nombre qui
-   dépend du contenu — il dérive (cf. « 157 mouvements » affiché alors que le
-   référentiel en comptait 269).
-3. **Une méta description, une idée.** Phrases courtes ; pas d'énumération à trois
-   éléments après les deux-points.
-4. **Dire le bénéfice, pas le mécanisme.** « Vos notes restent dans ce navigateur »
-   suffit ; « aucun compte, aucune synchronisation » redit la même chose en
-   négations.
+1. **Décrire le geste du lecteur, pas la plomberie du site** : il voit le lien,
+   la vidéo, le widget.
+2. **Les chiffres vivent dans les données** : tout compte visible est lu depuis
+   `data/*.json` au build ; une chaîne qui porte un nombre dépendant du contenu
+   dérive (cf. « 157 mouvements » affichés alors que le référentiel en comptait
+   269).
+3. **Une méta description, une idée** ; phrases courtes.
+4. **Dire le bénéfice, pas le mécanisme** — ce que le lecteur y gagne, pas la
+   façon dont le site s'y prend.
 
 ### Tics relevés, avec leur réécriture
 
@@ -40,16 +35,14 @@ chaque occurrence.
 | Énumération en méta | « …: mouvements, techniques, attaques, situations, progressions, sources et pages du club » | une idée par page |
 | Rassurance technique | « en local » ; « aucun compte, aucune synchronisation » | le bénéfice, ou rien |
 
-### Ancre sensible aux espaces
+## Ancre sensible aux espaces
 
 Dans les gabarits Astro, une ancre suivie de texte ou de ponctuation a son
 contenu serré contre ses balises : tout espace à l'intérieur d'un `<a>` devient
-cliquable (bug passé deux fois par-dessus bord — carte #68). Un espace qui
-sépare deux textes contigus se place **hors** de l'ancre. L'ouverture peut
-s'étaler sur plusieurs lignes (attributs) ; l'interdit porte sur le blanc
-interne contigu au texte.
+cliquable (bug passé deux fois par-dessus bord — #68). Un espace qui sépare deux
+textes contigus se place **hors** de l'ancre. L'ouverture peut s'étaler sur
+plusieurs lignes ; ce qui compte, c'est le blanc interne contigu au texte.
 
-`npm run check:html` — branché dans la CI de déploiement — détecte dans le HTML
-buildé les espaces manquants autour des éléments en ligne et les blancs
-parasites en début/fin d'ancre contigus à un texte
-(`scripts/check-html-espaces.mjs`, tests dans `tests/check-html-espaces.test.mjs`).
+Le garde-fou `npm run check:html` (branché dans la CI de déploiement) applique
+cette règle au HTML buildé, avec les espaces manquants autour des éléments en
+ligne (`scripts/check-html-espaces.mjs`).
