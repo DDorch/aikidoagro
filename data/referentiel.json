@@ -924,14 +924,14 @@
    "techniqueId": "shihoo-nage",
    "videos": [
     {
-     "url": "https://www.youtube.com/watch?v=-MJhSxH76V4",
-     "generique": false,
-     "sourceId": "francois-pichereau"
-    },
-    {
      "url": "https://www.youtube.com/watch?v=f_iKsOcerFM",
      "generique": false,
      "sourceId": "paul-muller"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-MJhSxH76V4",
+     "generique": false,
+     "sourceId": "francois-pichereau"
     }
    ],
    "progressions": [
