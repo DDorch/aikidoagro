@@ -48,6 +48,13 @@ jobs:
       - name: Build with Astro
         run: npm run build
 
+      # Garde-fou espaces (rétro carte #68) : le bug de l'espace cliquable
+      # avant la parenthèse est passé deux fois par-dessus bord — le script
+      # existait mais ne tournait nulle part en CI. Rouge si le HTML buildé
+      # contient des espaces manquants ou parasites autour des liens.
+      - name: Vérifier les espaces autour des liens (check:html)
+        run: npm run check:html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

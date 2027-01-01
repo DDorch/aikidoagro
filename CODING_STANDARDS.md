@@ -40,9 +40,16 @@ chaque occurrence.
 | Énumération en méta | « …: mouvements, techniques, attaques, situations, progressions, sources et pages du club » | une idée par page |
 | Rassurance technique | « en local » ; « aucun compte, aucune synchronisation » | le bénéfice, ou rien |
 
-### Ancre sensible aux espaces, sur une seule ligne
+### Ancre sensible aux espaces
 
-Dans les gabarits Astro, toute ancre suivie de texte ou de ponctuation tient sur
-une seule ligne : les espaces de mise en forme à l'intérieur d'un `<a>` deviennent
-cliquables (bug passé deux fois par-dessus bord). `npm run check:html` vérifie les
-espaces manquants autour des éléments en ligne dans le HTML buildé.
+Dans les gabarits Astro, une ancre suivie de texte ou de ponctuation a son
+contenu serré contre ses balises : tout espace à l'intérieur d'un `<a>` devient
+cliquable (bug passé deux fois par-dessus bord — carte #68). Un espace qui
+sépare deux textes contigus se place **hors** de l'ancre. L'ouverture peut
+s'étaler sur plusieurs lignes (attributs) ; l'interdit porte sur le blanc
+interne contigu au texte.
+
+`npm run check:html` — branché dans la CI de déploiement — détecte dans le HTML
+buildé les espaces manquants autour des éléments en ligne et les blancs
+parasites en début/fin d'ancre contigus à un texte
+(`scripts/check-html-espaces.mjs`, tests dans `tests/check-html-espaces.test.mjs`).
