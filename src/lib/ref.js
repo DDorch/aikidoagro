@@ -8,6 +8,8 @@ export {
   FAMILLE_AUTRES,
   familleProgression,
   blocsProgressions,
+  rangProgression,
+  triAnnuaireProgressions,
   mouvementsAvecVideoDeSource,
   listeRevisionnable,
   sourceRevisionnable,

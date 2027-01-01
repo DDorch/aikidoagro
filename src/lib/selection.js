@@ -53,6 +53,42 @@ export function blocsProgressions(data) {
   })).filter((bloc) => bloc.progressions.length > 0);
 }
 
+// Ordre de l'annuaire des mots-clés (page /techniques/) pour les
+// progressions : la famille FFAAA d'abord, puis toutes les progressions du
+// moins gradé au plus gradé — kyu décroissants (6ème → 1er), puis les
+// examens CSDGE, les plus avancés (fondamentaux, Shodan, Nidan). À égalité
+// de rang, ordre des familles FAMILLES_AFFICHAGE, puis libellé.
+// Fonction pure : les appelants passent la liste en argument (banc de tests
+// comme ailleurs).
+const ORDRE_CSDGE = ['fondamentaux', 'shodan', 'nidan'];
+
+export function rangProgression(nom) {
+  const kyu = nom.match(/(\d+)\s*(?:er|ème)\s*kyu/i);
+  if (kyu) return { kyu: true, num: parseInt(kyu[1], 10), sous: 0 };
+  const bas = nom.toLowerCase();
+  const idx = ORDRE_CSDGE.findIndex((mot) => bas.includes(mot));
+  return { kyu: false, num: 0, sous: idx === -1 ? ORDRE_CSDGE.length : idx };
+}
+
+export function triAnnuaireProgressions(progressions) {
+  return [...progressions].sort((a, b) => {
+    const fa = familleProgression(a.nom);
+    const fb = familleProgression(b.nom);
+    const aFFAAA = fa === 'FFAAA' ? 0 : 1;
+    const bFFAAA = fb === 'FFAAA' ? 0 : 1;
+    if (aFFAAA !== bFFAAA) return aFFAAA - bFFAAA;
+    const ra = rangProgression(a.nom);
+    const rb = rangProgression(b.nom);
+    if (ra.kyu !== rb.kyu) return ra.kyu ? -1 : 1; // les kyu d'abord, les examens CSDGE après
+    if (ra.kyu && ra.num !== rb.num) return rb.num - ra.num; // 6ème avant 1er : du moins gradé au plus gradé
+    if (!ra.kyu && ra.sous !== rb.sous) return ra.sous - rb.sous;
+    const ia = FAMILLES_AFFICHAGE.indexOf(fa);
+    const ib = FAMILLES_AFFICHAGE.indexOf(fb);
+    if (ia !== ib) return ia - ib;
+    return a.nom.localeCompare(b.nom, 'fr');
+  });
+}
+
 // Sémantique VIDÉO STRICTE (spécification, arbitrage 6, amendé le 2026-12-29) :
 // un mouvement est retenu par une source s'il porte au moins une vidéo dont
 // le `sourceId` correspond. Le champ `sources` du mouvement (les références
