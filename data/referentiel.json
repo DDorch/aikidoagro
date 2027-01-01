@@ -545,37 +545,37 @@
    "id": "asu-6eme-kyu",
    "nom": "ASU 6ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-5eme-kyu",
    "nom": "ASU 5ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-4eme-kyu",
    "nom": "ASU 4ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-3eme-kyu",
    "nom": "ASU 3ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-2eme-kyu",
    "nom": "ASU 2ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-1er-kyu",
    "nom": "ASU 1er Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — progression kyu cumulative « All previous techniques plus » (chaque grade inclut les techniques des grades précédents). Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — 1er Kyu : jiyû-waza en trois postures (debout, hanmi handachi, suwariwaza) et tanto dori contre munetsuki, shomenuchi et yokomenuchi (la source ne précise pas les techniques de finition). Aucun mouvement équivalent du référentiel pour l'instant : lacunes recensées — aucune attaque munetsuki, aucune technique de jiyû-waza ; les mouvements tanto dori existants (progressions FFAAA CSDGE) ne sont pas rattachés, la source ASU ne nommant aucune technique de finition (décision mainteneur, ticket #78). L'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   }
  ],
  "sources": [
@@ -762,9 +762,7 @@
     "strasbourg-universite-club-2eme-kyu",
     "ffaaa-csdge-fondamentaux",
     "ffaaa-csdge-exemple-examen-nidan",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-3eme-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -1910,7 +1908,6 @@
     "ffaaa-csdge-fondamentaux",
     "ffaaa-csdge-exemple-examen-nidan",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -2214,7 +2211,6 @@
     "ffaaa-2eme-kyu",
     "strasbourg-universite-club-1er-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -2419,11 +2415,6 @@
     "strasbourg-universite-club-5eme-kyu",
     "hombu-dojo-5eme-kyu",
     "asu-6eme-kyu",
-    "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -2543,11 +2534,6 @@
     "ffaaa-csdge-fondamentaux",
     "strasbourg-universite-club-5eme-kyu",
     "asu-6eme-kyu",
-    "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-4eme-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
@@ -2594,11 +2580,6 @@
     "hombu-dojo-5eme-kyu",
     "ffaaa-csdge-fondamentaux",
     "asu-6eme-kyu",
-    "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-4eme-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
@@ -2768,9 +2749,6 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-4eme-kyu",
     "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
@@ -3157,10 +3135,6 @@
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
     "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
    ],
@@ -3218,10 +3192,6 @@
     "ffaaa-4eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
     "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-4eme-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
@@ -3535,9 +3505,6 @@
     "ffaaa-csdge-fondamentaux",
     "ffaaa-csdge-exemple-examen-nidan",
     "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
@@ -4129,11 +4096,6 @@
     "strasbourg-universite-club-5eme-kyu",
     "ffaaa-csdge-fondamentaux",
     "asu-6eme-kyu",
-    "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
@@ -4172,10 +4134,6 @@
     "ffaaa-1er-kyu",
     "strasbourg-universite-club-3eme-kyu",
     "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -4211,10 +4169,6 @@
     "ffaaa-1er-kyu",
     "strasbourg-universite-club-3eme-kyu",
     "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -4429,9 +4383,6 @@
     "ffaaa-csdge-fondamentaux",
     "strasbourg-universite-club-3eme-kyu",
     "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -4604,10 +4555,6 @@
     "ffaaa-csdge-fondamentaux",
     "strasbourg-universite-club-4eme-kyu",
     "asu-5eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
@@ -4939,7 +4886,6 @@
     "ffaaa-4eme-kyu",
     "strasbourg-universite-club-5eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
@@ -5291,7 +5237,6 @@
     "ffaaa-csdge-exemple-examen-nidan",
     "strasbourg-universite-club-1er-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
    ],
@@ -5520,9 +5465,7 @@
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
     "strasbourg-universite-club-3eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-3eme-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5943,10 +5886,7 @@
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-fondamentaux",
     "strasbourg-universite-club-4eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-4eme-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -6200,9 +6140,6 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-3eme-kyu",
     "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
@@ -6455,7 +6392,6 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-2eme-kyu",
     "hombu-dojo-1er-kyu"
    ],
@@ -6553,9 +6489,6 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-3eme-kyu",
     "hombu-dojo-1er-kyu"
    ],
@@ -6585,8 +6518,7 @@
     }
    ],
    "progressions": [
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-2eme-kyu"
    ],
    "sources": [
     "aikido-club-cheminots",
@@ -6626,7 +6558,6 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -6712,8 +6643,7 @@
     }
    ],
    "progressions": [
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-2eme-kyu"
    ],
    "sources": [
     "la-vaudoise-aikido-budo",
@@ -6910,7 +6840,6 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -6970,7 +6899,6 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-2eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu",
     "hombu-dojo-1er-kyu"
    ],
    "sources": [
@@ -7004,10 +6932,7 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-4eme-kyu",
-    "asu-4eme-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-4eme-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -7064,8 +6989,7 @@
    ],
    "progressions": [
     "strasbourg-universite-club-2eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-2eme-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -7633,9 +7557,7 @@
    "progressions": [
     "ffaaa-1er-kyu",
     "strasbourg-universite-club-1er-kyu",
-    "asu-3eme-kyu",
-    "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-3eme-kyu"
    ],
    "sources": [
     "paul-muller",

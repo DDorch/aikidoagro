@@ -96,6 +96,29 @@ test('panneau Progressions : blocs par famille dans l’ordre d’affichage', ()
   assert.ok(!blocs.some((b) => b.famille === FAMILLE_AUTRES));
 });
 
+test('progressions ASU : dé-cumulées (#78), aucune annonce cumulative', () => {
+  const effectifs = {
+    'asu-6eme-kyu': 4,
+    'asu-5eme-kyu': 5,
+    'asu-4eme-kyu': 7,
+    'asu-3eme-kyu': 3,
+    'asu-2eme-kyu': 11,
+    'asu-1er-kyu': 0,
+  };
+  for (const [id, nb] of Object.entries(effectifs)) {
+    const p = data.progressions.find((x) => x.id === id);
+    assert.ok(p, `progression ${id} absente`);
+    assert.doesNotMatch(p.description, /All previous techniques plus/, `${id} : cumul annoncé`);
+    const lies = data.mouvements.filter((m) => m.progressions.includes(id));
+    assert.equal(lies.length, nb, `effectif ${id}`);
+  }
+  // Le 1er Kyu n'a aucun mouvement équivalent au référentiel : ses lacunes
+  // (jiyû-waza, tanto dori) sont recensées dans sa description.
+  const p1 = data.progressions.find((x) => x.id === 'asu-1er-kyu');
+  assert.match(p1.description, /lacunes/i);
+  assert.match(p1.description, /jiyû-waza/);
+});
+
 test('annuaire /techniques/ : progressions par bloc de famille, du moins gradé au plus gradé', () => {
   const avant = data.progressions.map((p) => p.id);
   const noms = triAnnuaireProgressions(data.progressions).map((p) => p.nom);
@@ -272,17 +295,20 @@ test('bouton des pages de sources : règle vidéo stricte', () => {
   }
 });
 
-test('bouton des pages d’entité : 85 pages au total (78 non-sources + 7 sources)', () => {
+test('bouton des pages d’entité : 84 pages au total (77 non-sources + 7 sources)', () => {
   let nonSources = 0;
   for (const cle of ['techniques', 'attaques', 'situations', 'progressions']) {
     for (const e of data[cle]) {
       if (listeRevisionnable(mouvementsDe(cle, e.id))) nonSources += 1;
     }
   }
-  assert.equal(nonSources, 78);
+  // +4 progressions Hombu Dojo à bouton (ticket #81) ; asu-1er-kyu dé-cumulée
+  // sans mouvement équivalent (lacunes en description, ticket #78) : sa page
+  // d'entité n'a pas de bouton « Réviser cette liste ».
+  assert.equal(nonSources, 77);
   const sources = data.sources.filter((s) => sourceRevisionnable(data, s.id)).length;
   assert.equal(sources, 7);
-  assert.equal(nonSources + sources, 85);
+  assert.equal(nonSources + sources, 84);
   // Jo dori (situation sans mouvement lié) : pas de bouton.
   assert.equal(listeRevisionnable(mouvementsDe('situations', 'jo-dori')), false);
 });
