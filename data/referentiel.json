@@ -822,13 +822,6 @@
      "sourceId": "paul-muller"
     },
     {
-     "url": "https://www.youtube.com/watch?v=JRHCOGJ0Gf8",
-     "generique": false,
-     "variantes": [
-      "ura"
-     ]
-    },
-    {
      "url": "https://www.youtube.com/watch?v=bwAnDWppCXk",
      "generique": false,
      "sourceId": "francois-pichereau"
@@ -2137,10 +2130,6 @@
    "techniqueId": "kote-gaeshi",
    "videos": [
     {
-     "url": "https://www.youtube.com/watch?v=quaPafaZmog",
-     "generique": false
-    },
-    {
      "url": "https://www.youtube.com/watch?v=nLsIrMSNIp4",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
@@ -2176,10 +2165,6 @@
      "url": "https://www.youtube.com/watch?v=jFEtuU6ID90",
      "generique": false,
      "sourceId": "paul-muller"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=sqk0t3-Ln_U",
-     "generique": false
     },
     {
      "url": "https://www.youtube.com/watch?v=JdAFs8xrRHU",
@@ -2326,11 +2311,6 @@
    "techniqueId": "irimi-nage",
    "videos": [
     {
-     "url": "https://www.youtube.com/watch?v=lP_ktzor27k",
-     "generique": false,
-     "sourceId": "paul-muller"
-    },
-    {
      "url": "https://www.youtube.com/watch?v=wgQGWFfxJeA",
      "generique": false,
      "variantes": [
@@ -2342,6 +2322,11 @@
      "url": "https://www.youtube.com/watch?v=STMpGLm-m1Q",
      "generique": false,
      "sourceId": "francois-pichereau"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lP_ktzor27k",
+     "generique": false,
+     "sourceId": "paul-muller"
     }
    ],
    "progressions": [
@@ -3013,13 +2998,6 @@
      "sourceId": "paul-muller"
     },
     {
-     "url": "https://www.youtube.com/watch?v=_rMIt6g8HVk",
-     "generique": false,
-     "variantes": [
-      "ura"
-     ]
-    },
-    {
      "url": "https://www.youtube.com/watch?v=Nh_8QCAZwwI",
      "generique": false,
      "sourceId": "aikido-club-cheminots"
@@ -3053,10 +3031,6 @@
    "attaqueId": "katate-dori-gyaku-hanmi",
    "techniqueId": "sokumen-irimi-nage",
    "videos": [
-    {
-     "url": "https://www.youtube.com/watch?v=GAYr5w5HhQI",
-     "generique": false
-    },
     {
      "url": "https://www.youtube.com/watch?v=_aeT-Bd8jwg",
      "generique": false,
@@ -3220,13 +3194,6 @@
      "sourceId": "paul-muller"
     },
     {
-     "url": "https://www.youtube.com/watch?v=aQH8x1-7zVs",
-     "generique": false,
-     "variantes": [
-      "ura"
-     ]
-    },
-    {
      "url": "https://www.youtube.com/watch?v=JNucTtFGZGw",
      "generique": false,
      "sourceId": "francois-pichereau"
@@ -3295,10 +3262,6 @@
    "attaqueId": "ai-hanmi-katate-dori",
    "techniqueId": "ude-kime-nage",
    "videos": [
-    {
-     "url": "https://www.youtube.com/watch?v=nS95DZghM4w",
-     "generique": false
-    },
     {
      "url": "https://www.youtube.com/watch?v=kg5F_aN5_Ts",
      "generique": false,
@@ -3598,10 +3561,6 @@
    "techniqueId": "ikkyo",
    "videos": [
     {
-     "url": "https://www.youtube.com/watch?v=jY270B9YV2g",
-     "generique": false
-    },
-    {
      "url": "https://www.youtube.com/watch?v=uBhd-RhZ66Y",
      "generique": false,
      "sourceId": "francois-pichereau"
@@ -3627,12 +3586,7 @@
    "situationId": "hanmi-handachi-waza",
    "attaqueId": "shomen-uchi",
    "techniqueId": "nikyo",
-   "videos": [
-    {
-     "url": "https://www.youtube.com/watch?v=4tOqZBTkQww",
-     "generique": false
-    }
-   ],
+   "videos": [],
    "progressions": [
     "ffaaa-1er-kyu"
    ],
@@ -3810,10 +3764,6 @@
    "techniqueId": "nikyo",
    "videos": [
     {
-     "url": "https://www.youtube.com/watch?v=71hCqUhHVlc",
-     "generique": false
-    },
-    {
      "url": "https://www.youtube.com/watch?v=4s5Esx8D46g",
      "generique": false,
      "variantes": [
@@ -3857,10 +3807,6 @@
    "attaqueId": "jodan-tsuki",
    "techniqueId": "sankyo",
    "videos": [
-    {
-     "url": "https://www.youtube.com/watch?v=cy3I3nSX2fM",
-     "generique": false
-    },
     {
      "url": "https://www.youtube.com/watch?v=FqGzgmjccac",
      "generique": false,
@@ -6776,11 +6722,6 @@
    "attaqueId": "shomen-uchi",
    "techniqueId": "aiki-otoshi",
    "videos": [
-    {
-     "url": "https://www.youtube.com/watch?v=C03UA01N7Cs",
-     "generique": false,
-     "sourceId": "paul-muller"
-    },
     {
      "url": "https://www.youtube.com/watch?v=DopLyAv1sxk",
      "generique": false,

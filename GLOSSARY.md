@@ -154,6 +154,17 @@ quelle forme ou quelle technique la vidéo montre et où la situer dans la vidé
 praticien qui révise par la vidéo. Portée par la vidéo et non par le mouvement :
 un mouvement peut porter plusieurs vidéos, chacune avec sa propre consigne.
 
+**Ordre et rétrogradation des vidéos** : dans un mouvement, les vidéos dédiées
+précèdent les vidéos générales, chacune dans l'ordre du référentiel ; la
+première vidéo dédiée est la **vidéo de référence** — celle qui est présentée
+en premier sur la page du mouvement et badgeée en révision. Une vidéo dont le
+propriétaire a désactivé l'intégration tierce (oEmbed 401) est **rétrogradée** :
+elle passe en fin de liste dès que le mouvement propose plusieurs vidéos, les
+vidéos valides restant présentées en premier. Les vidéos privées ou supprimées
+(403) ou absentes (404) sont retirées du référentiel (décision #11,
+2027-01-01). Audit et rétrogradation : `scripts/verifier-videos.mjs` ;
+traitement des vidéos indisponibles : ticket #11.
+
 ## Révision
 
 **Révision ciblée** : session de révision restreinte à une sélection de mouvements,
