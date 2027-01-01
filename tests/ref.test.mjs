@@ -96,31 +96,34 @@ test('panneau Progressions : blocs par famille dans l’ordre d’affichage', ()
   assert.ok(!blocs.some((b) => b.famille === FAMILLE_AUTRES));
 });
 
-test('annuaire /techniques/ : progressions FFAAA d’abord, du moins gradé au plus gradé', () => {
+test('annuaire /techniques/ : progressions par bloc de famille, du moins gradé au plus gradé', () => {
   const avant = data.progressions.map((p) => p.id);
   const noms = triAnnuaireProgressions(data.progressions).map((p) => p.nom);
   assert.deepEqual(noms, [
+    // Bloc FFAAA d'abord, du moins gradé au plus gradé.
     'FFAAA 5ème Kyu',
     'FFAAA 4ème Kyu',
     'FFAAA 3ème Kyu',
     'FFAAA 2ème Kyu',
     'FFAAA 1er Kyu',
-    'Strasbourg Université Club 6ème Kyu',
-    'ASU 6ème Kyu',
-    'Strasbourg Université Club 5ème Kyu',
-    'Hombu Dojo 5ème Kyu',
-    'ASU 5ème Kyu',
-    'Strasbourg Université Club 4ème Kyu',
-    'ASU 4ème Kyu',
-    'Strasbourg Université Club 3ème Kyu',
-    'ASU 3ème Kyu',
-    'Strasbourg Université Club 2ème Kyu',
-    'ASU 2ème Kyu',
-    'Strasbourg Université Club 1er Kyu',
-    'ASU 1er Kyu',
+    // Puis le bloc FFAAA CSDGE, les examens du moins au plus avancé.
     'FFAAA CSDGE fondamentaux',
     'FFAAA CSDGE exemple examen Shodan',
     'FFAAA CSDGE exemple examen Nidan',
+    // Puis les autres familles, dans l'ordre d'affichage, kyu décroissants.
+    'Strasbourg Université Club 6ème Kyu',
+    'Strasbourg Université Club 5ème Kyu',
+    'Strasbourg Université Club 4ème Kyu',
+    'Strasbourg Université Club 3ème Kyu',
+    'Strasbourg Université Club 2ème Kyu',
+    'Strasbourg Université Club 1er Kyu',
+    'Hombu Dojo 5ème Kyu',
+    'ASU 6ème Kyu',
+    'ASU 5ème Kyu',
+    'ASU 4ème Kyu',
+    'ASU 3ème Kyu',
+    'ASU 2ème Kyu',
+    'ASU 1er Kyu',
   ]);
   // Pureté : la liste d'entrée n'est pas réordonnée sur place.
   assert.deepEqual(data.progressions.map((p) => p.id), avant);
