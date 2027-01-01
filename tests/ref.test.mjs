@@ -174,6 +174,18 @@ test('progressions Hombu Dojo : cinq kyu validés (#79), source citée', () => {
     const lies = data.mouvements.filter((m) => m.progressions.includes(id));
     assert.equal(lies.length, nb, `effectif ${id}`);
   }
+  // Voix du club (CODING_STANDARDS.md § Rédaction des textes visibles) : pas
+  // de registre mécanisme ou catalogage interne. Le tableau kyu n'est pas
+  // cumulatif grade par grade (seules les lignes Dan le sont) : la
+  // description renvoie au filtre de révision et, pour les contenus nommés
+  // par le tableau sans mouvement équivalent, au « ne figurent pas encore ».
+  for (const id of Object.keys(effectifs)) {
+    const p = data.progressions.find((x) => x.id === id);
+    assert.doesNotMatch(p.description, /lacune|non cumulative|ticket|décision|mainteneur/i, `${id} : registre interne`);
+    assert.match(p.description, /restent sélectionnables dans le filtre de révision/, `${id} : renvoi au filtre absent`);
+  }
+  const p2 = data.progressions.find((x) => x.id === 'hombu-dojo-2eme-kyu');
+  assert.match(p2.description, /ne figurent pas encore dans le référentiel/);
 });
 
 test('exemple du mainteneur : tech=kote-gaeshi&prog=ffaaa-3eme-kyu → 4 cartes', () => {
