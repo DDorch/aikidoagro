@@ -39,7 +39,7 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
 
 <Base
   titre={titre}
-  description={titre + ' — mouvement du référentiel d\'aïkido de l\'Aïkido Agro' + (videos.length ? ', avec ' + videos.length + ' vidéo' + (videos.length > 1 ? 's' : '') + ' de référence.' : '.')}
+  description={titre + ' — mouvement d\'aïkido du référentiel de l\'Aïkido Agro.'}
   pageType="mouvement"
 >
   <Breadcrumb items={[
@@ -82,11 +82,6 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
   {videos.length > 0 ? (
     <section class="mb-8" aria-labelledby="videos">
       <h2 id="videos" class="text-2xl font-bold mb-2">Vidéos</h2>
-      <p class="text-sm text-encre-doux mb-2">
-        {videos.some((v) => !v.generique)
-          ? 'La vidéo de référence précède ; les autres restent accessibles.'
-          : 'Ce mouvement ne dispose que de sa vidéo générale.'}
-      </p>
       {groupes.map((g) => (
         <div class="mt-5 first:mt-2">
           <h3 class="text-lg font-semibold mb-1">

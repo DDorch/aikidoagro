@@ -5,7 +5,7 @@ import { data } from '../lib/ref';
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base titre="Accueil" description="Aïkido Agro, club d'aïkido du FFAAA à Montpellier et Montferrier-sur-Lez : cours pour tous niveaux, référentiel des techniques et révision vidéo." pageType="club">
+<Base titre="Accueil" description="Aïkido Agro, club d'aïkido du FFAAA à Montpellier et Montferrier-sur-Lez : cours pour tous niveaux et référentiel des techniques." pageType="club">
   <h1 class="text-3xl font-bold mb-2">Aïkido Agro</h1>
   <p class="text-lg mb-8">
     Club d'Aïkido de Montpellier créé en 2002, nous vous accueillons pour vous faire découvrir
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL;
     </a>
     <a href={base + 'reviser/'} class="block p-4 bg-surface border border-bordure rounded-lg hover:border-roi">
       <span class="font-bold text-roi block mb-1">Réviser</span>
-      <span class="text-sm text-encre-doux">Révision espacée des mouvements, en local</span>
+      <span class="text-sm text-encre-doux">Révision espacée des mouvements</span>
     </a>
   </section>
 
@@ -54,10 +54,7 @@ const base = import.meta.env.BASE_URL;
       <li>
         Playlist YouTube du club : <a href="https://www.youtube.com/playlist?list=PLMFRkJJ218o0TGDiXDFUyXrhjXW6BKIDm" class="underline hover:text-roi" rel="noopener noreferrer">Aïkido Agro sur YouTube</a>.
       </li>
-      <li>
-        <a href="https://www.instagram.com/aikidoagro/" class="underline hover:text-roi" rel="noopener noreferrer">Instagram du club</a>
-        — le canal d'actualités du club.
-      </li>
+      <li><a href="https://www.instagram.com/aikidoagro/" class="underline hover:text-roi" rel="noopener noreferrer">Instagram du club</a></li>
     </ul>
 
     <!-- Widget Instagram Feed du club, réglé dans le dashboard Elfsight par le mainteneur.
@@ -67,8 +64,4 @@ const base = import.meta.env.BASE_URL;
     <div class="elfsight-app-9aa85810-c9fb-4cba-9c68-32e8d144fdce" data-elfsight-app-lazy></div>
   </section>
 
-  <p class="text-sm text-encre-doux">
-    Le <a href="http://aikidoagro.free.fr/" class="underline hover:text-roi" rel="noopener noreferrer">site historique aikidoagro.free.fr</a>
-    reste en ligne comme archive.
-  </p>
 </Base>

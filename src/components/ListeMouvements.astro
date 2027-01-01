@@ -6,7 +6,7 @@ interface Props {
   messageVide?: string;
 }
 
-const { mouvements, messageVide = 'Aucun mouvement pour le moment.' } = Astro.props;
+const { mouvements, messageVide = 'Aucun mouvement.' } = Astro.props;
 ---
 
 {mouvements.length === 0

@@ -117,22 +117,18 @@ const decouperSource = (source) => {
 
 <Base
   titre="Glossaire"
-  description={`Glossaire du vocabulaire de l'aïkido de l'Aïkido Agro : ${glossaire.termes.length} termes (rôles, attaques, saisies, ukemi, grades…) définis à partir de documents sources de clubs et de fédérations, avec liens vers le référentiel des techniques.`}
+  description={`Glossaire du vocabulaire de l'aïkido : ${glossaire.termes.length} termes définis à partir de documents sources de clubs et de fédérations.`}
   pageType=""
 >
   <Breadcrumb items={[{ label: 'Accueil', href: base }, { label: 'Glossaire' }]} />
 
   <h1 class="text-3xl font-bold mb-4">Glossaire</h1>
-  <p class="mb-2 text-encre-doux">
+  <p class="mb-8 text-encre-doux">
     Le vocabulaire de l'aïkido du club : {glossaire.termes.length} termes définis à partir du
-    <a href="#sources" class="underline hover:text-roi">documents sources</a>
-    (15 documents PDF + Hombu dojo.txt), avec les variantes rencontrées, les désaccords
+    <a href="#sources" class="underline hover:text-roi">documents sources</a>, avec les variantes rencontrées, les désaccords
     entre sources signalés quand il y en a, et les liens vers les pages du référentiel
     (<a href={base + 'techniques/'} class="underline hover:text-roi">techniques, attaques, situations</a>)
     qui portent leur nom. Dernière mise à jour des données : {glossaire.meta.maj}.
-  </p>
-  <p class="mb-8 text-sm text-encre-doux">
-    Index alphabétique — pas de filtres ni de moteur de recherche sur cette page.
   </p>
 
   <nav aria-label="Index alphabétique" class="flex flex-wrap gap-1 mb-10">

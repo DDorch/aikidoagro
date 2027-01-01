@@ -454,7 +454,7 @@ async function surImport(event) {
     <h1 class="text-3xl font-bold mb-2">Réviser</h1>
     <p class="mb-6 text-encre-doux">
       Révision espacée des mouvements « mouvement → vidéo » (algorithme FSRS). Vos notes restent dans ce
-      navigateur : aucun compte, aucune synchronisation.
+      navigateur.
     </p>
 
     <p v-if="erreur" class="mb-4 p-3 border border-roi/40 bg-roi/5 rounded-md text-roi" role="alert">

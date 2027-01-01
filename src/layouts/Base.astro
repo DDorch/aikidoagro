@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { titre, description = "Référentiel des techniques d'aïkido de l'Aïkido Agro : consultations, vidéos et révision.", pageType, noindex = false } = Astro.props;
+const { titre, description = "Aïkido Agro, club d'aïkido du FFAAA (Montpellier, Montferrier-sur-Lez).", pageType, noindex = false } = Astro.props;
 
 const base = import.meta.env.BASE_URL; // toujours avec / final
 const chemin = Astro.url.pathname;
@@ -167,7 +167,6 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
           <li><a href="https://www.instagram.com/aikidoagro/" class="underline" rel="noopener noreferrer">Instagram</a></li>
           <li><a href="http://aikidoagro.free.fr/" class="underline" rel="noopener noreferrer">Ancien site (archive)</a></li>
         </ul>
-        <p>Les vidéos sont hébergées sur YouTube ; le lecteur est intégré directement dans les pages.</p>
       </div>
     </footer>
 
