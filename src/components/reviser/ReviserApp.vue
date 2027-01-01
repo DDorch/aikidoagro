@@ -66,6 +66,13 @@ const signalement = ref({ ouvert: false, message: '' });
 // était silencieux — le compteur restait à 0 sans explication (diagnostic du
 // 2027-01-01).
 const messageSignalement = ref('');
+// Décision du mainteneur (2027-01-01, issue #59) : le canal signalement est
+// mis en sourdine — tout reste en local et n'atteint pas le mainteneur du
+// site, la fonctionnalité « n'atteint pas sa cible potentielle » ; en
+// attendant une meilleure implémentation, on retire ses points d'entrée de
+// l'interface. Le magasin IndexedDB `signalements` et l'export/import restent
+// en place ; réactiver = remettre ce drapeau à false.
+const SIGNALEMENTS_MUTES = true;
 const signalementEchoue = ref(false);
 const messageImport = ref('');
 
@@ -738,7 +745,7 @@ async function surImport(event) {
                   Revoir dans cette session
                 </button>
                 <button
-                  v-if="!signalement.ouvert"
+                  v-if="!SIGNALEMENTS_MUTES && !signalement.ouvert"
                   class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi"
                   @click="signalement = { ouvert: true, message: '' }"
                 >
@@ -746,7 +753,7 @@ async function surImport(event) {
                 </button>
               </div>
 
-              <div v-if="signalement.ouvert" class="mt-4 p-4 border border-bordure rounded-md bg-papier">
+              <div v-if="!SIGNALEMENTS_MUTES && signalement.ouvert" class="mt-4 p-4 border border-bordure rounded-md bg-papier">
                 <label for="message-signalement" class="block text-sm font-medium mb-1">
                   Problème de vidéo (mauvaise vidéo, vidéo manquante, donnée erronée…) — ce signalement ne modifie
                   pas la note.
@@ -763,7 +770,7 @@ async function surImport(event) {
               </div>
 
               <p
-                v-if="messageSignalement"
+                v-if="!SIGNALEMENTS_MUTES && messageSignalement"
                 class="mt-3 text-sm"
                 :class="signalementEchoue ? 'text-roi' : 'text-encre-doux'"
                 role="status"
@@ -782,8 +789,10 @@ async function surImport(event) {
       <section aria-labelledby="titre-donnees" class="mt-10">
         <h2 id="titre-donnees" class="text-2xl font-bold mb-3">Mes données</h2>
         <p class="mb-3 text-sm text-encre-doux">
-          Exportez ou importez l'ensemble de vos révisions (états FSRS, compteurs, signalements).
-          {{ signalements.length }} signalement{{ signalements.length > 1 ? 's' : '' }} enregistré{{ signalements.length > 1 ? 's' : '' }}.
+          Exportez ou importez l'ensemble de vos révisions (états FSRS, compteurs<template v-if="!SIGNALEMENTS_MUTES">, signalements</template>).<!-- sourdine : compteur masqué avec le canal -->
+          <template v-if="!SIGNALEMENTS_MUTES">
+            {{ signalements.length }} signalement{{ signalements.length > 1 ? 's' : '' }} enregistré{{ signalements.length > 1 ? 's' : '' }}.
+          </template>
         </p>
         <p v-if="messageImport" class="mb-3 text-sm" role="status">{{ messageImport }}</p>
         <div class="flex flex-wrap gap-2">
