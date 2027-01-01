@@ -37,9 +37,11 @@
  * Codes de sortie : 0 tout est intégrable ; 1 au moins un échec confirmé ;
  * 2 aucun échec confirmé mais au moins un résultat non concluant.
  *
- * Détection périodique : site statique, pas de temps réel — lancer ce script
- * régulièrement (ou via une action planifiée) pour détecter les évolutions
- * côté YouTube. Lien avec le ticket #11 (vidéos devenues indisponibles).
+ * Détection périodique : site statique, pas de temps réel — l'action
+ * `.github/workflows/audit-videos.yml` (cron hebdomadaire ou manuel) lance ce
+ * script puis `scripts/notifier-audit-videos.mjs`, qui tient à jour l'issue de
+ * suivi des vidéos en échec. Lien avec le ticket #11 (vidéos devenues
+ * indisponibles).
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -207,6 +209,7 @@ async function main() {
 
   if (modeJson) {
     console.log(JSON.stringify({
+      date: new Date().toISOString(),
       enregistrements: totalEnregistrements,
       identifiants: ids.length,
       compte,
