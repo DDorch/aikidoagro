@@ -65,7 +65,7 @@ Un jyuwaza n'a pas de technique ; une combinaison sans attaque ou un exercice n'
 
 - La page de mouvement affiche toutes les vidéos dédoublonnées : les vidéos dédiées d'abord, puis la ou les vidéos générales avec le badge « Vidéo générale ».
 - Les variantes omote/ura sont signalées lorsqu'elles sont présentes dans les données.
-- Aucune lecture automatique : façade cliquable et lien YouTube ; le lecteur n'est chargé qu'à la demande.
+- Aucune lecture automatique : le lecteur YouTube est intégré directement (sans clic pour le charger) ; un lien YouTube accompagne chaque vidéo.
 - Les pages d'index et les pages d'entité n'intègrent aucun lecteur.
 - Un mouvement sans vidéo affiche un message explicite et un lien vers « Données manquantes » ; les 8 mouvements concernés restent consultables.
 - Les 9 mouvements qui n'ont qu'une vidéo générale affichent cette vidéo avec son badge.
@@ -110,8 +110,8 @@ Aucune carte n'est intégrée directement dans la page de mouvement. Les erreurs
 
 - **Mobile** : mise en page mobile-first, menu réduit, cibles tactiles suffisantes, aucun débordement horizontal.
 - **Accessibilité** : cible WCAG 2.1 AA. Structure sémantique, titres hiérarchisés, lien d'évitement, focus visible, navigation clavier, contrastes suffisants, respect de `prefers-reduced-motion`, aucun autoplay. Les lecteurs vidéo et la recherche sont accessibles au clavier ; les résultats de recherche sont annoncés.
-- **Sans JavaScript** : les pages de consultation (accueil, club, infos, hub, entité, mouvement) restent lisibles et navigables. JavaScript n'est nécessaire que pour la recherche, la révision, l'embed Instagram accepté et le chargement d'un lecteur vidéo à la demande.
-- **Performance** : pages statiques, photographies en chargement différé, lecteurs YouTube chargés après clic, Pagefind chargé pour la recherche, aucun lecteur vidéo sur les index. Les scripts ne sont pas ajoutés aux pages qui n'en ont pas besoin.
+- **Sans JavaScript** : les pages de consultation (accueil, club, infos, hub, entité, mouvement) restent lisibles et navigables, lecteur vidéo intégré compris. JavaScript n'est nécessaire que pour la recherche, la révision et l'embed Instagram accepté.
+- **Performance** : pages statiques, photographies en chargement différé, lecteurs YouTube intégrés avec chargement différé, Pagefind chargé pour la recherche, aucun lecteur vidéo sur les index. Les scripts ne sont pas ajoutés aux pages qui n'en ont pas besoin.
 - **Partage** : URL canoniques, titre et description propres à chaque page, balises Open Graph et Twitter. Pas de widgets ni de scripts de partage social ou de suivi ajouté. L'embed Instagram du club, acté précédemment, reste l'exception acceptée.
 - **Indexation** : `/reviser/`, `/recherche/` et la page 404 sont exclues de l'indexation par les moteurs de recherche ; les autres pages publiques de consultation sont indexables.
 
@@ -120,7 +120,7 @@ Aucune carte n'est intégrée directement dans la page de mouvement. Les erreurs
 - Le hub `/techniques/` présente les cinq familles et la liste des 157 mouvements ; aucune route d'index de famille supplémentaire n'est créée.
 - Les 21 techniques, 17 attaques, 6 situations, 15 progressions et 9 sources ont une page ; `Jo dori` affiche « Aucun mouvement ».
 - Les pages de mouvement affichent titre, tags, description éventuelle, vidéos, progression et sources, fil d'Ariane et action de révision ou renvoi vers les données manquantes.
-- Les vidéos dédiées précèdent les générales, les variantes sont signalées, aucun lecteur n'est chargé automatiquement, aucune page d'index ou d'entité n'a de lecteur.
+- Les vidéos dédiées précèdent les générales, les variantes sont signalées, aucune lecture automatique, aucune page d'index ou d'entité n'a de lecteur.
 - Les 8 mouvements sans vidéo sont absents du deck et listés dans « Données manquantes » ; les 9 mouvements à vidéo générale seule restent consultables.
 - Pagefind est construit après le build et sur `/recherche/` ; l'index couvre les pages et entités de contenu, exclut la révision, la recherche, la 404, les vidéos et les PDF.
 - « Réviser ce mouvement » ouvre une tentative sur une seule carte sans notation automatique et sans modifier le deck normal.
