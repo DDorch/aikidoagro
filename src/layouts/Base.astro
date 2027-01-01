@@ -15,12 +15,17 @@ const { titre, description = "Référentiel des techniques d'aïkido de l'Aïkid
 
 const base = import.meta.env.BASE_URL; // toujours avec / final
 const chemin = Astro.url.pathname;
-const estActif = (cible) => chemin === cible || chemin.startsWith(cible);
+/* Un item est actif si le chemin est égal à son href, ou commence par lui
+   (les sous-pages d'une section gardent l'item de section surligné).
+   Exception : l'accueil (href = base du site, parent de tous les chemins)
+   ne s'actife qu'en égalité stricte — sinon il serait surligné partout. */
+const estActif = (item) =>
+  item.exact ? chemin === item.href : chemin === item.href || chemin.startsWith(item.href);
 
 const urlDepot = 'https://github.com/DDorch/aikidoagro';
 
 const nav = [
-  { label: 'Accueil', href: base },
+  { label: 'Accueil', href: base, exact: true },
   { label: 'Le Club', href: base + 'club/' },
   { label: 'Infos pratiques', href: base + 'infos-pratiques/' },
   { label: 'Techniques', href: base + 'techniques/' },
@@ -88,9 +93,9 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
                   href={item.href}
                   class:list={[
                     'px-2 py-2 rounded-md hover:bg-papier',
-                    estActif(item.href) ? 'text-roi font-semibold underline underline-offset-4' : '',
+                    estActif(item) ? 'text-roi font-semibold underline underline-offset-4' : '',
                   ]}
-                  aria-current={estActif(item.href) ? 'page' : undefined}
+                  aria-current={estActif(item) ? 'page' : undefined}
                 >
                   {item.label}
                 </a>
@@ -131,7 +136,7 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
               </li>
               {nav.map((item) => (
                 <li>
-                  <a href={item.href} class="block px-4 py-2 hover:bg-papier" aria-current={estActif(item.href) ? 'page' : undefined}>
+                  <a href={item.href} class="block px-4 py-2 hover:bg-papier" aria-current={estActif(item) ? 'page' : undefined}>
                     {item.label}
                   </a>
                 </li>
