@@ -5,6 +5,12 @@ import { data, familles, entite, routeMouvement, titreMouvement, routeEntite, tr
 
 const base = import.meta.env.BASE_URL;
 const tousMouvements = data.mouvements;
+// Annuaire : la colonne « Progressions » d'abord, avant « Techniques »
+// (demande du mainteneur) ; les autres familles gardent l'ordre du référentiel.
+const famillesAnnuaire = [
+  ...familles.filter((f) => f.cle === 'progressions'),
+  ...familles.filter((f) => f.cle !== 'progressions'),
+];
 ---
 
 <Base titre="Techniques" description="Le référentiel des techniques d'aïkido de l'Aïkido Agro, avec vidéos de référence et sources." pageType="">
@@ -24,10 +30,11 @@ const tousMouvements = data.mouvements;
   <section class="mb-10" aria-labelledby="annuaire">
     <h2 id="annuaire" class="text-2xl font-bold mb-4">Annuaire des mots-clés</h2>
     <div class="grid sm:grid-cols-2 gap-6">
-      {familles.map((famille) => {
-        // Progressions triées du moins gradé au plus gradé, FFAAA en premier
-        // (demande du mainteneur) ; les autres familles gardent l'ordre du
-        // référentiel.
+      {famillesAnnuaire.map((famille) => {
+        // Progressions regroupées par bloc de famille — FFAAA d'abord, puis
+        // FFAAA CSDGE — et triées du moins gradé au plus gradé dans chaque
+        // bloc (demande du mainteneur) ; les autres familles gardent l'ordre
+        // du référentiel.
         const entites =
           famille.cle === 'progressions'
             ? triAnnuaireProgressions(data.progressions)

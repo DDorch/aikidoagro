@@ -54,10 +54,11 @@ export function blocsProgressions(data) {
 }
 
 // Ordre de l'annuaire des mots-clés (page /techniques/) pour les
-// progressions : la famille FFAAA d'abord, puis toutes les progressions du
-// moins gradé au plus gradé — kyu décroissants (6ème → 1er), puis les
-// examens CSDGE, les plus avancés (fondamentaux, Shodan, Nidan). À égalité
-// de rang, ordre des familles FAMILLES_AFFICHAGE, puis libellé.
+// progressions : par bloc de famille, dans l'ordre FAMILLES_AFFICHAGE —
+// FFAAA d'abord, puis FFAAA CSDGE juste après, puis Strasbourg Université
+// Club, Hombu Dojo, ASU, Autres. À l'intérieur d'un bloc, du moins gradé au
+// plus gradé : kyu décroissants (6ème → 1er), puis les examens CSDGE, les
+// plus avancés (fondamentaux, Shodan, Nidan). À égalité, libellé.
 // Fonction pure : les appelants passent la liste en argument (banc de tests
 // comme ailleurs).
 const ORDRE_CSDGE = ['fondamentaux', 'shodan', 'nidan'];
@@ -72,19 +73,14 @@ export function rangProgression(nom) {
 
 export function triAnnuaireProgressions(progressions) {
   return [...progressions].sort((a, b) => {
-    const fa = familleProgression(a.nom);
-    const fb = familleProgression(b.nom);
-    const aFFAAA = fa === 'FFAAA' ? 0 : 1;
-    const bFFAAA = fb === 'FFAAA' ? 0 : 1;
-    if (aFFAAA !== bFFAAA) return aFFAAA - bFFAAA;
+    const ia = FAMILLES_AFFICHAGE.indexOf(familleProgression(a.nom));
+    const ib = FAMILLES_AFFICHAGE.indexOf(familleProgression(b.nom));
+    if (ia !== ib) return ia - ib; // bloc de famille : FFAAA, puis FFAAA CSDGE, etc.
     const ra = rangProgression(a.nom);
     const rb = rangProgression(b.nom);
-    if (ra.kyu !== rb.kyu) return ra.kyu ? -1 : 1; // les kyu d'abord, les examens CSDGE après
+    if (ra.kyu !== rb.kyu) return ra.kyu ? -1 : 1; // les kyu d'abord, les examens après
     if (ra.kyu && ra.num !== rb.num) return rb.num - ra.num; // 6ème avant 1er : du moins gradé au plus gradé
     if (!ra.kyu && ra.sous !== rb.sous) return ra.sous - rb.sous;
-    const ia = FAMILLES_AFFICHAGE.indexOf(fa);
-    const ib = FAMILLES_AFFICHAGE.indexOf(fb);
-    if (ia !== ib) return ia - ib;
     return a.nom.localeCompare(b.nom, 'fr');
   });
 }
