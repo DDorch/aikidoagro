@@ -203,6 +203,10 @@
           "type": "boolean",
           "description": "Qualifie une vidéo générale réutilisée sur plusieurs mouvements (ex. Aïkido Fondamental de Christian Tissier), par opposition à une vidéo dédiée."
         },
+        "variante": {
+          "type": "boolean",
+          "description": "Déclare la vidéo comme variante de la vidéo de référence du mouvement (badge « Variante » sur la page du mouvement et en révision). À ne pas confondre avec `variantes` (formes omote/ura nommées dans la source). Une vidéo de référence (première vidéo dédiée) ne peut pas porter ce champ."
+        },
         "titre": {
           "type": "string",
           "minLength": 1

@@ -87,12 +87,19 @@ for (const m of donnees.mouvements ?? []) {
   for (const v of m.videos ?? []) {
     verifier(/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}(?:&t=\d+)?$/.test(v.url), 'mouvement ' + m.id + ' : URL vidéo non normalisée (' + v.url + ')');
     verifier(typeof v.generique === 'boolean', 'mouvement ' + m.id + ' : generique manquant (' + v.url + ')');
+    if (v.variante !== undefined) {
+      verifier(typeof v.variante === 'boolean', 'mouvement ' + m.id + ' : variante non booléenne (' + v.url + ')');
+    }
     for (const variante of v.variantes ?? []) {
       verifier(variante === 'omote' || variante === 'ura', 'mouvement ' + m.id + ' : variante inconnue (' + variante + ')');
     }
     const id = v.url.match(/[?&]v=([\w-]{11})/)[1];
     verifier((id === ID_GENERIQUE) === Boolean(v.generique), 'mouvement ' + m.id + ' : generique incohérent avec l\'identifiant (' + v.url + ')');
   }
+  // La vidéo de référence (première vidéo dédiée) ne peut pas être déclarée
+  // variante : le champ `variante` désigne une vidéo autre que la référence.
+  const premiereDediee = (m.videos ?? []).find((v) => !v.generique);
+  verifier(!premiereDediee?.variante, 'mouvement ' + m.id + ' : la vidéo de référence ne peut pas être déclarée variante');
 }
 
 // D1 (ticket #27) : chaque vidéo porte un sourceId (chaîne YouTube qui l'a mise

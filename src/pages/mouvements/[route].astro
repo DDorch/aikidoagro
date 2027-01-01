@@ -96,6 +96,7 @@ const autresLibelles = m.legacyTitle && m.legacyTitle !== titre;
               url={v.url}
               generique={v.generique}
               variante={v.variantes?.[0]}
+              estVariante={v.variante}
               consigne={v.consigne}
               titre={titre + (videos.length > 1 ? ' — vidéo ' + (i + 1) : '')}
             />

@@ -5,11 +5,12 @@ interface Props {
   url: string;
   generique: boolean;
   variante?: 'omote' | 'ura';
+  estVariante?: boolean;
   consigne?: string;
   titre: string;
 }
 
-const { url, generique, variante, consigne, titre } = Astro.props;
+const { url, generique, variante, estVariante, consigne, titre } = Astro.props;
 const id = idVideo(url);
 const debut = debutVideo(url);
 const lienYoutube = 'https://www.youtube.com/watch?v=' + id + (debut ? '&t=' + debut : '');
@@ -35,6 +36,9 @@ const embed = 'https://www.youtube.com/embed/' + id + (debut ? '?start=' + debut
         <span class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">
           {variante === 'omote' ? 'Omote' : 'Ura'}
         </span>
+      )}
+      {estVariante && (
+        <span class="px-2 py-0.5 rounded-full bg-surface text-encre-doux border border-bordure">Variante</span>
       )}
       <a href={lienYoutube} target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
     </span>

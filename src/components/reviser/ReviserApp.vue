@@ -835,6 +835,7 @@ async function effacerBase() {
               :variante="v.variantes && v.variantes[0]"
               :titre="carteActive.titre + ' — vidéo ' + (i + 1)"
               :reference="!v.generique && videosCarte.filter((x) => !x.generique)[0] === v"
+              :est-variante="Boolean(v.variante)"
             />
 
             <div class="mt-6">
