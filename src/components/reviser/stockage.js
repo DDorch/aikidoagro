@@ -8,26 +8,53 @@ const NOM_BD = 'aikidoagro-revision';
 const VERSION_BD = 1;
 const MAGASINS = ['etats', 'signalements', 'compteurs'];
 
+// Une seule connexion IndexedDB pour toute la page : chaque transaction
+// ouvrait la sienne sans jamais la fermer (fuite — diagnostic du 2027-01-01).
+// La promesse est mise en cache ; si la connexion tombe (fermeture par le
+// navigateur), on repart d'une ouverture neuve.
+let connexion = null;
+
 function ouvrir() {
-  return new Promise((resoudre, rejeter) => {
-    const requete = indexedDB.open(NOM_BD, VERSION_BD);
-    requete.onupgradeneeded = () => {
-      const bd = requete.result;
-      if (!bd.objectStoreNames.contains('etats')) bd.createObjectStore('etats', { keyPath: 'id' });
-      if (!bd.objectStoreNames.contains('signalements')) {
-        bd.createObjectStore('signalements', { keyPath: 'cle', autoIncrement: true });
-      }
-      if (!bd.objectStoreNames.contains('compteurs')) bd.createObjectStore('compteurs', { keyPath: 'id' });
-    };
-    requete.onsuccess = () => resoudre(requete.result);
-    requete.onerror = () => rejeter(requete.error);
-  });
+  if (!connexion) {
+    connexion = new Promise((resoudre, rejeter) => {
+      const requete = indexedDB.open(NOM_BD, VERSION_BD);
+      requete.onupgradeneeded = () => {
+        const bd = requete.result;
+        if (!bd.objectStoreNames.contains('etats')) bd.createObjectStore('etats', { keyPath: 'id' });
+        if (!bd.objectStoreNames.contains('signalements')) {
+          bd.createObjectStore('signalements', { keyPath: 'cle', autoIncrement: true });
+        }
+        if (!bd.objectStoreNames.contains('compteurs')) bd.createObjectStore('compteurs', { keyPath: 'id' });
+      };
+      requete.onsuccess = () => {
+        const bd = requete.result;
+        bd.onclose = () => {
+          connexion = null;
+        };
+        resoudre(bd);
+      };
+      requete.onerror = () => rejeter(requete.error);
+    }).catch((e) => {
+      connexion = null; // ne jamais garder une ouverture ratée en cache
+      throw e;
+    });
+  }
+  return connexion;
 }
 
 async function transaction(nomMagasin, mode, fn) {
   const bd = await ouvrir();
   return new Promise((resoudre, rejeter) => {
-    const tx = bd.transaction(nomMagasin, mode);
+    let tx;
+    try {
+      tx = bd.transaction(nomMagasin, mode);
+    } catch (e) {
+      // Connexion morte ou magasin absent : on oublie la connexion pour
+      // réessayer une ouverture propre au prochain appel.
+      connexion = null;
+      rejeter(e);
+      return;
+    }
     const demande = fn(tx.objectStore(nomMagasin));
     tx.oncomplete = () => resoudre(demande?.result ?? null);
     tx.onerror = () => rejeter(tx.error);

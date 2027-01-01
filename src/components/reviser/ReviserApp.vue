@@ -61,6 +61,12 @@ const revelee = ref(false);
 const sessionFinie = ref(false);
 const carteUnique = ref(null);
 const signalement = ref({ ouvert: false, message: '' });
+// Retour d'envoi du signalement (succès ou échec) : l'écriture IndexedDB est
+// asynchrone et peut échouer (stockage bloqué, quota) ; sans message, l'échec
+// était silencieux — le compteur restait à 0 sans explication (diagnostic du
+// 2027-01-01).
+const messageSignalement = ref('');
+const signalementEchoue = ref(false);
 const messageImport = ref('');
 
 // Révision ciblée (conteneur #35, tranche traçante #37) : sélection venue de
@@ -369,8 +375,18 @@ async function noterEtAvancer(note) {
 function avancer() {
   revelee.value = false;
   signalement.value = { ouvert: false, message: '' };
+  messageSignalement.value = '';
+  signalementEchoue.value = false;
   index.value += 1;
   if (index.value >= file.value.length) sessionFinie.value = true;
+}
+
+// « Passer sans noter » : la carte passe à la suite sans écrire la mémoire FSRS
+// ni les compteurs (seuls les boutons de notation écrivent, spéc. carte #1).
+// Le bouton appelait `passer`, fonction jamais définie — clic inerte et
+// silencieux (diagnostic du 2027-01-01).
+function passer() {
+  avancer();
 }
 
 function revoir() {
@@ -383,13 +399,26 @@ function revoir() {
 
 async function envoyerSignalement() {
   if (!carteActive.value) return;
-  await ajouterSignalement({
-    mouvementId: carteActive.value.id,
-    titre: carteActive.value.titre,
-    message: signalement.value.message,
-  });
-  signalements.value = await chargerTout().then((r) => r.signalements);
-  signalement.value = { ouvert: false, message: '' };
+  try {
+    await ajouterSignalement({
+      mouvementId: carteActive.value.id,
+      titre: carteActive.value.titre,
+      message: signalement.value.message,
+    });
+    signalements.value = (await chargerTout()).signalements;
+    signalement.value = { ouvert: false, message: '' };
+    messageSignalement.value =
+      'Signalement enregistré — ' + signalements.value.length + ' au total.';
+    signalementEchoue.value = false;
+  } catch (e) {
+    // Échec visible : le formulaire reste ouvert pour réessayer, le compteur
+    // n'est pas touché, et le mainteneur sait pourquoi rien n'a bougé.
+    messageSignalement.value =
+      "Le signalement n'a pas pu être enregistré (" +
+      (e && e.message ? e.message : String(e)) +
+      ") — réessayez ; vos révisions restent dans ce navigateur.";
+    signalementEchoue.value = true;
+  }
 }
 
 async function telechargerExport() {
@@ -732,6 +761,15 @@ async function surImport(event) {
                   </button>
                 </div>
               </div>
+
+              <p
+                v-if="messageSignalement"
+                class="mt-3 text-sm"
+                :class="signalementEchoue ? 'text-roi' : 'text-encre-doux'"
+                role="status"
+              >
+                {{ messageSignalement }}
+              </p>
             </div>
           </template>
         </div>
