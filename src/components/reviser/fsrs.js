@@ -17,6 +17,15 @@ export function carteVierge() {
 
 // Note une carte et retourne { card, log } pour la note choisie (1..4).
 export function noter(carte, note, maintenant = new Date()) {
+  // Garde-fou (issue #72) : une `last_review` postérieure à `maintenant` — horloge
+  // système qui a reculé entre deux sessions (correction NTP…) — fait lever
+  // « Invalid delta_t » par ts-fsrs (il compare des jours entiers UTC) ; la
+  // notation mourait en silence. On rogne à `maintenant` : la mémoire
+  // (stability/difficulty) est préservée — décision Q3 « jamais réinitialiser » —
+  // et delta_t redevient ≥ 0.
+  if (carte.last_review instanceof Date && carte.last_review > maintenant) {
+    carte = { ...carte, last_review: maintenant };
+  }
   const resultats = moteur.repeat(carte, maintenant);
   return resultats[note];
 }
