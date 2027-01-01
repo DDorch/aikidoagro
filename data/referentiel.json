@@ -495,7 +495,28 @@
    "nom": "Hombu Dojo 5ème Kyu",
    "legacyIds": [
     "56"
-   ]
+   ],
+   "description": "Liste issue du [tableau d'examens officiel de l'Aikikai Hombudô — Examination Guidelines](https://aikikai.or.jp/eng/hombudojo/grading/), consulté le 2027-01-01. Posture : par défaut tachi waza, sauf mention explicite « zagi » du tableau (zagi = suwari waza). Liste non cumulative : les techniques des grades inférieurs restent sélectionnables dans le filtre de révision.\n\nColonne Kokyū-hō : le tableau ne nomme pas d'attaque — les mouvements kokyu-hō du référentiel sont armés (ryōte-dori en zagi ; katate-dori gyaku-hanmi et katate-ryote-dori en tachi)."
+  },
+  {
+   "id": "hombu-dojo-4eme-kyu",
+   "nom": "Hombu Dojo 4ème Kyu",
+   "description": "Liste issue du [tableau d'examens officiel de l'Aikikai Hombudô — Examination Guidelines](https://aikikai.or.jp/eng/hombudojo/grading/), consulté le 2027-01-01. Posture : par défaut tachi waza, sauf mention explicite « zagi » du tableau (zagi = suwari waza). Liste non cumulative : les techniques des grades inférieurs restent sélectionnables dans le filtre de révision.\n\nColonne Kokyū-hō : le tableau ne nomme pas d'attaque — les mouvements kokyu-hō du référentiel sont armés (ryōte-dori en zagi ; katate-dori gyaku-hanmi et katate-ryote-dori en tachi)."
+  },
+  {
+   "id": "hombu-dojo-3eme-kyu",
+   "nom": "Hombu Dojo 3ème Kyu",
+   "description": "Liste issue du [tableau d'examens officiel de l'Aikikai Hombudô — Examination Guidelines](https://aikikai.or.jp/eng/hombudojo/grading/), consulté le 2027-01-01. Posture : par défaut tachi waza, sauf mention explicite « zagi » du tableau (zagi = suwari waza). Liste non cumulative : les techniques des grades inférieurs restent sélectionnables dans le filtre de révision.\n\nColonne Kokyū-hō : le tableau ne nomme pas d'attaque — les mouvements kokyu-hō du référentiel sont armés (ryōte-dori en zagi ; katate-dori gyaku-hanmi et katate-ryote-dori en tachi)."
+  },
+  {
+   "id": "hombu-dojo-2eme-kyu",
+   "nom": "Hombu Dojo 2ème Kyu",
+   "description": "Liste issue du [tableau d'examens officiel de l'Aikikai Hombudô — Examination Guidelines](https://aikikai.or.jp/eng/hombudojo/grading/), consulté le 2027-01-01. Posture : par défaut tachi waza, sauf mention explicite « zagi » du tableau (zagi = suwari waza). Liste non cumulative : les techniques des grades inférieurs restent sélectionnables dans le filtre de révision.\n\nColonne Kokyū-hō : le tableau ne nomme pas d'attaque — les mouvements kokyu-hō du référentiel sont armés (ryōte-dori en zagi ; katate-dori gyaku-hanmi et katate-ryote-dori en tachi).\n\nLacunes (absentes du référentiel) : kaiten-nage × kata-dori en tachi (soto et uchi — seul un hanmi-handachi soto existe) ; jiyū-waza × kata-dori ; shihō-nage × katatedori aï-hanmi en hanmi-handachi."
+  },
+  {
+   "id": "hombu-dojo-1er-kyu",
+   "nom": "Hombu Dojo 1er Kyu",
+   "description": "Liste issue du [tableau d'examens officiel de l'Aikikai Hombudô — Examination Guidelines](https://aikikai.or.jp/eng/hombudojo/grading/), consulté le 2027-01-01. Posture : par défaut tachi waza, sauf mention explicite « zagi » du tableau (zagi = suwari waza). Liste non cumulative : les techniques des grades inférieurs restent sélectionnables dans le filtre de révision.\n\nColonne Kokyū-hō : le tableau ne nomme pas d'attaque — les mouvements kokyu-hō du référentiel sont armés (ryōte-dori en zagi ; katate-dori gyaku-hanmi et katate-ryote-dori en tachi).\n\nLacunes (absentes du référentiel) : jiyū-waza × kata-dori, ryōte-dori, morote-dori ; soto-kaiten-nage × katatedori aï-hanmi ; shihō-nage × katatedori aï-hanmi en hanmi-handachi."
   },
   {
    "id": "ffaaa-csdge-exemple-examen-shodan",
@@ -1099,7 +1120,9 @@
     }
    ],
    "progressions": [
-    "ffaaa-2eme-kyu"
+    "ffaaa-2eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -1125,7 +1148,9 @@
     }
    ],
    "progressions": [
-    "ffaaa-2eme-kyu"
+    "ffaaa-2eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -1323,7 +1348,8 @@
     }
    ],
    "progressions": [
-    "ffaaa-2eme-kyu"
+    "ffaaa-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -1350,7 +1376,8 @@
    ],
    "progressions": [
     "ffaaa-2eme-kyu",
-    "strasbourg-universite-club-4eme-kyu"
+    "strasbourg-universite-club-4eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -1382,7 +1409,8 @@
     }
    ],
    "progressions": [
-    "ffaaa-2eme-kyu"
+    "ffaaa-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -1684,7 +1712,10 @@
    "progressions": [
     "ffaaa-2eme-kyu",
     "strasbourg-universite-club-4eme-kyu",
-    "ffaaa-csdge-exemple-examen-shodan"
+    "ffaaa-csdge-exemple-examen-shodan",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -1879,7 +1910,8 @@
     "ffaaa-csdge-fondamentaux",
     "ffaaa-csdge-exemple-examen-nidan",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -1907,7 +1939,8 @@
    ],
    "progressions": [
     "ffaaa-2eme-kyu",
-    "ffaaa-csdge-exemple-examen-nidan"
+    "ffaaa-csdge-exemple-examen-nidan",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -1934,7 +1967,8 @@
    ],
    "progressions": [
     "ffaaa-2eme-kyu",
-    "ffaaa-csdge-exemple-examen-nidan"
+    "ffaaa-csdge-exemple-examen-nidan",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -1961,7 +1995,8 @@
    ],
    "progressions": [
     "ffaaa-2eme-kyu",
-    "ffaaa-csdge-exemple-examen-nidan"
+    "ffaaa-csdge-exemple-examen-nidan",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -2066,7 +2101,9 @@
    ],
    "progressions": [
     "ffaaa-2eme-kyu",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2177,7 +2214,8 @@
     "ffaaa-2eme-kyu",
     "strasbourg-universite-club-1er-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2332,7 +2370,9 @@
    ],
    "progressions": [
     "ffaaa-5eme-kyu",
-    "strasbourg-universite-club-6eme-kyu"
+    "strasbourg-universite-club-6eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2383,7 +2423,8 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2506,7 +2547,11 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-4eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2553,7 +2598,11 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-4eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2587,7 +2636,11 @@
    "progressions": [
     "ffaaa-5eme-kyu",
     "strasbourg-universite-club-5eme-kyu",
-    "hombu-dojo-5eme-kyu"
+    "hombu-dojo-5eme-kyu",
+    "hombu-dojo-4eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2717,7 +2770,10 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2826,7 +2882,9 @@
    ],
    "progressions": [
     "ffaaa-4eme-kyu",
-    "strasbourg-universite-club-5eme-kyu"
+    "strasbourg-universite-club-5eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2866,7 +2924,9 @@
    "progressions": [
     "ffaaa-4eme-kyu",
     "strasbourg-universite-club-5eme-kyu",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -2928,7 +2988,8 @@
    "progressions": [
     "ffaaa-4eme-kyu",
     "strasbourg-universite-club-5eme-kyu",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3099,7 +3160,9 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -3158,7 +3221,10 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-4eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -3244,7 +3310,9 @@
    ],
    "progressions": [
     "ffaaa-4eme-kyu",
-    "strasbourg-universite-club-6eme-kyu"
+    "strasbourg-universite-club-6eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -3321,7 +3389,10 @@
    ],
    "progressions": [
     "ffaaa-4eme-kyu",
-    "strasbourg-universite-club-5eme-kyu"
+    "strasbourg-universite-club-5eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3362,7 +3433,9 @@
     "ffaaa-4eme-kyu",
     "strasbourg-universite-club-4eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "hombu-dojo-4eme-kyu",
+    "hombu-dojo-3eme-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3464,7 +3537,10 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3507,7 +3583,8 @@
    ],
    "progressions": [
     "ffaaa-4eme-kyu",
-    "strasbourg-universite-club-1er-kyu"
+    "strasbourg-universite-club-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3887,7 +3964,10 @@
    ],
    "progressions": [
     "ffaaa-1er-kyu",
-    "strasbourg-universite-club-4eme-kyu"
+    "strasbourg-universite-club-4eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -3926,7 +4006,8 @@
    "progressions": [
     "ffaaa-1er-kyu",
     "strasbourg-universite-club-1er-kyu",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -4052,7 +4133,10 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -4091,7 +4175,8 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -4129,7 +4214,8 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -4345,7 +4431,8 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -4404,7 +4491,8 @@
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
     "ffaaa-csdge-fondamentaux",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -4519,7 +4607,10 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "christian-tissier",
@@ -4690,7 +4781,9 @@
    "progressions": [
     "ffaaa-5eme-kyu",
     "ffaaa-csdge-fondamentaux",
-    "strasbourg-universite-club-6eme-kyu"
+    "strasbourg-universite-club-6eme-kyu",
+    "hombu-dojo-5eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -4846,7 +4939,10 @@
     "ffaaa-4eme-kyu",
     "strasbourg-universite-club-5eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "aikido-club-cheminots",
@@ -4931,7 +5027,8 @@
     }
    ],
    "progressions": [
-    "ffaaa-3eme-kyu"
+    "ffaaa-3eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5003,7 +5100,10 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
-    "strasbourg-universite-club-4eme-kyu"
+    "strasbourg-universite-club-4eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5036,7 +5136,10 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5078,7 +5181,10 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "ffaaa-csdge-exemple-examen-shodan",
-    "strasbourg-universite-club-2eme-kyu"
+    "strasbourg-universite-club-2eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5185,7 +5291,9 @@
     "ffaaa-csdge-exemple-examen-nidan",
     "strasbourg-universite-club-1er-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5648,7 +5756,8 @@
    ],
    "progressions": [
     "ffaaa-1er-kyu",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -5796,7 +5905,8 @@
    ],
    "progressions": [
     "ffaaa-1er-kyu",
-    "ffaaa-csdge-fondamentaux"
+    "ffaaa-csdge-fondamentaux",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -6092,7 +6202,10 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -6183,7 +6296,8 @@
    ],
    "progressions": [
     "ffaaa-3eme-kyu",
-    "strasbourg-universite-club-1er-kyu"
+    "strasbourg-universite-club-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -6341,7 +6455,9 @@
    "progressions": [
     "ffaaa-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "francois-pichereau"
@@ -6372,7 +6488,9 @@
     }
    ],
    "progressions": [
-    "ffaaa-3eme-kyu"
+    "ffaaa-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -6437,7 +6555,9 @@
     "asu-4eme-kyu",
     "asu-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "aikido-club-cheminots",
@@ -6506,7 +6626,8 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "aikido-club-cheminots",
@@ -6789,7 +6910,8 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-3eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -6848,7 +6970,8 @@
     "ffaaa-3eme-kyu",
     "strasbourg-universite-club-2eme-kyu",
     "asu-2eme-kyu",
-    "asu-1er-kyu"
+    "asu-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -7051,7 +7174,10 @@
     }
    ],
    "progressions": [
-    "strasbourg-universite-club-3eme-kyu"
+    "strasbourg-universite-club-3eme-kyu",
+    "hombu-dojo-3eme-kyu",
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller",
@@ -7348,7 +7474,8 @@
     }
    ],
    "progressions": [
-    "strasbourg-universite-club-1er-kyu"
+    "strasbourg-universite-club-1er-kyu",
+    "hombu-dojo-1er-kyu"
    ],
    "sources": [
     "paul-muller"
@@ -8401,7 +8528,10 @@
      "sourceId": "francois-pichereau"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "hombu-dojo-2eme-kyu",
+    "hombu-dojo-1er-kyu"
+   ],
    "sources": [
     "francois-pichereau"
    ],
@@ -8821,7 +8951,9 @@
      "sourceId": "francois-pichereau"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "hombu-dojo-1er-kyu"
+   ],
    "sources": [
     "francois-pichereau"
    ],
@@ -8841,7 +8973,9 @@
      "sourceId": "francois-pichereau"
     }
    ],
-   "progressions": [],
+   "progressions": [
+    "hombu-dojo-1er-kyu"
+   ],
    "sources": [
     "francois-pichereau"
    ],

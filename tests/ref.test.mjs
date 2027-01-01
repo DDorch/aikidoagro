@@ -89,7 +89,7 @@ test('panneau Progressions : blocs par famille dans l’ordre d’affichage', ()
     FFAAA: 5,
     'FFAAA CSDGE': 3,
     'Strasbourg Université Club': 6,
-    'Hombu Dojo': 1,
+    'Hombu Dojo': 5,
     ASU: 6,
   });
   // Bloc de repli absent tant qu'aucune progression n'est sans préfixe connu.
@@ -118,6 +118,10 @@ test('annuaire /techniques/ : progressions par bloc de famille, du moins gradé 
     'Strasbourg Université Club 2ème Kyu',
     'Strasbourg Université Club 1er Kyu',
     'Hombu Dojo 5ème Kyu',
+    'Hombu Dojo 4ème Kyu',
+    'Hombu Dojo 3ème Kyu',
+    'Hombu Dojo 2ème Kyu',
+    'Hombu Dojo 1er Kyu',
     'ASU 6ème Kyu',
     'ASU 5ème Kyu',
     'ASU 4ème Kyu',
@@ -127,6 +131,23 @@ test('annuaire /techniques/ : progressions par bloc de famille, du moins gradé 
   ]);
   // Pureté : la liste d'entrée n'est pas réordonnée sur place.
   assert.deepEqual(data.progressions.map((p) => p.id), avant);
+});
+
+test('progressions Hombu Dojo : cinq kyu validés (#79), source citée', () => {
+  const effectifs = {
+    'hombu-dojo-5eme-kyu': 5,
+    'hombu-dojo-4eme-kyu': 5,
+    'hombu-dojo-3eme-kyu': 18,
+    'hombu-dojo-2eme-kyu': 29,
+    'hombu-dojo-1er-kyu': 57,
+  };
+  for (const [id, nb] of Object.entries(effectifs)) {
+    const p = data.progressions.find((x) => x.id === id);
+    assert.ok(p, `progression ${id} absente`);
+    assert.match(p.description, /aikikai\.or\.jp\/eng\/hombudojo\/grading/, `${id} : source non citée`);
+    const lies = data.mouvements.filter((m) => m.progressions.includes(id));
+    assert.equal(lies.length, nb, `effectif ${id}`);
+  }
 });
 
 test('exemple du mainteneur : tech=kote-gaeshi&prog=ffaaa-3eme-kyu → 4 cartes', () => {
@@ -197,13 +218,15 @@ test('mouvement multi-progressions : retenu par chacune de ses progressions', ()
   }
 });
 
-test('les 76 mouvements sans progression ne sont jamais retenus par prog', () => {
+test('les 73 mouvements sans progression ne sont jamais retenus par prog', () => {
   // 9 depuis la progression ASU (mv 208 et 204 rattachés asu-2eme-kyu +
   // cumulatif) ; avant : 11 après la correction des grades FFAAA d'après le
-  // guide du débutant (mv 195, 201, 203 rattachés ffaaa-3eme-kyu). L'audit
-  // chaîne Pichereau ajoute 67 mouvements créés sans progression (lots 2 à 4).
+  // guide du débutant (mv 195, 201, 203 rattachés ffaaa-3eme-kyu) ; 3 de moins
+  // depuis les progressions Hombu Dojo (mv rattachés aux grades Hombu Dojo,
+  // ticket #81). L'audit chaîne Pichereau ajoute 67 mouvements créés sans
+  // progression (lots 2 à 4).
   const sansProgression = data.mouvements.filter((m) => m.progressions.length === 0);
-  assert.equal(sansProgression.length, 76);
+  assert.equal(sansProgression.length, 73);
   for (const p of data.progressions) {
     const ids = new Set(selectionRevision(data, { prog: [p.id] }).cibles.map((m) => m.id));
     for (const m of sansProgression) assert.ok(!ids.has(m.id));
@@ -249,17 +272,17 @@ test('bouton des pages de sources : règle vidéo stricte', () => {
   }
 });
 
-test('bouton des pages d’entité : 81 pages au total (74 non-sources + 7 sources)', () => {
+test('bouton des pages d’entité : 85 pages au total (78 non-sources + 7 sources)', () => {
   let nonSources = 0;
   for (const cle of ['techniques', 'attaques', 'situations', 'progressions']) {
     for (const e of data[cle]) {
       if (listeRevisionnable(mouvementsDe(cle, e.id))) nonSources += 1;
     }
   }
-  assert.equal(nonSources, 74);
+  assert.equal(nonSources, 78);
   const sources = data.sources.filter((s) => sourceRevisionnable(data, s.id)).length;
   assert.equal(sources, 7);
-  assert.equal(nonSources + sources, 81);
+  assert.equal(nonSources + sources, 85);
   // Jo dori (situation sans mouvement lié) : pas de bouton.
   assert.equal(listeRevisionnable(mouvementsDe('situations', 'jo-dori')), false);
 });

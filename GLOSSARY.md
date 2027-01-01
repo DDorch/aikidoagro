@@ -130,7 +130,7 @@ position de la saisie vis-à-vis (*gyaku hanmi katate dori*).
 par un pas en avant ou sur le côté, plutôt que par la confrontation ; base de l'*irimi
 nage* (lancer par l'entrée) et du *sokumen irimi nage*.
 
-**Suwari waza** (座技) : techniques exécutées à genoux (position *seiza*), tori et uke
+**Suwari waza** (座技, aussi *zagi*) : techniques exécutées à genoux (position *seiza*), tori et uke
 en vis-à-vis agenouillés.
 
 **Tachi waza** (立ち技) : techniques exécutées debout, par opposition au suwari waza.
