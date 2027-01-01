@@ -24,7 +24,8 @@ import {
   videosAffichees,
 } from '../../lib/ref';
 import { NOTES, carteVierge, noter, estDue, serialiser, deserialiser } from './fsrs.js';
-import { chargerTout, saverEtat, ajouterSignalement, saverCompteur, exporter, importer } from './stockage.js';
+import { chargerTout, saverEtat, ajouterSignalement, saverCompteur, exporter, importer, effacerMemoireRevision } from './stockage.js';
+import { calculerIndicateurs } from '../../lib/etat-revision.js';
 import VideoFacade from './VideoFacade.vue';
 import PanneauxFiltres from './PanneauxFiltres.vue';
 
@@ -75,6 +76,15 @@ const messageSignalement = ref('');
 const SIGNALEMENTS_MUTES = true;
 const signalementEchoue = ref(false);
 const messageImport = ref('');
+// Reset de la base de révision (spécification issue #67) : global, confirmation
+// lourde — panneau en ligne avec saisie de REINITIALISER ; l'export est proposé
+// en amorce mais n'est pas exigé.
+const reset = ref({ ouvert: false, mot: '', enCours: false });
+const messageReset = ref('');
+const messageResetEchoue = ref(false);
+const motCorrespond = computed(
+  () => reset.value.mot.trim().toLowerCase() === 'reinitialiser',
+);
 
 // Révision ciblée (conteneur #35, tranche traçante #37) : sélection venue de
 // l'URL (`tout=1` d'abord ; prog/tech/att/sit/src lisibles dès maintenant,
@@ -105,6 +115,34 @@ const exclusionsCible = computed(() =>
 const libelleCible = computed(() =>
   filtres.value ? libelleSelection(data, filtres.value) : '',
 );
+
+// ---------- Tableau de bord de l'état de révision (spécification issue #67) ----------
+// Même sélection que la file : la sélection ciblée s'il y en a une, sinon
+// toute la base. Recalcul réactif — les changements de filtre et les notes
+// se répercutent en direct sur les indicateurs.
+const idsSelection = computed(() =>
+  modeCible.value ? fileCible.value : toutesCartes.map((c) => c.id),
+);
+const indicateurs = computed(() =>
+  calculerIndicateurs({
+    ids: idsSelection.value,
+    etats: etats.value,
+    compteurs: compteurs.value,
+  }),
+);
+const derniereRevisionLibelle = computed(() =>
+  indicateurs.value.derniereRevision
+    ? new Date(indicateurs.value.derniereRevision).toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    : '—',
+);
+function largeurSegment(n) {
+  const total = Math.max(indicateurs.value.suivies, 1);
+  return (100 * n) / total + '%';
+}
 
 function trierParEcheance(cartes) {
   const maintenant = new Date();
@@ -447,6 +485,34 @@ async function surImport(event) {
   construireFile();
   messageImport.value = 'Import réussi : les données locales ont été remplacées.';
 }
+
+// Reset de la base de révision (spécification issue #67) : efface etats +
+// compteurs (signalements conservés) et met à jour sur place — pas de
+// rechargement : mémoire vidée, file reconstruite, session en cours terminée.
+// Le tableau de bord neuf est la confirmation visuelle ; le message le dit.
+async function effacerBase() {
+  if (!motCorrespond.value || reset.value.enCours) return;
+  reset.value.enCours = true;
+  messageReset.value = '';
+  messageResetEchoue.value = false;
+  try {
+    await effacerMemoireRevision();
+    etats.value = new Map();
+    compteurs.value = new Map();
+    sessionLancee.value = false;
+    sessionFinie.value = false;
+    reset.value = { ouvert: false, mot: '', enCours: false };
+    construireFile();
+    messageReset.value = 'Base de révision réinitialisée.';
+  } catch (e) {
+    reset.value.enCours = false;
+    messageResetEchoue.value = true;
+    messageReset.value =
+      'La base na pas pu etre effacee (' +
+      (e && e.message ? e.message : String(e)) +
+      ') — reessayez.';
+  }
+}
 </script>
 
 <template>
@@ -610,6 +676,55 @@ async function surImport(event) {
         </div>
       </div>
 
+      <!-- Tableau de bord de l'état de révision (spécification issue #67,
+           variante B « carte de synthèse ») : panneau unique en tête de page —
+           sous le bandeau de sélection s'il existe, au-dessus de la file.
+           Indicateurs sur la sélection courante, recalcul en direct. -->
+      <section
+        aria-labelledby="titre-tableau-bord"
+        class="mb-4 bg-surface border border-bordure rounded-lg p-4"
+      >
+        <h2 id="titre-tableau-bord" class="sr-only">État de la base de révision</h2>
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span class="text-3xl font-bold tabular-nums">{{ indicateurs.aReviser }}</span>
+          <span class="text-sm text-encre-doux">
+            à réviser aujourd'hui sur {{ indicateurs.suivies }}
+            carte{{ indicateurs.suivies > 1 ? 's' : '' }} suivie{{ indicateurs.suivies > 1 ? 's' : '' }}
+          </span>
+        </div>
+        <div
+          class="flex h-3 rounded-full overflow-hidden mt-3 mb-2 bg-bordure"
+          role="img"
+          :aria-label="
+            indicateurs.nouvelles + ' nouvelles, ' +
+            indicateurs.apprentissage + ' en apprentissage, ' +
+            indicateurs.rappel + ' en rappel'
+          "
+        >
+          <div class="bg-or" :style="{ width: largeurSegment(indicateurs.nouvelles) }"></div>
+          <div class="bg-olive" :style="{ width: largeurSegment(indicateurs.apprentissage) }"></div>
+          <div class="bg-roi" :style="{ width: largeurSegment(indicateurs.rappel) }"></div>
+        </div>
+        <p class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-encre-doux m-0">
+          <span
+            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-or mr-1" aria-hidden="true"></span
+            >{{ indicateurs.nouvelles }} nouvelles</span
+          >
+          <span
+            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-olive mr-1" aria-hidden="true"></span
+            >{{ indicateurs.apprentissage }} en apprentissage</span
+          >
+          <span
+            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-roi mr-1" aria-hidden="true"></span
+            >{{ indicateurs.rappel }} en rappel</span
+          >
+        </p>
+        <p class="text-sm text-encre-doux mt-2 mb-0">
+          {{ indicateurs.revisions }} révision{{ indicateurs.revisions > 1 ? 's' : '' }} au total ·
+          dernière révision : {{ derniereRevisionLibelle }}
+        </p>
+      </section>
+
       <!-- Ligne consciente du mode (revue du mainteneur, 2026-12-30) : elle
            affichait le reste de la file quotidienne y compris en mode ciblé
            avant lancement (« 156 cartes à réviser dans la file » sous le
@@ -769,6 +884,10 @@ async function surImport(event) {
           </template>
         </p>
         <p v-if="messageImport" class="mb-3 text-sm" role="status">{{ messageImport }}</p>
+        <p class="mb-3 text-sm">
+          Attention : le reset efface <strong>toutes</strong> vos révisions, toutes sélections
+          confondues. Cette action est irréversible.
+        </p>
         <div class="flex flex-wrap gap-2">
           <button class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi" @click="telechargerExport">
             Exporter (JSON)
@@ -777,6 +896,54 @@ async function surImport(event) {
             Importer (JSON)
             <input type="file" accept="application/json,.json" class="sr-only" @change="surImport" />
           </label>
+          <button
+            class="px-3 py-2 rounded-md border border-roi/40 text-roi hover:bg-roi/5"
+            :aria-expanded="reset.ouvert"
+            @click="reset.ouvert = !reset.ouvert; reset.mot = ''"
+          >
+            Réinitialiser la base de révision
+          </button>
+        </div>
+        <p
+          v-if="messageReset"
+          class="mb-3 text-sm"
+          :class="messageResetEchoue ? 'text-roi' : 'text-encre-doux'"
+          role="status"
+        >
+          {{ messageReset }}
+        </p>
+        <div v-if="reset.ouvert" class="mt-3 p-4 border border-roi/40 rounded-md bg-papier">
+          <p class="text-sm mb-3">
+            Cette action efface <strong>toutes</strong> vos révisions (toutes sélections
+            confondues) : états FSRS et compteurs. Elle est irréversible.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi" @click="telechargerExport">
+              Exporter d'abord (JSON)
+            </button>
+          </div>
+          <label for="mot-reset" class="block text-sm font-medium mb-1">
+            Tapez <code>REINITIALISER</code> pour confirmer :
+          </label>
+          <input
+            id="mot-reset"
+            type="text"
+            v-model="reset.mot"
+            autocomplete="off"
+            class="w-full max-w-xs px-3 py-2 border border-bordure rounded-md bg-surface"
+          />
+          <div class="flex gap-2 mt-2">
+            <button
+              class="px-3 py-2 bg-roi text-papier rounded-md hover:bg-roi-fonce disabled:opacity-50 disabled:cursor-not-allowed"
+              :disabled="!motCorrespond || reset.enCours"
+              @click="effacerBase"
+            >
+              Effacer définitivement
+            </button>
+            <button class="px-3 py-2 rounded-md border border-bordure bg-surface" @click="reset.ouvert = false; reset.mot = ''">
+              Annuler
+            </button>
+          </div>
         </div>
       </section>
     </template>

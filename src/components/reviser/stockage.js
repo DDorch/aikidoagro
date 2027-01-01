@@ -123,3 +123,17 @@ export async function importer(texte) {
   });
   return null;
 }
+// Reset de la base de révision : efface les deux magasins de mémoire de
+// révision (etats, compteurs) en UNE transaction, et conserve `signalements`
+// (canal distinct). Spécification : tableau-bord-revision (issue #67).
+export async function effacerMemoireRevision() {
+  const bd = await ouvrir();
+  await new Promise((resoudre, rejeter) => {
+    const tx = bd.transaction(['etats', 'compteurs'], 'readwrite');
+    tx.objectStore('etats').clear();
+    tx.objectStore('compteurs').clear();
+    tx.oncomplete = () => resoudre();
+    tx.onerror = () => rejeter(tx.error);
+    tx.onabort = () => rejeter(tx.error);
+  });
+}
