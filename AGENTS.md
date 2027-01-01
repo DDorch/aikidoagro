@@ -12,6 +12,13 @@ Default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-f
 
 Single-context: root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`.
 
+### Site copy
+
+Writing or editing user-facing site text — page prose, footer, buttons, meta
+descriptions? Follow `CODING_STANDARDS.md` § « Rédaction des textes visibles »:
+club voice, the tics observed in this repo each with its rewrite, counts read
+from data.
+
 ### Change reports
 
 In every work report, include links to the pages the change affects, under the
