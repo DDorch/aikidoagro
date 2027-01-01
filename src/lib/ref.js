@@ -15,6 +15,7 @@ export {
   sourceRevisionnable,
   lienRevision,
   selectionRevision,
+  selectionValide,
   lireSelection,
   libelleSelection,
   nbMouvementsParValeur,

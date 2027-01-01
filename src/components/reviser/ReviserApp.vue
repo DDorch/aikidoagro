@@ -22,9 +22,11 @@ import {
   sourcesRevisionnables,
   mouvementsAvecVideoDeSource,
   videosAffichees,
+  selectionValide,
 } from '../../lib/ref';
 import { NOTES, carteVierge, noter, estDue, serialiser, deserialiser } from './fsrs.js';
 import { chargerTout, saverEtat, ajouterSignalement, saverCompteur, exporter, importer, effacerMemoireRevision } from './stockage.js';
+import { lireFiltreMemorise, saverFiltre, oublierFiltre } from './memorisation.js';
 import { calculerIndicateurs } from '../../lib/etat-revision.js';
 import VideoFacade from './VideoFacade.vue';
 import PanneauxFiltres from './PanneauxFiltres.vue';
@@ -96,6 +98,10 @@ const motCorrespond = computed(
 // l'URL (`tout=1` d'abord ; prog/tech/att/sit/src lisibles dès maintenant,
 // leur barre de filtres arrive avec #38). La session ne démarre qu'au clic
 // sur le bouton de lancement.
+// Mémorisation du filtre (demande du mainteneur, 2027-01-02) : la dernière
+// sélection est mémorisée dans le navigateur (memorisation.js) et restaurée à
+// la visite suivante de /reviser/ sans paramètres d'URL ; « tout le
+// référentiel » et tout retour explicite au quotidien effacent la mémoire.
 const filtres = ref(null);
 const sessionLancee = ref(false);
 const reprises = ref(0);
@@ -275,6 +281,9 @@ function modifierFiltres(cle, valeur, actif) {
   if (reste) {
     filtres.value = courant;
     sessionLancee.value = false;
+    // Dernière sélection mémorisée : restaurée à la prochaine visite sans
+    // paramètres (demande du mainteneur, 2027-01-02).
+    saverFiltre(courant);
     synchroniserUrl();
     construireFile();
   } else {
@@ -294,6 +303,9 @@ function retirerPuce(puce) {
 function effacerTout() {
   filtres.value = null;
   sessionLancee.value = false;
+  // Retour explicite à la révision quotidienne : la mémoire du filtre est
+  // effacée, la prochaine visite retombera sur le quotidien.
+  oublierFiltre();
   synchroniserUrl();
   construireFile();
 }
@@ -369,6 +381,9 @@ function retourQuotidien() {
   filtres.value = null;
   sessionLancee.value = false;
   reprises.value = 0;
+  // Choix explicite du quotidien en fin de session : la mémoire du filtre
+  // est effacée (demande du mainteneur, 2027-01-02).
+  oublierFiltre();
   try {
     history.replaceState(null, '', base + 'reviser/');
   } catch (e) {
@@ -391,11 +406,37 @@ onMounted(async () => {
   const lue = lireSelection(data, new URLSearchParams(window.location.search));
   if (lue.carte) carteUnique.value = lue.carte;
   else if (lue.filtres) {
-    filtres.value = lue.filtres;
-    // Décision Q3 amendée (revue du mainteneur, 2026-12-30) : la session
-    // ciblée démarre dès l'arrivée — la première carte de la sélection est
-    // affichée immédiatement, le mouvement proposé correspond au filtre.
-    sessionLancee.value = true;
+    if (lue.filtres.tout) {
+      filtres.value = lue.filtres;
+      sessionLancee.value = true;
+      // « Tout le référentiel » n'est pas mémorisable (mainteneur,
+      // 2027-01-02) : il signifie « aucun filtre » — il efface la mémoire.
+      oublierFiltre();
+    } else {
+      filtres.value = lue.filtres;
+      // La sélection venue de l'URL devient la sélection mémorisée : le
+      // dernier filtre utilisé est restauré à la prochaine visite nu.
+      saverFiltre(lue.filtres);
+      // Décision Q3 amendée (revue du mainteneur, 2026-12-30) : la session
+      // ciblée démarre dès l'arrivée — la première carte de la sélection est
+      // affichée immédiatement, le mouvement proposé correspond au filtre.
+      sessionLancee.value = true;
+    }
+  } else {
+    // Aucun paramètre d'URL : restauration du filtre mémorisé (demande du
+    // mainteneur, 2027-01-02). Les valeurs disparues du référentiel sont
+    // écartées ; plus rien ne reste, la mémoire est effacée et le quotidien
+    // prend le relais.
+    const memorise = lireFiltreMemorise();
+    if (memorise) {
+      const valide = selectionValide(data, memorise);
+      if (Object.keys(valide).length) {
+        filtres.value = valide;
+        sessionLancee.value = true;
+      } else {
+        oublierFiltre();
+      }
+    }
   }
   construireFile();
   pret.value = true;
@@ -507,6 +548,8 @@ async function surImport(event) {
 // compteurs (signalements conservés) et met à jour sur place — pas de
 // rechargement : mémoire vidée, file reconstruite, session en cours terminée.
 // Le tableau de bord neuf est la confirmation visuelle ; le message le dit.
+// Le filtre mémorisé survit au reset (mainteneur, 2027-01-02) : c'est un
+// choix d'interface, pas de la mémoire de révision.
 async function effacerBase() {
   if (!motCorrespond.value || reset.value.enCours) return;
   reset.value.enCours = true;
@@ -593,16 +636,26 @@ async function effacerBase() {
              bouton classique — chevron + aria-expanded. Le bloc arrive replié
              en mode ciblé ; l'ouvrir pendant une session ramène à la barre en
              gardant la sélection courante. -->
-        <button
-          v-if="!sessionFinie"
-          type="button"
-          class="mt-3 inline-flex items-center gap-1 text-sm font-medium underline hover:text-roi"
-          :aria-expanded="filtresOuverts"
-          @click="basculerBarre"
-        >
-          <span aria-hidden="true">{{ filtresOuverts ? '▾' : '▸' }}</span>
-          {{ filtresOuverts ? 'Replier les filtres' : 'Modifier les filtres' }}
-        </button>
+        <div v-if="!sessionFinie" class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            class="inline-flex items-center gap-1 text-sm font-medium underline hover:text-roi"
+            :aria-expanded="filtresOuverts"
+            @click="basculerBarre"
+          >
+            <span aria-hidden="true">{{ filtresOuverts ? '▾' : '▸' }}</span>
+            {{ filtresOuverts ? 'Replier les filtres' : 'Modifier les filtres' }}
+          </button>
+          <!-- Sortie toujours visible d'un filtre mémorisé oublié (demande du
+               mainteneur, 2027-01-02) : retour au quotidien, mémoire effacée. -->
+          <button
+            type="button"
+            class="text-sm underline text-encre-doux hover:text-roi"
+            @click="effacerTout"
+          >
+            Réinitialiser les filtres
+          </button>
+        </div>
 
         <div v-show="filtresOuverts">
         <template v-if="!sessionLancee && !sessionFinie">

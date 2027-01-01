@@ -37,6 +37,10 @@ afterEach(() => {
   wrapper?.unmount();
   wrapper = null;
   document.body.innerHTML = '';
+  // Mémorisation du filtre (2027-01-02) : une sélection fondée par un test
+  // est restaurée à la visite nu suivante — chaque test part d'une mémoire
+  // vierge pour ne pas croiser les modes quotidien/ciblé.
+  localStorage.clear();
 });
 
 describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () => {

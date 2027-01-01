@@ -185,6 +185,13 @@ jouent aucun rôle). Par opposition à la **révision quotidienne** : seules les
 dont l'échéance est arrivée, triées par échéance. Spécification :
 `docs/reviser/specification-revision-ciblee.md`.
 
+**Filtre mémorisé** : dernière sélection de révision construite sur `/reviser/`,
+mémorisée dans le navigateur du praticien et restaurée à la visite suivante sans
+paramètre d'URL. « Tout le référentiel » n'est pas mémorisable : il signifie
+« aucun filtre » et efface la mémoire ; tout retour explicite au quotidien
+l'efface aussi. Il ne fait pas partie de la **base de révision** : ni son reset,
+ni son export/import ne le touchent.
+
 **Base de révision** : mémoire de révision détenue localement par le praticien — sans compte, sans synchronisation. Elle compose l'état de
 chaque carte révisée et ses compteurs de révision ; les signalements forment un canal distinct et n'en font pas partie. Le **reset**
 de la base efface l'ensemble de la mémoire : toutes les cartes redeviennent nouvelles.

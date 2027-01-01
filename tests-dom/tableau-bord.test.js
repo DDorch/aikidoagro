@@ -33,6 +33,10 @@ afterEach(() => {
   wrapper?.unmount();
   wrapper = null;
   document.body.innerHTML = '';
+  // Mémorisation du filtre (2027-01-02) : l'arrivée en mode ciblé (?prog=…)
+  // mémorise la sélection et la visite nu suivant la restaurerait — chaque
+  // test part d'une mémoire vierge.
+  localStorage.clear();
 });
 
 const totalCartes = data.mouvements.filter((m) => m.videos.length > 0).length;

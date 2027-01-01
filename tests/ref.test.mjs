@@ -24,6 +24,7 @@ import {
   sourceRevisionnable,
   lienRevision,
   selectionRevision,
+  selectionValide,
   lireSelection,
   libelleSelection,
   nbMouvementsParValeur,
@@ -377,6 +378,29 @@ test('lireSelection : identifiants inconnus ignorés, dimensions répétables', 
     lireSelection(data, qs('prog=ffaaa-3eme-kyu&prog=ffaaa-5eme-kyu&src=francois-pichereau')),
     { filtres: { prog: ['ffaaa-3eme-kyu', 'ffaaa-5eme-kyu'], src: ['francois-pichereau'] } },
   );
+});
+
+// Mémorisation du filtre (demande du mainteneur, 2027-01-02) : la sélection
+// restaurée est revalidée contre le référentiel actuel — les valeurs disparues
+// sont écartées, le vide retombe sur le quotidien.
+test('selectionValide : ne garde que les valeurs portées par le référentiel actuel', () => {
+  assert.deepEqual(
+    selectionValide(data, {
+      prog: ['ffaaa-3eme-kyu', 'inconnue'],
+      src: ['francois-pichereau'],
+      tech: ['kote-gaeshi'],
+    }),
+    { prog: ['ffaaa-3eme-kyu'], src: ['francois-pichereau'], tech: ['kote-gaeshi'] },
+  );
+  // Plus rien de valide : selection vide — l'appelant retombe sur le quotidien.
+  assert.deepEqual(selectionValide(data, { prog: ['inconnue'], src: ['Fantome'] }), {});
+  assert.deepEqual(selectionValide(data, {}), {});
+  // `tout` n'est pas une dimension : jamais retenu (non mémorisable).
+  assert.deepEqual(selectionValide(data, { tout: true }), {});
+  // Formes malformées (mémoire corrompue) : ignorées sans erreur.
+  assert.deepEqual(selectionValide(data, { prog: 'ffaaa-3eme-kyu', tech: [null, 3] }), {
+    prog: ['ffaaa-3eme-kyu'],
+  });
 });
 
 test('libelleSelection : libellés canoniques dans l’ordre des dimensions', () => {

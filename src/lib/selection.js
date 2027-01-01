@@ -159,6 +159,36 @@ export function selectionRevision(data, filtres = {}) {
   return { cibles, exclus: retenus.length - cibles.length };
 }
 
+// Validity per dimension: an id is valid if an entity of the corresponding
+// family carries it. Shared between URL reading (lireSelection) and restoration
+// of the memorized filter (selectionValide).
+function validateurDimensions(data) {
+  return {
+    prog: (id) => data.progressions.some((p) => p.id === id),
+    tech: (id) => data.techniques.some((t) => t.id === id),
+    att: (id) => data.attaques.some((a) => a.id === id),
+    sit: (id) => data.situations.some((s) => s.id === id),
+    src: (id) => data.sources.some((s) => s.id === id),
+  };
+}
+
+// Keeps only the valid values of a selection against the current referential:
+// an entity that has disappeared since the selection was built (referential
+// evolved) is silently discarded, without error. Returns {} if nothing remains
+// — the caller then falls back to daily review (memorized filter restoration,
+// maintainer 2027-01-02). `tout` is not a dimension: never retained.
+export function selectionValide(data, filtres = {}) {
+  const valide = {};
+  const dimValide = validateurDimensions(data);
+  for (const cle of Object.keys(dimValide)) {
+    const valeurs = [].concat(filtres[cle] ?? []).filter(
+      (v) => typeof v === 'string' && dimValide[cle](v),
+    );
+    if (valeurs.length) valide[cle] = valeurs;
+  }
+  return valide;
+}
+
 // Lecture de la sélection venue de l'URL (spécification, « Paramètres d'URL ») :
 //  - `carte=<id>` l'emporte : le mode carte unique gagne (mouvement pourvu
 //    d'au moins une vidéo), les paramètres de sélection sont ignorés ;
@@ -176,13 +206,7 @@ export function lireSelection(data, params) {
   ) {
     return { carte };
   }
-  const dimValide = {
-    prog: (id) => data.progressions.some((p) => p.id === id),
-    tech: (id) => data.techniques.some((t) => t.id === id),
-    att: (id) => data.attaques.some((a) => a.id === id),
-    sit: (id) => data.situations.some((s) => s.id === id),
-    src: (id) => data.sources.some((s) => s.id === id),
-  };
+  const dimValide = validateurDimensions(data);
   const filtres = {};
   if (params.get('tout') === '1') filtres.tout = true;
   if (!filtres.tout) {
