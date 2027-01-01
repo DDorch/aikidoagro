@@ -1,0 +1,56 @@
+name: Audit vidéo YouTube
+
+# Teste l'intégrabilité oEmbed de toutes les vidéos du référentiel et tient
+# informé quand une vidéo devient indisponible (401/403/404) ou non intégrable.
+# Aucun secret nécessaire : l'endpoint oEmbed est public ; l'authentification
+# GitHub (GITHUB_TOKEN) sert uniquement à créer/commenter/clôturer l'issue de
+# suivi. Le job reste vert en présence d'échecs vidéo — la notification EST le
+# signal ; le job ne devient rouge que sur erreur d'exécution (audit illisible,
+# gh en échec).
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # lundi 06:00 UTC (07:00 hiver / 08:00 été, Paris)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: audit-videos
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pas de `npm ci` : verifier-videos.mjs et notifier-audit-videos.mjs
+      # n'utilisent que des modules intégrés à Node et le CLI `gh` (préinstallé
+      # sur les runners).
+
+      - name: Auditer les vidéos (oEmbed)
+        run: |
+          # Le shell d'Actions est `bash -e` : sans `|| code=$?`, un code de
+          # sortie 1 (échec confirmé — cas normal, pas une erreur) arrêterait
+          # l'étape avant la notification.
+          code=0
+          node scripts/verifier-videos.mjs --json > "$RUNNER_TEMP/audit-videos.json" || code=$?
+          echo "Code de sortie de l'audit : $code (0 intégrable, 1 échec confirmé, 2 non concluant)"
+          if [ "$code" -gt 2 ]; then
+            echo "::error::Audit en erreur (code $code) — voir la sortie ci-dessus"
+            exit "$code"
+          fi
+
+      - name: Notifier les changements (issue de suivi)
+        run: node scripts/notifier-audit-videos.mjs --audit "$RUNNER_TEMP/audit-videos.json"
