@@ -1,0 +1,255 @@
+<!doctype html>
+<!--
+  PROTOTYPE JETABLE — issue #61 (carte #60) : mise en forme du tableau de bord
+  de l'état de révision en haut de /reviser/. À jeter après la décision.
+
+  Plan : trois variantes structurellement différentes du tableau de bord,
+  commutables via ?variant=A|B|C, sur maquette de la page réviser (bandeau de
+  sélection + file). Deux scénarios de données via ?sc=quotidien|selection :
+  base neuve (156 cartes, jamais révisées) et sélection ciblée FFAAA.
+
+  Indicateurs validés (issue #63) : « À réviser aujourd'hui » (échéances
+  arrivées, jamais révisées comprises), répartition Nouvelles / En apprentissage
+  / En rappel + total de cartes suivies, nombre total de révisions, dernière
+  révision sur la sélection.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype — tableau de bord de révision (#61)</title>
+<style>
+  /* Tokens du site (src/styles/global.css, thème clair) */
+  :root {
+    --encre: #1c1917; --encre-doux: #44403c; --papier: #fafaf9;
+    --surface: #ffffff; --bordure: #d6d3d1; --roi: #991b1b;
+    --roi-fonce: #7f1d1d; --or: #a16207; --olive: #556b2f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--papier); color: var(--encre);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5; padding-bottom: 5rem;
+  }
+  main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  h1 { font-size: 1.75rem; margin: 0 0 1rem; }
+  .proto-note {
+    background: #fef9c3; border: 1px dashed var(--or); color: var(--encre-doux);
+    padding: .5rem .75rem; border-radius: .375rem; font-size: .8rem; margin-bottom: 1.5rem;
+  }
+  .bandeau {
+    background: var(--surface); border: 1px solid var(--bordure); border-radius: .5rem;
+    padding: .75rem 1rem; margin-bottom: 1rem;
+  }
+  .bandeau .titre { font-weight: 700; }
+  .bandeau .sous { font-size: .85rem; color: var(--encre-doux); }
+  .file-mock {
+    border: 1px solid var(--bordure); border-radius: .5rem; background: var(--surface);
+    padding: 1.5rem; color: var(--encre-doux); font-size: .9rem; margin-top: 1rem;
+  }
+  .nb { font-variant-numeric: tabular-nums; }
+  .grand { font-size: 2.25rem; font-weight: 700; line-height: 1.1; }
+  .etiquette { font-size: .8rem; color: var(--encre-doux); }
+
+  /* Variante A — bande de chiffres */
+  .varA { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: 1rem; }
+  @media (min-width: 720px) { .varA { grid-template-columns: repeat(4, 1fr); } }
+  .varA .tuile {
+    background: var(--surface); border: 1px solid var(--bordure); border-radius: .5rem; padding: .75rem 1rem;
+  }
+  .varA .lignes { font-size: .85rem; color: var(--encre-doux); }
+
+  /* Variante B — carte de synthèse avec barre empilée */
+  .varB {
+    background: var(--surface); border: 1px solid var(--bordure); border-radius: .5rem;
+    padding: 1rem 1.25rem; margin-bottom: 1rem;
+  }
+  .varB .haut { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+  .varB .barre { display: flex; height: .75rem; border-radius: 999px; overflow: hidden; margin: .75rem 0 .5rem; background: var(--bordure); }
+  .varB .legende { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; color: var(--encre-doux); }
+  .varB .legende .pt { display: inline-block; width: .6rem; height: .6rem; border-radius: 999px; margin-right: .3rem; }
+  .varB .pied { font-size: .85rem; color: var(--encre-doux); margin-top: .5rem; }
+  .c-nouvelles { background: var(--or); } .c-apprentissage { background: var(--olive); } .c-rappel { background: var(--roi); }
+
+  /* Variante C — indicateurs fondus dans le bandeau */
+  .varC .bandeau { margin-bottom: 0; }
+  .varC .stats {
+    display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .85rem;
+    color: var(--encre-doux); margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--bordure);
+  }
+  .varC .stats strong { color: var(--encre); }
+  .varC .sans-bandeau {
+    background: var(--surface); border: 1px solid var(--bordure); border-radius: .5rem;
+    padding: .5rem 1rem; margin-bottom: 1rem; font-size: .85rem; color: var(--encre-doux);
+  }
+  .varC .sans-bandeau strong { color: var(--encre); }
+
+  /* Barre flottante de commutation */
+  #switcher {
+    position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: .5rem; z-index: 10;
+    background: var(--encre); color: var(--papier); border-radius: 999px;
+    padding: .4rem .75rem; box-shadow: 0 4px 12px rgba(0,0,0,.35); font-size: .85rem;
+    white-space: nowrap;
+  }
+  #switcher button {
+    background: none; border: none; color: inherit; cursor: pointer;
+    font: inherit; padding: .1rem .35rem; border-radius: .25rem;
+  }
+  #switcher button:hover { background: rgba(255,255,255,.15); }
+  #switcher .sep { opacity: .4; }
+</style>
+</head>
+<body>
+<main>
+  <p class="proto-note">PROTOTYPE JETABLE — issue #61. Maquette du haut de <code>/reviser/</code> ; le reste de la page est schématique. Flèches du clavier ←/→ pour changer de variante.</p>
+  <h1>Réviser</h1>
+
+  <!-- Maquette du contexte existant : bandeau de sélection (scénario ciblé) -->
+  <div id="contexte"></div>
+
+  <!-- Embranché selon la variante -->
+  <div id="tableau-bord"></div>
+
+  <div class="file-mock">
+    [File de révision — carte à réviser, boutons de notation… le tableau de bord
+    vit au-dessus de cette zone et se recalcule en direct aux changements de
+    filtre et de notation (décision issue #63).]
+  </div>
+</main>
+
+<div id="switcher">
+  <button id="prev" aria-label="Variante précédente">◀</button>
+  <span id="label"></span>
+  <button id="next" aria-label="Variante suivante">▶</button>
+  <span class="sep">|</span>
+  <button id="sc">scénario</button>
+</div>
+
+<script>
+// ---------- Données de démonstration (pas de persistance) ----------
+const SCENARIOS = {
+  quotidien: {
+    libelle: null, // pas de bandeau de sélection : révision quotidienne, base neuve
+    suivies: 156, aReviser: 156, nouvelles: 156, apprentissage: 0, rappel: 0,
+    revisions: 0, derniere: null,
+  },
+  selection: {
+    libelle: "Révision ciblée : FFAAA",
+    suivies: 42, aReviser: 12, nouvelles: 18, apprentissage: 7, rappel: 17,
+    revisions: 214, derniere: "30 décembre 2026",
+  },
+};
+
+const VARIANTES = { A: "Bande de chiffres", B: "Carte de synthèse", C: "Bandeau fusionné" };
+const CLES = Object.keys(VARIANTES);
+
+function lireParams() {
+  const p = new URLSearchParams(location.search);
+  const v = (p.get("variant") || "A").toUpperCase();
+  const sc = p.get("sc") === "selection" ? "selection" : "quotidien";
+  return { variante: CLES.includes(v) ? v : "A", sc };
+}
+function ecrireParams(variante, sc) {
+  const p = new URLSearchParams(location.search);
+  p.set("variant", variante); p.set("sc", sc);
+  history.replaceState(null, "", "?" + p.toString());
+}
+
+const fmt = (n) => n.toLocaleString("fr-FR");
+
+// ---------- Contexte existant : bandeau de sélection ----------
+function renduContexte(sc) {
+  const el = document.getElementById("contexte");
+  if (!SCENARIOS[sc].libelle) { el.innerHTML = ""; return; }
+  el.innerHTML =
+    '<div class="bandeau"><div class="titre">' + SCENARIOS[sc].libelle + "</div>" +
+    '<div class="sous">Sélection portée par les paramètres d\'URL — le tableau de bord et la file partagent cette sélection.</div></div>';
+}
+
+// ---------- Variante A : bande de chiffres ----------
+function varianteA(d) {
+  return '<div class="varA">' +
+    '<div class="tuile"><div class="etiquette">À réviser aujourd\'hui</div><div class="grand nb">' + fmt(d.aReviser) + "</div></div>" +
+    '<div class="tuile"><div class="etiquette">Répartition <span class="nb">(' + fmt(d.suivies) + " cartes suivies)</span></div>" +
+      '<div class="lignes"><span class="nb">' + fmt(d.nouvelles) + "</span> nouvelles · <span class=\"nb\">" + fmt(d.apprentissage) + "</span> en apprentissage · <span class=\"nb\">" + fmt(d.rappel) + "</span> en rappel</div></div>" +
+    '<div class="tuile"><div class="etiquette">Révisions au total</div><div class="grand nb">' + fmt(d.revisions) + "</div></div>" +
+    '<div class="tuile"><div class="etiquette">Dernière révision</div><div class="grand" style="font-size:1.1rem;font-weight:600">' + (d.derniere ?? "—") + "</div></div>" +
+  "</div>";
+}
+
+// ---------- Variante B : carte de synthèse avec barre empilée ----------
+function varianteB(d) {
+  const total = Math.max(d.suivies, 1);
+  const pct = (n) => (100 * n / total).toFixed(1) + "%";
+  const seg = (d.nouvelles || d.apprentissage || d.rappel)
+    ? '<div class="barre">' +
+        '<div class="c-nouvelles" style="width:' + pct(d.nouvelles) + '"></div>' +
+        '<div class="c-apprentissage" style="width:' + pct(d.apprentissage) + '"></div>' +
+        '<div class="c-rappel" style="width:' + pct(d.rappel) + '"></div>' +
+      "</div>"
+    : "";
+  return '<div class="varB">' +
+    '<div class="haut"><span class="grand nb">' + fmt(d.aReviser) + "</span>" +
+      '<span class="etiquette">à réviser aujourd\'hui sur ' + fmt(d.suivies) + " cartes suivies</span></div>" +
+    seg +
+    '<div class="legende">' +
+      '<span><span class="pt c-nouvelles"></span><span class="nb">' + fmt(d.nouvelles) + "</span> nouvelles</span>" +
+      '<span><span class="pt c-apprentissage"></span><span class="nb">' + fmt(d.apprentissage) + "</span> en apprentissage</span>" +
+      '<span><span class="pt c-rappel"></span><span class="nb">' + fmt(d.rappel) + "</span> en rappel</span>" +
+    "</div>" +
+    '<div class="pied"><span class="nb">' + fmt(d.revisions) + "</span> révisions au total · dernière révision : " + (d.derniere ?? "—") + "</div>" +
+  "</div>";
+}
+
+// ---------- Variante C : indicateurs fondus dans le bandeau ----------
+function ligneStats(d) {
+  return "<strong class=\"nb\">" + fmt(d.aReviser) + "</strong> à réviser · " +
+    "<strong class=\"nb\">" + fmt(d.nouvelles) + "</strong> nouvelles · " +
+    "<strong class=\"nb\">" + fmt(d.apprentissage) + "</strong> en apprentissage · " +
+    "<strong class=\"nb\">" + fmt(d.rappel) + "</strong> en rappel · " +
+    "<strong class=\"nb\">" + fmt(d.revisions) + "</strong> révisions · " +
+    "dernière : " + (d.derniere ?? "—");
+}
+function varianteC(d) {
+  if (SCENARIOS[scCourant].libelle) {
+    return '<div class="varC"><div class="bandeau"><div class="titre">' + SCENARIOS[scCourant].libelle + "</div>" +
+      '<div class="stats">' + ligneStats(d) + "</div></div></div>";
+  }
+  // Quotidien : pas de bandeau de sélection — fine rangée en tête de page.
+  return '<div class="varC"><div class="sans-bandeau">' + ligneStats(d) + "</div></div>";
+}
+
+// ---------- Rendu et commutation ----------
+let scCourant = "quotidien";
+function rendu() {
+  const { variante, sc } = lireParams();
+  scCourant = sc;
+  const d = SCENARIOS[sc];
+  renduContexte(sc);
+  const hote = document.getElementById("tableau-bord");
+  hote.innerHTML =
+    variante === "A" ? varianteA(d) : variante === "B" ? varianteB(d) : varianteC(d);
+  document.getElementById("label").textContent = variante + " · " + VARIANTES[variante];
+  document.getElementById("sc").textContent = "scénario : " + (sc === "selection" ? "sélection ciblée" : "quotidien (base neuve)");
+}
+function cycler(pas) {
+  const { variante } = lireParams();
+  const i = (CLES.indexOf(variante) + pas + CLES.length) % CLES.length;
+  ecrireParams(CLES[i], scCourant); rendu();
+}
+document.getElementById("prev").addEventListener("click", () => cycler(-1));
+document.getElementById("next").addEventListener("click", () => cycler(1));
+document.getElementById("sc").addEventListener("click", () => {
+  const { variante, sc } = lireParams();
+  ecrireParams(variante, sc === "selection" ? "quotidien" : "selection"); rendu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea, [contenteditable]")) return;
+  if (e.key === "ArrowLeft") cycler(-1);
+  if (e.key === "ArrowRight") cycler(1);
+});
+rendu();
+</script>
+</body>
+</html>
