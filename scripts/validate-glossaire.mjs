@@ -332,6 +332,7 @@ const EXCEPTIONS_FIDELITE = new Map([
   ['koho-tento-undo', 'polish français : accord « positions assises »'],
   ['aikido', 'polish typographique : « p.1 » → « p. 1 » (convention du fichier)'],
   ['tenkan', 'polish typographique : « p.15 » → « p. 15 » (convention du fichier)'],
+  ['iaito', 'polish français : « au iaïdo » → « à l\'iaido » (graphie retenue pour le terme « iaido » du glossaire ; préposition)'],
   // Relecture des garbles OCR au sens vérifié sur les sources lisibles du
   // corpus ou sur le web (guide FFAAA p.13, Pinner p.8, AFA p.34-35, ASU p.12,
   // 2011 p.1/p.7, glossaires Cormontreuil/Issoudun) — sens conservé, défauts

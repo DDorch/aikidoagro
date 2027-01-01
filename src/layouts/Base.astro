@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { titre, description = "Aïkido Agro, club d'aïkido du FFAAA (Montpellier, Montferrier-sur-Lez).", pageType, noindex = false } = Astro.props;
+const { titre, description = "Aïkido Agro, club d'aïkido de la FFAAA (Montpellier, Montferrier-sur-Lez).", pageType, noindex = false } = Astro.props;
 
 const base = import.meta.env.BASE_URL; // toujours avec / final
 const chemin = Astro.url.pathname;
@@ -160,7 +160,7 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
 
     <footer class="bg-surface border-t border-bordure mt-8">
       <div class="max-w-4xl mx-auto px-4 py-6 text-sm text-encre-doux space-y-2">
-        <p><strong>Aïkido Agro</strong> — club d'aïkido du FFAAA, Association loi 1901.</p>
+        <p><strong>Aïkido Agro</strong> — club d'aïkido de la FFAAA, Association loi 1901.</p>
         <ul class="flex flex-wrap gap-x-4 gap-y-1">
           <li><a href={base + 'documents/statuts-aikido-agro-2014.pdf'} class="underline">Statuts</a></li>
           <li><a href={base + 'documents/reglement-interieur-aikido-agro-2014.pdf'} class="underline">Règlement intérieur</a></li>
