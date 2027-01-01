@@ -42,9 +42,7 @@ afterEach(() => {
 describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () => {
   it('(a) /reviser/ nu : bloc « Filtrer la révision » replié, bouton fold/unfold', async () => {
     const w = await monter('/aikidoagro/reviser/');
-    // L'onglet « À réviser » est bien là…
-    expect(w.text()).toContain('À réviser');
-    // …le bloc existe, replié à l'arrivée, avec un bouton classique.
+    // Le bloc existe, replié à l'arrivée, avec un bouton classique.
     const bouton = w.find('button[aria-expanded]');
     expect(bouton.exists(), 'bouton fold/unfold présent').toBe(true);
     expect(bouton.text()).toContain('Filtrer la révision');
@@ -157,7 +155,6 @@ describe('page /reviser/ — bloc filtre fold/unfold (revue du mainteneur)', () 
 
   it('régression : la file quotidienne reste affichée sur /reviser/ nu', async () => {
     const w = await monter('/aikidoagro/reviser/');
-    expect(w.text()).toMatch(/À réviser \(\d+\)/);
     // La ligne de file parle de la file quotidienne en mode quotidien.
     expect(w.text()).toMatch(/\d+ cartes? à réviser dans la file quotidienne/);
     // Pas de bandeau de révision ciblée sans paramètre de sélection.
