@@ -545,37 +545,37 @@
    "id": "asu-6eme-kyu",
    "nom": "ASU 6ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques de cette progression. L'examen exige aussi les techniques des grades inférieurs : le filtre de révision permet de les sélectionner. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-5eme-kyu",
    "nom": "ASU 5ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques de cette progression. L'examen exige aussi les techniques des grades inférieurs : le filtre de révision permet de les sélectionner. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-4eme-kyu",
    "nom": "ASU 4ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques de cette progression. L'examen exige aussi les techniques des grades inférieurs : le filtre de révision permet de les sélectionner. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-3eme-kyu",
    "nom": "ASU 3ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques de cette progression. L'examen exige aussi les techniques des grades inférieurs : le filtre de révision permet de les sélectionner. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-2eme-kyu",
    "nom": "ASU 2ème Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — techniques propres à cette progression ; la liste n'est pas cumulative, mais l'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — techniques de cette progression. L'examen exige aussi les techniques des grades inférieurs : le filtre de révision permet de les sélectionner. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   },
   {
    "id": "asu-1er-kyu",
    "nom": "ASU 1er Kyu",
    "legacyIds": [],
-   "description": "Aikido Schools of Ueshiba — 1er Kyu : jiyû-waza en trois postures (debout, hanmi handachi, suwariwaza) et tanto dori contre munetsuki, shomenuchi et yokomenuchi (la source ne précise pas les techniques de finition). Aucun mouvement équivalent du référentiel pour l'instant : lacunes recensées — aucune attaque munetsuki, aucune technique de jiyû-waza ; les mouvements tanto dori existants (progressions FFAAA CSDGE) ne sont pas rattachés, la source ASU ne nommant aucune technique de finition (décision mainteneur, ticket #78). L'examen exige aussi les techniques des grades inférieurs, sélectionnables via le filtre de révision. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
+   "description": "Aikido Schools of Ueshiba — 1er Kyu : jiyû-waza en trois postures (debout, hanmi handachi, suwariwaza) et tanto dori contre munetsuki, shomenuchi et yokomenuchi ; la source ne précise pas les techniques de finition. Ces techniques ne figurent pas encore dans le référentiel. L'examen exige aussi les techniques des grades inférieurs : le filtre de révision permet de les sélectionner. Référence : [ASU Requirements for Testing and Promotion](https://asu.org/student-handbook/asu-requirements-for-testing-and-promotion/)"
   }
  ],
  "sources": [

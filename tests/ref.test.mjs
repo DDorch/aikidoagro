@@ -112,11 +112,14 @@ test('progressions ASU : dé-cumulées (#78), aucune annonce cumulative', () => 
     const lies = data.mouvements.filter((m) => m.progressions.includes(id));
     assert.equal(lies.length, nb, `effectif ${id}`);
   }
-  // Le 1er Kyu n'a aucun mouvement équivalent au référentiel : ses lacunes
-  // (jiyû-waza, tanto dori) sont recensées dans sa description.
+  // Le 1er Kyu n'a aucun mouvement équivalent au référentiel : sa description
+  // énonce factuellement les contenus propres (jiyû-waza, tanto dori) et le
+  // fait qu'ils ne figurent pas encore dans le référentiel — sans renvoi de
+  // développement (CODING_STANDARDS.md § Rédaction des textes visibles).
   const p1 = data.progressions.find((x) => x.id === 'asu-1er-kyu');
-  assert.match(p1.description, /lacunes/i);
+  assert.match(p1.description, /ne figurent pas encore dans le référentiel/);
   assert.match(p1.description, /jiyû-waza/);
+  assert.doesNotMatch(p1.description, /ticket|mainteneur|lacunes|décision/i);
 });
 
 test('annuaire /techniques/ : progressions par bloc de famille, du moins gradé au plus gradé', () => {
