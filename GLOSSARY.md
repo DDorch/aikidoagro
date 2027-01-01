@@ -167,6 +167,13 @@ vidéos valides restant présentées en premier. Les vidéos privées ou supprim
 2027-01-01). Audit et rétrogradation : `scripts/verifier-videos.mjs` ;
 traitement des vidéos indisponibles : ticket #11.
 
+**Vidéo variante** : vidéo que le mouvement déclare explicitement comme variante
+de sa vidéo de référence ; elle est présentée après celle-ci et badgeée
+« Variante » sur la page du mouvement et en révision. Un mouvement peut porter
+plusieurs vidéos variantes, mais une vidéo de référence (première vidéo dédiée)
+ne peut jamais être déclarée variante. À ne pas confondre avec les **variantes
+de forme** (omote/ura) nommées dans la source.
+
 ## Révision
 
 **Révision ciblée** : session de révision restreinte à une sélection de mouvements,

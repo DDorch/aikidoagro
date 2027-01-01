@@ -10,6 +10,7 @@ const props = defineProps({
   variante: { type: String, default: null },
   titre: { type: String, default: '' },
   reference: { type: Boolean, default: false },
+  estVariante: { type: Boolean, default: false },
 });
 
 const id = computed(() => idVideo(props.url));
@@ -47,6 +48,9 @@ const embed = computed(
       </span>
       <span v-if="variante" class="px-2 py-0.5 rounded-full bg-roi/10 text-roi border border-roi/30">
         {{ variante === 'omote' ? 'Omote' : 'Ura' }}
+      </span>
+      <span v-if="estVariante" class="px-2 py-0.5 rounded-full bg-surface text-encre-doux border border-bordure">
+        Variante
       </span>
       <a :href="lienYoutube" target="_blank" rel="noopener noreferrer" class="underline">Lien YouTube</a>
     </figcaption>
