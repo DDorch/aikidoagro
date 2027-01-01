@@ -726,21 +726,24 @@ async function effacerBase() {
             indicateurs.rappel + ' en rappel'
           "
         >
-          <div class="bg-or" :style="{ width: largeurSegment(indicateurs.nouvelles) }"></div>
-          <div class="bg-olive" :style="{ width: largeurSegment(indicateurs.apprentissage) }"></div>
-          <div class="bg-roi" :style="{ width: largeurSegment(indicateurs.rappel) }"></div>
+          <!-- Revue du mainteneur (2027-01-02) : couleurs des casiers réaffectées —
+               nouvelles en roi (à acquérir), en apprentissage en or, en rappel (cartes
+               connues) en olive ; le rouge signalait à tort les cartes maîtrisées. -->
+          <div class="bg-roi" :style="{ width: largeurSegment(indicateurs.nouvelles) }"></div>
+          <div class="bg-or" :style="{ width: largeurSegment(indicateurs.apprentissage) }"></div>
+          <div class="bg-olive" :style="{ width: largeurSegment(indicateurs.rappel) }"></div>
         </div>
         <p class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-encre-doux m-0">
           <span
-            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-or mr-1" aria-hidden="true"></span
+            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-roi mr-1" aria-hidden="true"></span
             >{{ indicateurs.nouvelles }} nouvelles</span
           >
           <span
-            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-olive mr-1" aria-hidden="true"></span
+            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-or mr-1" aria-hidden="true"></span
             >{{ indicateurs.apprentissage }} en apprentissage</span
           >
           <span
-            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-roi mr-1" aria-hidden="true"></span
+            ><span class="inline-block w-2.5 h-2.5 rounded-full bg-olive mr-1" aria-hidden="true"></span
             >{{ indicateurs.rappel }} en rappel</span
           >
         </p>

@@ -99,14 +99,16 @@ Règles transverses :
 Panneau **unique** encadré, en tête de `/reviser/` — sous le bandeau de sélection s'il existe, au-dessus de la file :
 
 - le **grand nombre** « à réviser aujourd'hui », suivi de « sur N cartes suivies » ;
-- une **barre empilée proportionnelle** de la répartition, avec légende et comptes : Nouvelles en or (`#a16207`),
-  En apprentissage en olive (`#556b2f`), En rappel en roi (`#991b1b`) — tokens du site (thème clair) ;
+- une **barre empilée proportionnelle** de la répartition, avec légende et comptes : Nouvelles en roi (`#991b1b`),
+  En apprentissage en or (`#a16207`), En rappel (cartes connues) en olive (`#556b2f`) — tokens du site (thème clair) ;
 - un **pied** : « N révisions au total · dernière révision : … » (trait vacant si aucune).
 
 Comportement responsive : le haut du panneau passe à la ligne sur mobile, la barre reste sur une ligne. En base neuve,
-la barre est pleine or (« 156 à réviser aujourd'hui sur 156 cartes suivies », 156 nouvelles). (Structure et couleurs
+la barre est pleine roi (« 156 à réviser aujourd'hui sur 156 cartes suivies », 156 nouvelles). (Structure et couleurs
 issues de la maquette `prototype/tableau-bord-revision`, branche jetable — variante B retenue par le mainteneur ; les
-variantes A « bande de chiffres » et C « bandeau fusionné » sont écartées.)
+variantes A « bande de chiffres » et C « bandeau fusionné » sont écartées. Couleurs des casiers réaffectées par le
+mainteneur le 2027-01-02 : « en rappel » (cartes connues) était peint en rouge, ce qui signalait à tort les cartes
+maîtrisées ; il est passé à l'olive, le rouge allant aux « nouvelles ».)
 
 ### Reset de la base
 
