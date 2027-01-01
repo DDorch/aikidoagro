@@ -67,6 +67,12 @@ const signalement = ref({ ouvert: false, message: '' });
 // était silencieux — le compteur restait à 0 sans explication (diagnostic du
 // 2027-01-01).
 const messageSignalement = ref('');
+// Retour d'échec d'une notation (issue #72) : `noter()` (ts-fsrs) peut lever sur
+// un état de révision pathologique et l'écriture IndexedDB peut échouer ; sans
+// message, le rejet non géré tuait le clic en silence — la carte ne passait pas
+// à la suivante sans explication. Le message reste sous les boutons : le
+// pratiquant réessaie, passe sans noter, ou réinitialise la base.
+const messageNotation = ref('');
 // Décision du mainteneur (2027-01-01, issue #59) : le canal signalement est
 // mis en sourdine — tout reste en local et n'atteint pas le mainteneur du
 // site, la fonctionnalité « n'atteint pas sa cible potentielle » ; en
@@ -398,24 +404,35 @@ onMounted(async () => {
 
 async function noterEtAvancer(note) {
   const carte = carteActive.value;
-  const serialisee = etats.value.get(carte.id);
-  const carteFsrs = deserialiser(serialisee) ?? carteVierge();
-  const { card } = noter(carteFsrs, note);
-  const nouvelle = serialiser(card);
-  await saverEtat(carte.id, nouvelle);
-  etats.value.set(carte.id, nouvelle);
-  const compteur = compteurs.value.get(carte.id) ?? { revues: 0, notes: { 1: 0, 2: 0, 3: 0, 4: 0 }, reveues: 0 };
-  compteur.revues += 1;
-  compteur.notes[note] += 1;
-  compteurs.value.set(carte.id, compteur);
-  await saverCompteur(carte.id, compteur);
-  avancer();
+  try {
+    const serialisee = etats.value.get(carte.id);
+    const carteFsrs = deserialiser(serialisee) ?? carteVierge();
+    const { card } = noter(carteFsrs, note);
+    const nouvelle = serialiser(card);
+    await saverEtat(carte.id, nouvelle);
+    etats.value.set(carte.id, nouvelle);
+    const compteur = compteurs.value.get(carte.id) ?? { revues: 0, notes: { 1: 0, 2: 0, 3: 0, 4: 0 }, reveues: 0 };
+    compteur.revues += 1;
+    compteur.notes[note] += 1;
+    compteurs.value.set(carte.id, compteur);
+    await saverCompteur(carte.id, compteur);
+    messageNotation.value = '';
+    avancer();
+  } catch (e) {
+    // Échec visible (issue #72) : la carte reste affichée — la mémoire n'a pas
+    // été mise à jour — et le pratiquant sait pourquoi rien n'a bougé.
+    messageNotation.value =
+      'La note n\'a pas pu être enregistrée (' +
+      (e && e.message ? e.message : String(e)) +
+      ') — la carte reste affichée : réessayez, utilisez « Passer sans noter », ou réinitialisez la base de révision.';
+  }
 }
 
 function avancer() {
   revelee.value = false;
   signalement.value = { ouvert: false, message: '' };
   messageSignalement.value = '';
+  messageNotation.value = '';
   signalementEchoue.value = false;
   index.value += 1;
   if (index.value >= file.value.length) sessionFinie.value = true;
@@ -834,6 +851,13 @@ async function effacerBase() {
                   <span class="block text-xs text-encre-doux">{{ n.aide }}</span>
                 </button>
               </div>
+              <p
+                v-if="messageNotation"
+                class="mt-3 text-sm text-roi"
+                role="alert"
+              >
+                {{ messageNotation }}
+              </p>
               <div class="flex flex-wrap gap-2 mt-4">
                 <button class="px-3 py-2 rounded-md border border-bordure bg-surface hover:border-roi" @click="passer">
                   Passer sans noter
