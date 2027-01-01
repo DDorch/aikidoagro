@@ -800,7 +800,7 @@ async function effacerBase() {
           <template v-else>
             <h3 class="font-bold text-lg mb-2">Vidéos</h3>
             <p class="text-sm text-encre-doux mb-2">
-              La vidéo la mieux assortie au mouvement en tête ? Notez ensuite avec un des quatre boutons.
+              Regardez les vidéos, puis jugez si vous aviez bien en tête le mouvement : notez ensuite avec un des quatre boutons.
             </p>
             <VideoFacade
               v-for="(v, i) in videosCarte"
