@@ -4,10 +4,16 @@ name: Deploy to GitHub Pages
 # sur GitHub Pages depuis `dev` (noindex global + bandeau « pré-version »).
 # Le site de référence (free.fr) est publié par le daemon freebox
 # (`deploy/freebox/`), qui surveille `main`.
+#
+# Il tourne aussi sur les PR vers `main` en garde-fou : le job `build`
+# (tests + build + check:html) est le check requis par la protection de
+# `main`. Le job `deploy` ne part que sur un push (cible : `dev`).
 
 on:
   push:
     branches: [dev]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -72,6 +78,9 @@ jobs:
           path: dist
 
   deploy:
+    # Ne déployer que sur un push (la cible est `dev`) ; sur une PR, le job
+    # `build` sert uniquement de check requis.
+    if: github.event_name == 'push'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
