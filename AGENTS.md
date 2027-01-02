@@ -18,7 +18,7 @@ Writing or editing any user-facing site text (page, footer, button, meta descrip
 
 ### Change reports
 
-In every work report, include links to the pages the change affects, under the deployed base URL `https://ddorch.github.io/aikidoagro/`, plus links to the sources used (source site pages, attached documents). Don't wait to be asked.
+In every work report, include links to the pages the change affects, under the deployed base URL — production `https://aikidoagro.pages-perso.free.fr/` (free.fr, published by the freebox daemon from `main`) and pre-release `https://ddorch.github.io/aikidoagro/` (GitHub Pages, from `dev`) — plus links to the sources used (source site pages, attached documents). Don't wait to be asked.
 
 ### Publication of 3D motion
 
@@ -32,7 +32,7 @@ Every task — feature or bugfix — starts in its own worktree from an up-to-da
 git worktree add -b <type>/<short-slug> .worktrees/<short-slug> main
 ```
 
-The main checkout stays on `main`, clean. Commit and push from the worktree; remove it once the branch is merged. A push to `main` deploys the site (GitHub Pages): merge only with the test suites green (`npm test`, `npm run test:dom`).
+The main checkout stays on `main`, clean. Commit and push from the worktree; remove it once the branch is merged. Deployment model (map #82): `dev` feeds GitHub Pages (pre-release, noindex — `.github/workflows/deploy.yml`); `main` feeds the free.fr production site through the freebox daemon (`deploy/freebox/`), which publishes `main` within about 5 minutes of its merge. Merge only with the test suites green (`npm test`, `npm run test:dom`): the daemon replays them before publishing.
 
 ### Language
 

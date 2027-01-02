@@ -14,6 +14,12 @@ interface Props {
 const { titre, description = "Aïkido Agro, club d'aïkido de la FFAAA (Montpellier, Montferrier-sur-Lez).", pageType, noindex = false } = Astro.props;
 
 const base = import.meta.env.BASE_URL; // toujours avec / final
+/* Bascules de build (carte #82, décisions #84) : NOINDEX=1 met toutes les
+   pages hors index (la copie Pages est une pré-version) ; PREVIEW_BANNER=1
+   affiche le bandeau de pré-version. Le daemon free.fr (production) ne passe
+   aucune des deux. */
+const noindexGlobal = process.env.NOINDEX === '1';
+const bandeauPreversion = process.env.PREVIEW_BANNER === '1';
 const chemin = Astro.url.pathname;
 /* Un item est actif si le chemin est égal à son href, ou commence par lui
    (les sous-pages d'une section gardent l'item de section surligné).
@@ -72,11 +78,18 @@ const urlCanonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ddorch.g
     <meta property="og:url" content={urlCanonical} />
     <meta property="og:image" content={new URL('images/logo-aikido-agro.png', Astro.site ?? 'https://ddorch.github.io')} />
     <meta name="twitter:card" content="summary" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || noindexGlobal) && <meta name="robots" content="noindex" />}
     <link rel="icon" href={base + 'favicon.ico'} />
   </head>
   <body class="bg-papier text-encre min-h-screen flex flex-col">
     <a href="#contenu" class="evitement sr-only focus:not-sr-only">Aller au contenu</a>
+
+    {bandeauPreversion && (
+      <div class="bg-olive text-blanc text-center text-sm px-4 py-1">
+        Pré-version — le site de référence :{' '}
+        <a href="https://aikidoagro.pages-perso.free.fr/" class="underline">aikidoagro.pages-perso.free.fr</a>
+      </div>
+    )}
 
     <header class="bg-surface border-b border-bordure">
       <div class="max-w-4xl mx-auto px-4 py-3 flex items-center gap-2 sm:gap-4 flex-wrap">

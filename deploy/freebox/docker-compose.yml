@@ -1,0 +1,19 @@
+# Daemon de publication free.fr (carte #82, ticket #86).
+# Lancer sur la VM freebox : docker compose up -d --build (voir README.md).
+services:
+  daemon:
+    build: .
+    image: aikidoagro-daemon-freebox
+    container_name: aikidoagro-daemon-freebox
+    restart: unless-stopped
+    # Identifiants free.fr : .env posé à côté de ce fichier, hors dépôt,
+    # permissions 600 (FTP_USER, FTP_PASSWORD — voir .env.example).
+    env_file:
+      - .env
+    volumes:
+      - repo:/repo            # clone du site (persistant entre redémarrages)
+      - npm-cache:/npm-cache  # cache npm + empreinte package-lock
+
+volumes:
+  repo:
+  npm-cache:
