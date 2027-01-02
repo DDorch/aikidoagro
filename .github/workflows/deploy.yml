@@ -1,8 +1,13 @@
 name: Deploy to GitHub Pages
 
+# Pré-version (carte #82, ticket #86) : ce workflow déploie la pré-version
+# sur GitHub Pages depuis `dev` (noindex global + bandeau « pré-version »).
+# Le site de référence (free.fr) est publié par le daemon freebox
+# (`deploy/freebox/`), qui surveille `main`.
+
 on:
   push:
-    branches: [main]
+    branches: [dev]
   workflow_dispatch:
 
 permissions:
@@ -32,8 +37,8 @@ jobs:
 
       # Garde-fou du déploiement (issue #74) : les deux suites du dépôt —
       # unitaires (node --test) et DOM (vitest/jsdom sur les îles Vue) —
-      # doivent être vertes avant que le site ne parte en production. Un
-      # push sur main déploie : une suite cassée ne doit pas suivre.
+      # doivent être vertes avant que le site ne parte en ligne. Un push
+      # sur `dev` déploie la pré-version : une suite cassée ne doit pas suivre.
       - name: Tests unitaires (node --test)
         run: npm test
 
@@ -45,7 +50,13 @@ jobs:
 
       # `npm run build` enchaîne `astro build` puis `pagefind --site dist`
       # (script postbuild) : l'index de recherche est dans l'artefact.
+      # Pré-version (carte #82) : noindex global + bandeau « pré-version »
+      # vers le site de référence (free.fr). Le daemon freebox construit
+      # sans ces deux variables (production).
       - name: Build with Astro
+        env:
+          NOINDEX: "1"
+          PREVIEW_BANNER: "1"
         run: npm run build
 
       # Garde-fou espaces (rétro carte #68) : le bug de l'espace cliquable

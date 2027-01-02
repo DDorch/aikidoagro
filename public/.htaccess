@@ -1,0 +1,10 @@
+# Redirection HTTP → HTTPS de l'ancien nom d'hôte (carte #82, ticket #86).
+#
+# aikidoagro.pages-perso.free.fr fait déjà ce 301 nativement (Apache géré par
+# Free) : rien à faire pour lui. aikidoagro.free.fr ne sert que le HTTP
+# (port 443 fermé) : tout y est renvoyé vers le nom canonique en HTTPS,
+# chemin préservé.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^aikidoagro\.free\.fr$ [NC]
+RewriteRule ^(.*)$ https://aikidoagro.pages-perso.free.fr/$1 [R=301,L]
