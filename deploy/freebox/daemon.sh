@@ -53,16 +53,11 @@ publier() {
   # `cmd:fail-exit` est indispensable : sans lui lftp sort en 0 même quand
   # `mirror` échoue (« Not connected », authentification refusée…) et le
   # daemon annoncerait à tort une publication réussie.
-  lftp -u "$FTP_USER,$FTP_PASSWORD" -e "
-    set cmd:fail-exit true;
-    set ftp:ssl-force true;
-    set ftp:ssl-protect-data true;
-    set ftp:passive-mode true;
-    set ssl:verify-certificate true;
-    set xfer:clobber true;
-    mirror --reverse --delete --exclude-glob '000-LISEZ-MOI*' $REPO_DIR/dist /;
-    bye
-  " "$FTP_HOST"
+  # Invocation mono-ligne à réglages minimaux : le `-e` multi-lignes et les
+  # réglages `ftp:ssl-protect-data` / `xfer:clobber` étaient les seules
+  # différences avec le test manuel réussi (check #85) — écartés d'un coup
+  # (clobber est le défaut de lftp ; PROT P n'est pas requis par ftpperso).
+  lftp -u "$FTP_USER,$FTP_PASSWORD" -e "set cmd:fail-exit true; set ftp:ssl-force true; set ftp:passive-mode true; set ssl:verify-certificate true; mirror --reverse --delete --exclude-glob '000-LISEZ-MOI*' $REPO_DIR/dist /; bye" "$FTP_HOST"
 
   echo "[$(horodatage)] publié sur $FTP_HOST (SHA $sha)"
 }
