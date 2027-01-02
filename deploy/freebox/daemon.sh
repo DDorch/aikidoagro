@@ -50,7 +50,11 @@ publier() {
   # Mirror FTPS propre (FTPS explicite, vérifié, passif — faits du check #85) :
   # tout fichier distant absent de dist/ est effacé. Le fichier d'information
   # Free (« 000-LISEZ-MOI… », non modifiable côté serveur) est exclu.
+  # `cmd:fail-exit` est indispensable : sans lui lftp sort en 0 même quand
+  # `mirror` échoue (« Not connected », authentification refusée…) et le
+  # daemon annoncerait à tort une publication réussie.
   lftp -u "$FTP_USER,$FTP_PASSWORD" -e "
+    set cmd:fail-exit true;
     set ftp:ssl-force true;
     set ftp:ssl-protect-data true;
     set ftp:passive-mode true;
